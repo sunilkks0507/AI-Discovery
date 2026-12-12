@@ -173,7 +173,7 @@ AI.viz['gradient-descent'] = {
     S.what('The curve (or the contour map in 2D) is the loss: how wrong the model is. The ball takes a step opposite to the slope each tick, and the learning rate sets how big that step is. Click the picture to drop the ball somewhere new. Momentum lets it keep rolling like a heavy ball.');
     var heat = null;
 
-    function setMode(m) { mode = m; restart(); sync(); }
+    function setMode(m) { mode = m; running = !H.reduced(); restart(); sync(); }
     function sync() {
       b1.setAttribute('aria-pressed', mode === '1d'); b2.setAttribute('aria-pressed', mode === '2d');
       bRun.setAttribute('aria-pressed', running); bRun.textContent = running ? 'Pause' : 'Run';
@@ -235,11 +235,11 @@ AI.viz['gradient-descent'] = {
         if (!diverged) { var sl = d1(p.x); H.text(g, 'slope ' + sl.toFixed(2), X(bx), by - 28, C.muted, 11, 'center'); }
       } else {
         if (!heat || heat.w !== w || heat.h !== h || heat.col !== C.accent + C.bg) {
-          var ow = 140, oh = Math.round(140 * (h - 2 * pad) / (w - 2 * pad)), off = document.createElement('canvas'); off.width = ow; off.height = oh;
+          var ow = 360, oh = Math.round(360 * (h - 2 * pad) / (w - 2 * pad)), off = document.createElement('canvas'); off.width = ow; off.height = oh;
           var og = off.getContext('2d'), im = og.createImageData(ow, oh), a = H.rgb(C.accent), bg = H.rgb(C.bg);
           for (var j = 0; j < oh; j++) for (var i = 0; i < ow; i++) {
             var xx = R.x0 + (i + .5) / ow * (R.x1 - R.x0), yy = R.y1 - (j + .5) / oh * (R.y1 - R.y0), v = f2(xx, yy);
-            var t = clip((v + 0.4) / 6, 0, 1), band = Math.abs(((v * 1.4) % 1 + 1) % 1 - 0.5) < 0.04 ? 0.35 : 0, m = 0.1 + 0.55 * Math.sqrt(t) + band, q = (j * ow + i) * 4;
+            var t = clip((v + 0.4) / 6, 0, 1), gg = g2(xx, yy), gm = Math.hypot(gg[0], gg[1]) * 1.4 * (8 / ow) + 1e-6, band = H.clamp(1.1 - Math.abs(((v * 1.4) % 1 + 1) % 1 - 0.5) / gm, 0, 1) * 0.3, m = 0.1 + 0.55 * Math.sqrt(t) + band, q = (j * ow + i) * 4;
             for (var c = 0; c < 3; c++) im.data[q + c] = bg[c] + (a[c] - bg[c]) * clip(m, 0, 1);
             im.data[q + 3] = 255;
           }
@@ -258,7 +258,7 @@ AI.viz['gradient-descent'] = {
       var x = R.x0 + (q.x - pad) / (cv.w - 2 * pad) * (R.x1 - R.x0);
       x = H.clamp(x, R.x0 + 0.05, R.x1 - 0.05);
       if (mode === '1d') X0 = x; else { P2.x = x; P2.y = H.clamp(R.y1 - (q.y - pad) / (cv.h - 2 * pad) * (R.y1 - R.y0), R.y0 + 0.05, R.y1 - 0.05); }
-      restart(); sync();
+      running = !H.reduced(); restart(); sync();
     });
     var tick = 0;
     S.run(function (dt) {

@@ -65,7 +65,7 @@
       root.innerHTML =
         '<div class="v-diffusion-imgs">' +
         '<div class="v-diffusion-box"><canvas width="' + W + '" height="' + H + '" class="v-diffusion-cx" aria-label="Current noisy image"></canvas><div class="v-diffusion-lab">Image at noise step t</div></div>' +
-        '<div class="v-diffusion-box"><canvas width="' + W + '" height="' + H + '" class="v-diffusion-cg" aria-label="Model guess of clean image"></canvas><div class="v-diffusion-lab">The denoiser's current guess of the clean picture</div></div></div>' +
+        '<div class="v-diffusion-box"><canvas width="' + W + '" height="' + H + '" class="v-diffusion-cg" aria-label="Model guess of clean image"></canvas><div class="v-diffusion-lab">The denoiser\'s current guess of the clean picture</div></div></div>' +
         '<div class="v-diffusion-bar" aria-hidden="true"><i class="v-diffusion-bs" style="background:var(--good,#5fd39a)"></i><i class="v-diffusion-bn" style="background:var(--bad,#ff7a7a)"></i></div>' +
         '<div class="v-diffusion-row"><label for="v-diffusion-t">Noise step t</label><input id="v-diffusion-t" class="v-diffusion-t" type="range" min="0" max="' + T + '" value="0" step="1"><b class="v-diffusion-tv">0 / ' + T + '</b></div>' +
         '<div class="v-diffusion-row"><button class="v-diffusion-btn pri v-diffusion-go">Denoise</button><button class="v-diffusion-btn v-diffusion-add">Add noise (forward)</button><button class="v-diffusion-btn v-diffusion-reset">Reset</button></div>' +

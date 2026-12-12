@@ -54,6 +54,7 @@ window.AI_FILES={
   "js/viz/viz-b-attention.js",
   "js/viz/viz-b-convolution.js",
   "js/viz/viz-b-embeddings.js",
+  "js/viz/viz-b-markov-text.js",
   "js/viz/viz-b-sampling-temperature.js",
   "js/viz/viz-b-tokenizer.js",
   "js/viz/viz-c-agent-loop.js",
