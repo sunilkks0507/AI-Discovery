@@ -31,6 +31,8 @@ window.AI_FILES={
   "data/people-extra-a2.js",
   "data/people-extra-b1.js",
   "data/people-extra-b2.js",
+  "data/people-extra-c1.js",
+  "data/people-extra-c2.js",
   "data/people-modern-a.js",
   "data/people-modern-b.js",
   "data/people-modern-c.js",

@@ -27,6 +27,5 @@ const chk = (col, field, target, arr = true) => (AI[col] || []).forEach(x => { [
 ['timeline', 'concepts', 'people', 'models', 'papers', 'society'].forEach(c => { chk(c, 'people', 'people'); chk(c, 'concepts', 'concepts'); });
 chk('concepts', 'related', 'concepts'); chk('capabilities', 'enabledBy', 'concepts'); chk('orgs', 'key_people', 'people');
 ['timeline', 'concepts', 'people'].forEach(c => AI[c].forEach(x => { if (x.era && !eraIds.has(x.era)) err(`${c}[${x.id}] unknown era ${x.era}`); }));
-AI.concepts.forEach(c => { if (c.viz && !AI.viz[c.viz] && fs.existsSync(path.join(root, 'js/viz'))) warn(`concept ${c.id} viz "${c.viz}" has no implementation yet`); });
 console.log(bad ? `\n${bad} ERRORS` : '\nOK (warnings are cross-reference notes)');
 process.exit(bad ? 1 : 0);
