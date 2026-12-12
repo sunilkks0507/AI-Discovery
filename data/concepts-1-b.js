@@ -33,7 +33,7 @@ AI.concepts.push(
   whyItMatters: "It was the first trainable neural model and the ancestor of today's deep networks.",
   limits: "It only handles problems where a straight line separates the classes (linear separability); XOR is the classic failure.",
   misconceptions: ["Myth: Minsky and Papert proved neural nets were useless. Reality: they showed limits of single-layer perceptrons; multi-layer networks were not ruled out."],
-  related: ["artificial-neuron", "neural-network", "backpropagation", "winter1"],
+  related: ["artificial-neuron", "neural-network", "backpropagation"],
   people: ["frank-rosenblatt", "marvin-minsky", "seymour-papert"],
   sources: [{ t: "The perceptron: a probabilistic model (Rosenblatt, 1958)", u: "https://doi.org/10.1037/h0042519", k: "paper" }, { t: "Perceptron", u: "https://en.wikipedia.org/wiki/Perceptron", k: "wiki" }, { t: "Perceptrons (book)", u: "https://en.wikipedia.org/wiki/Perceptrons_(book)", k: "wiki" }],
   learnMore: [{ t: "Neural Networks and Deep Learning, Ch.1 (Nielsen)", u: "http://neuralnetworksanddeeplearning.com/chap1.html", k: "book" }, { t: "scikit-learn: Perceptron", u: "https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.Perceptron.html", k: "article" }]

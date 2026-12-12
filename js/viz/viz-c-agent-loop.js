@@ -70,7 +70,7 @@
           add('done', 'Done: ' + T.done); q('.v-agent-loop-step').disabled = true; stopAuto(); render(); return;
         }
         var it = T.its[iter];
-        if (sub === 0) { add('think', rec ? 'That tool call failed. I will read the error and try the same step again, more carefully. Goal: ' + it.think : it.think); sub = 1; }
+        if (sub === 0) { add('think', rec ? 'That tool call failed. I will read the error message and try the same step again, more carefully.' : it.think); sub = 1; }
         else if (sub === 1) { add('choose', 'Use the ' + it.tool + ' tool.'); tool = it.tool; sub = 2; }
         else if (sub === 2) { add('act', 'Call ' + it.tool + '("' + it.input + '")'); sub = 3; }
         else {

@@ -45,7 +45,7 @@
         '<button class="v-scaling-laws-btn v-scaling-laws-reset">Reset</button></div>' +
         '<div class="v-scaling-laws-stat v-scaling-laws-s2"></div>' +
         '<div class="v-scaling-laws-stat"><b>What you\'re seeing:</b> chart 1 shows a "power law": the dashed straight line is the reducible part of the loss (the part more scale can remove); the solid curve adds a floor of irreducible loss, so it bends flat. Chart 2 fixes the compute budget (using the rule of thumb C &asymp; 6 x N x D) and asks how to split it: too big a model with too little data is wasteful, and so is the reverse.</div>' +
-        '<div class="v-scaling-laws-toy">Schematic, not data. The curves come from a formula, L = E + A/N<sup>a</sup> + B/D<sup>b</sup>, with constants of the same size as the published Chinchilla paper (Hoffmann et al., 2022). Real laws differ by model family, dataset and loss; do not read exact numbers off this chart.</div>';
+        '<div class="v-scaling-laws-toy">Schematic, not data. The curves come from a formula, L = E + A/N<sup>a</sup> + B/D<sup>b</sup>, with constants of the same size as the published Chinchilla paper (Hoffmann et al., 2022). Real laws differ by model family, dataset and loss; do not read exact numbers off this chart. (The often-quoted rule of about 20 tokens per parameter comes from the paper's own analysis; this simple formula gives a different ratio.)</div>';
       var q = function (s) { return root.querySelector(s); };
       var c1 = q('.v-scaling-laws-c1'), c2 = q('.v-scaling-laws-c2'), g1 = c1.getContext('2d'), g2 = c2.getContext('2d');
       var mode = 'N', W = 600, H1 = 300, H2 = 250;
@@ -98,7 +98,7 @@
         // slope
         var s = (Math.log10(red(mx + 0.5, p)) - Math.log10(red(mx - 0.5, p) )) / 1;
         var sl = -s;
-        q('.v-scaling-laws-s1').innerHTML = '<b>' + m.unit.split(' ')[0] + ' = 10^' + mx.toFixed(1) + '</b> &rarr; reducible loss <b>' + mr.toFixed(3) + '</b>, total loss <b>' + (mr + p.E).toFixed(3) + '</b>. Slope on the log-log chart: <b>-' + sl.toFixed(2) + '</b>, so 10&times; more makes reducible loss ' + (Math.pow(10, sl)).toFixed(1) + '&times; smaller.' + (mode === 'C' ? ' (Compute line is the best split of each budget, so its slope is derived, not set.)' : '');
+        q('.v-scaling-laws-s1').innerHTML = '<b>' + m.name.toLowerCase() + ' = 10^' + mx.toFixed(1) + '</b> &rarr; reducible loss <b>' + mr.toFixed(3) + '</b>, total loss <b>' + (mr + p.E).toFixed(3) + '</b>. Slope on the log-log chart: <b>-' + sl.toFixed(2) + '</b>, so 10&times; more makes reducible loss ' + (Math.pow(10, sl)).toFixed(1) + '&times; smaller.' + (mode === 'C' ? ' (Compute line is the best split of each budget, so its slope is derived, not set.)' : '');
       }
 
       function draw2() {
@@ -119,7 +119,7 @@
         // user split: slider 0..100 spans log N range
         var un = lo + (hi - lo) * (1 - (+q('.v-scaling-laws-split').value) / 100); // right = more data = smaller model
         var uN = Math.pow(10, un), uD = Math.pow(10, logC) / (6 * uN), ul = L(uN, uD, p.E, A_EXP, B_EXP, A0, B0);
-        g.fillStyle = P.fg; g.beginPath(); g.arc(X(un), Y(ul), 6, 0, 7); g.fill(); g.textAlign = X(un) > w - 120 ? 'right' : 'left'; g.fillText('your split', X(un) + (X(un) > w - 120 ? -9 : 9), Y(ul) + 14);
+        g.fillStyle = P.fg; g.beginPath(); g.arc(X(un), Y(ul), 6, 0, 7); g.fill(); g.textAlign = X(un) > w - 120 ? 'right' : 'left'; g.fillText('your split', X(un) + (X(un) > w - 120 ? -9 : 9), Y(ul) - 12 - (Math.abs(un - opt.n) < 0.8 ? 12 : 0));
         var oN = Math.pow(10, opt.n), oD = Math.pow(10, logC) / (6 * oN), fmt = function (v) { var e = Math.floor(Math.log10(v)); return (v / Math.pow(10, e)).toFixed(1) + 'e' + e; };
         q('.v-scaling-laws-s2').innerHTML = '<b>Your split:</b> N = ' + fmt(uN) + ' params, D = ' + fmt(uD) + ' tokens (' + (uD / uN).toFixed(0) + ' tokens per parameter), loss ' + ul.toFixed(3) + '. <b>Optimum:</b> N = ' + fmt(oN) + ', D = ' + fmt(oD) + ' (' + (oD / oN).toFixed(0) + ' tokens per parameter), loss ' + opt.l.toFixed(3) + '. Gap: ' + (ul - opt.l).toFixed(3) + '.';
         draw2.opt = un;

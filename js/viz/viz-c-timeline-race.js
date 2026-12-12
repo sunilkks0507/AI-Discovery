@@ -32,20 +32,20 @@
         '<canvas class="v-timeline-race-cv" role="img" aria-label="Log-scale chart of training compute of landmark AI systems by year"></canvas>' +
         '<div class="v-timeline-race-row"><button class="v-timeline-race-btn pri v-timeline-race-play">Play</button><label for="v-timeline-race-y">Year</label><input id="v-timeline-race-y" class="v-timeline-race-y" type="range" min="' + Y0 + '" max="' + Y1 + '" step="0.1" value="' + Y0 + '"><b class="v-timeline-race-yv">1950</b><button class="v-timeline-race-btn v-timeline-race-reset">Reset</button></div>' +
         '<div class="v-timeline-race-stat v-timeline-race-info"></div>' +
-        '<div class="v-timeline-race-stat"><b>What you\'re seeing:</b> each dot is a landmark system, placed by when it appeared and roughly how many arithmetic operations (FLOP) went into training it. The vertical axis is logarithmic: every gridline is 10 times more than the one below it, so a straight climb means exponential growth. The dotted line is a guide, about 4 to 5 times more compute per year for frontier systems since around 2010.</div>' +
+        '<div class="v-timeline-race-stat"><b>What you\'re seeing:</b> each dot is a landmark system, placed by when it appeared and roughly how many arithmetic operations (FLOP) went into training it. The vertical axis is logarithmic: every gridline is 10 times more than the one below it, so a straight climb means exponential growth. Note the year axis is stretched after 2010 so recent systems are readable. The dotted line is a guide, about 4 to 5 times more compute per year for frontier systems since around 2010.</div>' +
         '<div class="v-timeline-race-toy">Approximate, order-of-magnitude values, in the spirit of Epoch AI\'s published trends (source: Epoch AI, epoch.ai). Individual numbers are estimates, often uncertain by several times, and some recent ones are unconfirmed; trust the overall shape, not any single dot.</div>';
       var q = function (s) { return root.querySelector(s); }, cv = q('.v-timeline-race-cv'), g = cv.getContext('2d');
       var yr = Y0, W = 600, H = 380, raf = 0, last = 0, playing = false, reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
       function pal() { var cs = getComputedStyle(el), v = function (n, d) { return cs.getPropertyValue(n).trim() || d; }; return { fg: v('--fg', '#e6e9f2'), muted: v('--muted', '#8b93a7'), accent: v('--accent', '#7aa2ff'), accent2: v('--accent2', '#c792ea'), good: v('--good', '#5fd39a'), line: v('--line', '#2a3144'), bg2: v('--bg-2', '#171c2b') }; }
-      function layout() { W = Math.max(280, el.clientWidth - 2); H = W < 480 ? 340 : 380; var dpr = window.devicePixelRatio || 1; cv.style.width = W + 'px'; cv.style.height = H + 'px'; cv.width = W * dpr; cv.height = H * dpr; g.setTransform(dpr, 0, 0, dpr, 0, 0); draw(); }
+      function layout() { W = Math.max(280, el.clientWidth - 2); H = W < 480 ? 360 : 420; var dpr = window.devicePixelRatio || 1; cv.style.width = W + 'px'; cv.style.height = H + 'px'; cv.width = W * dpr; cv.height = H * dpr; g.setTransform(dpr, 0, 0, dpr, 0, 0); draw(); }
 
       function draw() {
         var P = pal(), L = 46, R = 12, T = 12, B = 30, i;
-        var X = function (y) { return L + (y - Y0) / (Y1 - Y0) * (W - L - R); }, Y = function (l) { return T + (HI - l) / (HI - LO) * (H - T - B); };
+        var pw = W - L - R, X = function (y) { return y < 2010 ? L + (y - Y0) / 60 * 0.28 * pw : L + 0.28 * pw + (y - 2010) / 16 * 0.72 * pw; }, Y = function (l) { return T + (HI - l) / (HI - LO) * (H - T - B); };
         g.clearRect(0, 0, W, H); g.fillStyle = P.bg2; g.fillRect(0, 0, W, H); g.font = '11px system-ui'; g.textBaseline = 'middle';
         for (i = LO; i <= HI; i += 4) { g.strokeStyle = P.line; g.beginPath(); g.moveTo(L, Y(i)); g.lineTo(W - R, Y(i)); g.stroke(); g.fillStyle = P.muted; g.textAlign = 'right'; g.fillText('1e' + i, L - 5, Y(i)); }
-        for (i = 1950; i <= 2020; i += 10) { g.strokeStyle = P.line; g.beginPath(); g.moveTo(X(i), T); g.lineTo(X(i), H - B); g.stroke(); g.fillStyle = P.muted; g.textAlign = 'center'; g.fillText(String(i), X(i), H - B + 12); }
-        g.fillStyle = P.muted; g.fillText('2026', X(2026) - 10, H - B + 12); g.save(); g.translate(11, (T + H - B) / 2); g.rotate(-Math.PI / 2); g.textAlign = 'center'; g.fillText('training compute (FLOP, log scale)', 0, 0); g.restore();
+        [1950, 1970, 1990, 2010, 2015, 2020].forEach(function (i) { g.strokeStyle = P.line; g.beginPath(); g.moveTo(X(i), T); g.lineTo(X(i), H - B); g.stroke(); g.fillStyle = P.muted; g.textAlign = 'center'; g.fillText(String(i), X(i), H - B + 12); });
+        g.fillStyle = P.muted; g.fillText('2026', X(2026) - 8, H - B + 12); g.save(); g.translate(11, (T + H - B) / 2); g.rotate(-Math.PI / 2); g.textAlign = 'center'; g.fillText('training compute (FLOP, log scale)', 0, 0); g.restore();
         // guide trend line
         var tl = function (y) { return 17.7 + (y - 2012) * Math.log10(4.5); };
         g.setLineDash([3, 5]); g.strokeStyle = P.accent2; g.globalAlpha = 0.8; g.beginPath(); var y0 = 2010, y1 = Math.min(yr, 2026);

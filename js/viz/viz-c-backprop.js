@@ -26,7 +26,7 @@
       root.innerHTML =
         '<div class="v-backprop-row"><button class="v-backprop-btn pri v-backprop-next">Next step</button><button class="v-backprop-btn v-backprop-auto">Autoplay</button><button class="v-backprop-btn v-backprop-reset">Reset</button>' +
         '<label>Learning rate <input class="v-backprop-lr" type="range" min="1" max="30" value="10"> <b class="v-backprop-lrv">1.0</b></label><span class="v-backprop-note v-backprop-meta"></span></div>' +
-        '<svg class="v-backprop-svg" viewBox="0 0 560 270" role="img" aria-label="A 2-2-1 neural network with numbers"></svg>' +
+        '<svg class="v-backprop-svg" viewBox="0 0 600 270" role="img" aria-label="A 2-2-1 neural network with numbers"></svg>' +
         '<div class="v-backprop-panel" aria-live="polite"></div>' +
         '<div class="v-backprop-note"><b>What you\'re seeing:</b> blue numbers are the forward pass (inputs flowing right), red numbers are gradients flowing back (how much each weight contributed to the error). Last step nudges every weight a little against its gradient, and the loss shrinks the next round. Sigmoid neurons, no biases, one training example (inputs 0.6 and 0.9, target 0.9), so all arithmetic fits on screen.</div>';
       var q = function (s) { return root.querySelector(s); }, svg = q('.v-backprop-svg'), panel = q('.v-backprop-panel');
@@ -61,7 +61,7 @@
 
       function render() {
         var c = calc(), s = step, n = TXT.length;
-        var P = { x: [[60, 85], [60, 185]], h: [[270, 85], [270, 185]], o: [460, 135] };
+        var P = { x: [[60, 85], [60, 185]], h: [[270, 85], [270, 185]], o: [450, 135] };
         var E = [[P.x[0], P.h[0], 0], [P.x[1], P.h[0], 1], [P.x[0], P.h[1], 2], [P.x[1], P.h[1], 3], [P.h[0], P.o, 4], [P.h[1], P.o, 5]];
         var gradStep = [8, 8, 8, 8, 6, 6];
         var h = '<defs><marker id="v-backprop-ar" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="var(--bad,#ff7a7a)"/></marker></defs>';
@@ -77,8 +77,8 @@
         h += node(P.x[0], 'x1', X[0], fw) + node(P.x[1], 'x2', X[1], fw);
         h += node(P.h[0], 'h1', s >= 2 ? f(c.a1) : (s >= 1 ? 'z ' + f(c.z1, 2) : '?'), fw) + node(P.h[1], 'h2', s >= 2 ? f(c.a2) : (s >= 1 ? 'z ' + f(c.z2, 2) : '?'), fw);
         h += node(P.o, 'y', s >= 3 ? f(c.y) : '?', fw);
-        h += '<text x="' + (P.o[0] + 40) + '" y="' + (P.o[1] - 6) + '" font-size="12" fill="var(--muted,#8b93a7)">target ' + TARGET + '</text>';
-        if (s >= 4) h += '<text x="' + (P.o[0] + 40) + '" y="' + (P.o[1] + 12) + '" font-size="13" font-weight="600" fill="var(--good,#5fd39a)">loss ' + f(c.loss, 4) + '</text>';
+        h += '<text x="' + (P.o[0] + 34) + '" y="' + (P.o[1] - 6) + '" font-size="12" fill="var(--muted,#8b93a7)">target ' + TARGET + '</text>';
+        if (s >= 4) h += '<text x="' + (P.o[0] + 34) + '" y="' + (P.o[1] + 12) + '" font-size="13" font-weight="600" fill="var(--good,#5fd39a)">loss ' + f(c.loss, 4) + '</text>';
         if (s >= 5) h += '<text x="' + P.o[0] + '" y="' + (P.o[1] + 46) + '" text-anchor="middle" font-size="12" fill="var(--bad,#ff7a7a)">δ ' + f(c.do_, 3) + '</text>';
         if (s >= 7) { h += '<text x="' + P.h[0][0] + '" y="' + (P.h[0][1] - 36) + '" text-anchor="middle" font-size="12" fill="var(--bad,#ff7a7a)">δ ' + f(c.dh1, 4) + '</text><text x="' + P.h[1][0] + '" y="' + (P.h[1][1] + 46) + '" text-anchor="middle" font-size="12" fill="var(--bad,#ff7a7a)">δ ' + f(c.dh2, 4) + '</text>'; }
         h += '<text x="10" y="260" font-size="11" fill="var(--muted,#8b93a7)">forward = blue &nbsp; gradient (∇) / delta (δ) = red</text>';

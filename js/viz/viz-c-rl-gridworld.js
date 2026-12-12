@@ -37,7 +37,7 @@
         '<button class="v-rl-gridworld-btn v-rl-gridworld-play" aria-pressed="false">Pause</button>' +
         '<button class="v-rl-gridworld-btn v-rl-gridworld-forget">Forget learning</button>' +
         '<button class="v-rl-gridworld-btn v-rl-gridworld-reset">Reset</button>' +
-        '<label>Speed <input class="v-rl-gridworld-speed" type="range" min="0" max="100" value="45"></label>' +
+        '<label>Speed <input class="v-rl-gridworld-speed" type="range" min="0" max="100" value="62"></label>' +
         '<label>Explore (epsilon) <input class="v-rl-gridworld-eps" type="range" min="0" max="100" value="20"> <b class="v-rl-gridworld-epsv">0.20</b></label></div>' +
         '<div class="v-rl-gridworld-stat v-rl-gridworld-info"></div>' +
         '<canvas class="v-rl-gridworld-cv v-rl-gridworld-chart" style="cursor:default" role="img" aria-label="Reward per episode chart"></canvas>' +
@@ -140,7 +140,7 @@
       root.querySelectorAll('.v-rl-gridworld-tool').forEach(function (b) { b.addEventListener('click', function () { tool = b.getAttribute('data-t'); root.querySelectorAll('.v-rl-gridworld-tool').forEach(function (o) { o.setAttribute('aria-pressed', o === b); }); }); });
       q('.v-rl-gridworld-play').addEventListener('click', function () { playing = !playing; this.textContent = playing ? 'Pause' : 'Play'; });
       q('.v-rl-gridworld-forget').addEventListener('click', function () { resetQ(); });
-      q('.v-rl-gridworld-reset').addEventListener('click', function () { loadDefault(); q('.v-rl-gridworld-eps').value = 20; q('.v-rl-gridworld-speed').value = 45; q('.v-rl-gridworld-epsv').textContent = '0.20'; });
+      q('.v-rl-gridworld-reset').addEventListener('click', function () { loadDefault(); q('.v-rl-gridworld-eps').value = 20; q('.v-rl-gridworld-speed').value = 62; q('.v-rl-gridworld-epsv').textContent = '0.20'; });
       q('.v-rl-gridworld-eps').addEventListener('input', function () { q('.v-rl-gridworld-epsv').textContent = eps().toFixed(2); });
       if (reduce) q('.v-rl-gridworld-play').textContent = 'Play';
       loadDefault(); layout();
