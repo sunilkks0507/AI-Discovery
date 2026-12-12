@@ -96,7 +96,7 @@ AI.timeline.push(
   people:["sam-altman","greg-brockman","ilya-sutskever"], concepts:["gpt","multimodal-models","rlhf"],
   sources:[{t:"GPT-4 Technical Report",u:"https://arxiv.org/abs/2303.08774",k:"paper"},{t:"GPT-4",u:"https://en.wikipedia.org/wiki/GPT-4",k:"wiki"}] },
 { id:"claude-1-2023", year:2023, date:"2023-03-14", title:"Anthropic releases Claude", cat:"model", era:"generative", impact:2,
-  summary:"Anthropic made its first Claude assistant available to select partners and via API, trained with Constitutional AI. Claude 2 followed in July 2023 with a 100K-token context window earlier in the spring.",
+  summary:"Anthropic made its first Claude assistant available to select partners and via API, trained with Constitutional AI. A 100K-token context window arrived in May and Claude 2 followed in July 2023.",
   eli5:"A new AI assistant from a safety-focused company joined the field.",
   people:["dario-amodei","daniela-amodei"], concepts:["constitutional-ai","long-context"],
   sources:[{t:"Claude (language model)",u:"https://en.wikipedia.org/wiki/Claude_(language_model)",k:"wiki"},{t:"Anthropic",u:"https://www.anthropic.com/",k:"official"}] },
