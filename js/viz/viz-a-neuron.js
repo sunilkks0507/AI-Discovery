@@ -47,7 +47,7 @@ H.CSS = [
 '§read{margin:10px 0 0;font-size:14px;min-height:3em;color:var(--fg,#e8ecf8)}',
 '§read em{font-style:normal;color:var(--accent2,#ffb86b);font-weight:600}',
 '§tag{display:inline-block;font-size:12px;color:var(--muted,#9aa3c2);margin-right:4px}',
-'§dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:baseline}',
+'§dot{border:1px solid rgba(255,255,255,.5);display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:baseline}',
 '@media (prefers-reduced-motion:reduce){§root *{transition:none!important;animation:none!important}}'
 ].join('\n');
 
@@ -163,6 +163,7 @@ AI.viz['neuron'] = {
     };
     var LBL = { sigmoid: 'Sigmoid', tanh: 'Tanh', relu: 'ReLU', step: 'Step' };
     var RNG = { sigmoid: [0, 1], tanh: [-1, 1], relu: [0, 4], step: [0, 1] };
+    var sg = function (v) { return (v > 0 ? '+' : '') + v.toFixed(2); };
     var bar = S.bar();
     H.mk(bar, 'span', S.P + 'tag', 'Activation:');
     var abtn = {};
@@ -178,7 +179,6 @@ AI.viz['neuron'] = {
       var s = S.slider(grid, name, min, max, step, get(), function (v) { set(v); sync(); }, f);
       sl.push({ s: s, get: get }); return s;
     }
-    var sg = function (v) { return (v > 0 ? '+' : '') + v.toFixed(2); };
     for (var i = 0; i < 3; i++) (function (i) {
       add(names[i] + ' (input)', 0, 1, 0.01, function () { return X[i]; }, function (v) { X[i] = v; }, function (v) { return v.toFixed(2); });
       add(names[i] + ' weight', -2, 2, 0.05, function () { return W[i]; }, function (v) { W[i] = v; }, sg);

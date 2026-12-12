@@ -47,7 +47,7 @@ H.CSS = [
 '§read{margin:10px 0 0;font-size:14px;min-height:3em;color:var(--fg,#e8ecf8)}',
 '§read em{font-style:normal;color:var(--accent2,#ffb86b);font-weight:600}',
 '§tag{display:inline-block;font-size:12px;color:var(--muted,#9aa3c2);margin-right:4px}',
-'§dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:baseline}',
+'§dot{border:1px solid rgba(255,255,255,.5);display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:baseline}',
 '@media (prefers-reduced-motion:reduce){§root *{transition:none!important;animation:none!important}}'
 ].join('\n');
 
@@ -145,5 +145,147 @@ H.text = function (g, s, x, y, col, size, align, weight) {
   g.textAlign = align || 'left'; g.textBaseline = 'middle'; g.fillText(s, x, y);
 };
 
+AI.viz['perceptron'] = {
+  title: 'Teach a perceptron to draw a line',
+  caption: 'Click to drop dots of two colours, then press Step or Auto-train and watch the line get nudged until every dot is on the correct side.',
+  height: 560,
+  mount: function (el, ctx) {
+    var S = H.start(el, 'perceptron', '', ctx);
+    var pts = [], w = [0.3, -0.2], b = 0.1, lr = 0.15, idx = 0, updates = 0, focus = -1, focusT = 0;
+    var cls = 0, auto = false, acc = 0, hidden = false, mlp = null, steps = 0, msg = '';
+    var rnd = H.rng(7);
+    var bar = S.bar();
+    var bBlue = S.btn(bar, '<span class="' + S.P + 'dot" style="background:var(--accent,#7c9cff)"></span>Place blue', function () { cls = 0; sync(); }, true);
+    var bOrg = S.btn(bar, '<span class="' + S.P + 'dot" style="background:var(--accent-2,#ffb86b)"></span>Place orange', function () { cls = 1; sync(); }, true);
+    H.mk(bar, 'span', 'sp');
+    S.btn(bar, 'Reset', function () { reset(); });
+    var bar2 = S.bar();
+    var bStep = S.btn(bar2, 'Step', function () { if (hidden) trainMlp(15); else step(); S.redraw(); status(); });
+    var bAuto = S.btn(bar2, 'Auto-train', function () { auto = !auto; sync(); }, true);
+    S.btn(bar2, 'Preset: separable', function () { preset('easy'); });
+    S.btn(bar2, 'Preset: XOR', function () { preset('xor'); });
+    S.btn(bar2, 'Clear dots', function () { pts = []; resetModel(); S.redraw(); status(); });
+    var bHid = S.btn(bar2, 'Hint: add a hidden layer', function () { hidden = !hidden; if (hidden && !mlp) initMlp(); sync(); status(); S.redraw(); }, true);
+    var cv = S.cv(S.root, function (W) { return H.clamp(W * 0.62, 260, 400); }, draw, 'Plane with blue and orange dots and the perceptron decision line');
+    var read = H.mk(S.root, 'div', S.P + 'read');
+    S.what('Each dot is one example; its colour is the right answer. The shaded halves are what the perceptron currently predicts. When a dot lands on the wrong side, it nudges the line (weights) toward that dot. Click a dot to remove it; shift-click (or right-click) places the other colour.');
+
+    function sync() {
+      bBlue.setAttribute('aria-pressed', cls === 0); bOrg.setAttribute('aria-pressed', cls === 1);
+      bAuto.setAttribute('aria-pressed', auto); bHid.setAttribute('aria-pressed', hidden);
+      bAuto.textContent = auto ? 'Pause' : 'Auto-train';
+    }
+    function jitter(cx, cy, s, c, n) { for (var i = 0; i < n; i++) pts.push({ x: H.clamp(cx + H.gauss(rnd) * s, -0.95, 0.95), y: H.clamp(cy + H.gauss(rnd) * s, -0.95, 0.95), c: c }); }
+    function preset(k) {
+      pts = [];
+      if (k === 'easy') { jitter(-0.5, -0.35, 0.16, 0, 9); jitter(0.5, 0.4, 0.16, 1, 9); }
+      else { jitter(-0.5, -0.5, 0.12, 0, 5); jitter(0.5, 0.5, 0.12, 0, 5); jitter(-0.5, 0.5, 0.12, 1, 5); jitter(0.5, -0.5, 0.12, 1, 5); }
+      resetModel(); S.redraw(); status();
+    }
+    function resetModel() { w = [0.3, -0.2]; b = 0.1; idx = 0; updates = 0; focus = -1; steps = 0; initMlp(); }
+    function reset() { auto = false; hidden = false; cls = 0; pts = []; preset('easy'); sync(); }
+    function pred(p) { return w[0] * p.x + w[1] * p.y + b > 0 ? 1 : 0; }
+    function mistakes() {
+      var m = 0;
+      for (var i = 0; i < pts.length; i++) if ((hidden ? +(mlpP(pts[i].x, pts[i].y) > 0.5) : pred(pts[i])) !== pts[i].c) m++;
+      return m;
+    }
+    function step() {
+      var n = pts.length; if (!n) return false;
+      for (var k = 0; k < n; k++) {
+        var i = (idx + k) % n, p = pts[i], e = p.c - pred(p);
+        if (e) { w[0] += lr * e * p.x; w[1] += lr * e * p.y; b += lr * e; idx = i + 1; focus = i; focusT = 1; updates++; return true; }
+      }
+      focus = -1; return false;
+    }
+    // tiny hidden-layer network (2-6-1, tanh), real gradient descent
+    var NH = 6;
+    function initMlp() {
+      var r = H.rng(3 + Math.floor(Math.random() * 1000));
+      mlp = { W1: [], b1: [], W2: [], b2: 0 };
+      for (var j = 0; j < NH; j++) { mlp.W1.push([H.gauss(r) * 0.9, H.gauss(r) * 0.9]); mlp.b1.push(H.gauss(r) * 0.3); mlp.W2.push(H.gauss(r) * 0.6); }
+    }
+    function mlpP(x, y) {
+      var z = mlp.b2;
+      for (var j = 0; j < NH; j++) z += mlp.W2[j] * Math.tanh(mlp.W1[j][0] * x + mlp.W1[j][1] * y + mlp.b1[j]);
+      return 1 / (1 + Math.exp(-z));
+    }
+    function trainMlp(n) {
+      if (!pts.length) return;
+      var lrm = 0.6;
+      for (var it = 0; it < n; it++) {
+        var gW1 = [], gb1 = [], gW2 = [], gb2 = 0, j;
+        for (j = 0; j < NH; j++) { gW1.push([0, 0]); gb1.push(0); gW2.push(0); }
+        pts.forEach(function (p) {
+          var h = [], z = mlp.b2, j;
+          for (j = 0; j < NH; j++) { h[j] = Math.tanh(mlp.W1[j][0] * p.x + mlp.W1[j][1] * p.y + mlp.b1[j]); z += mlp.W2[j] * h[j]; }
+          var d = 1 / (1 + Math.exp(-z)) - p.c; gb2 += d;
+          for (j = 0; j < NH; j++) { gW2[j] += d * h[j]; var dh = d * mlp.W2[j] * (1 - h[j] * h[j]); gW1[j][0] += dh * p.x; gW1[j][1] += dh * p.y; gb1[j] += dh; }
+        });
+        var N = pts.length; mlp.b2 -= lrm * gb2 / N;
+        for (j = 0; j < NH; j++) { mlp.W2[j] -= lrm * gW2[j] / N; mlp.W1[j][0] -= lrm * gW1[j][0] / N; mlp.W1[j][1] -= lrm * gW1[j][1] / N; mlp.b1[j] -= lrm * gb1[j] / N; }
+      }
+      steps += n;
+    }
+    function status() {
+      var m = mistakes(), n = pts.length, t;
+      if (!n) t = 'Click the plane to add some dots (or load a preset).';
+      else if (hidden) t = 'Hidden layer ON: a small 2–6–1 network (' + steps + ' training steps) bends the boundary. Wrong dots: <b>' + m + '</b> of ' + n + '.' + (m === 0 ? ' <em>Solved — curved regions need more than one line.</em>' : '');
+      else if (m === 0) t = '<em>Converged!</em> After ' + updates + ' nudges every dot is on the right side. Wrong dots: 0 of ' + n + '.';
+      else {
+        t = 'Nudges so far: ' + updates + '. Wrong dots: <b>' + m + '</b> of ' + n + '.';
+        if (updates > 250) t += ' <em>Still not converging</em> — no single straight line can separate these dots (this is the XOR problem). Try the hidden-layer hint.';
+      }
+      read.innerHTML = t;
+    }
+    function draw(o, C) {
+      var g = o.g, W = o.w, Hh = o.h;
+      g.clearRect(0, 0, W, Hh);
+      function px(x) { return (x + 1) / 2 * W; } function py(y) { return (1 - y) / 2 * Hh; }
+      var c0 = H.rgb(C.accent), c1 = H.rgb(C.accent2);
+      var R = 56, off = document.createElement('canvas'); off.width = off.height = R;
+      var og = off.getContext('2d'), im = og.createImageData(R, R), nrm = Math.hypot(w[0], w[1]) || 1;
+      for (var j = 0; j < R; j++) for (var i = 0; i < R; i++) {
+        var x = (i + 0.5) / R * 2 - 1, y = 1 - (j + 0.5) / R * 2, p1, a;
+        if (hidden) { p1 = mlpP(x, y); a = 0.12 + 0.34 * Math.abs(p1 - 0.5) * 2; }
+        else { var s = (w[0] * x + w[1] * y + b) / nrm; p1 = s > 0 ? 1 : 0; a = 0.12 + 0.3 * Math.tanh(Math.abs(s) * 2.5); }
+        var col = p1 > 0.5 ? c1 : c0, q = (j * R + i) * 4;
+        im.data[q] = col[0]; im.data[q + 1] = col[1]; im.data[q + 2] = col[2]; im.data[q + 3] = a * 255;
+      }
+      og.putImageData(im, 0, 0);
+      g.imageSmoothingEnabled = true; g.drawImage(off, 0, 0, W, Hh);
+      g.strokeStyle = C.grid; g.lineWidth = 1; g.beginPath(); g.moveTo(W / 2, 0); g.lineTo(W / 2, Hh); g.moveTo(0, Hh / 2); g.lineTo(W, Hh / 2); g.stroke();
+      if (!hidden) {
+        var cx = -b * w[0] / (nrm * nrm), cy = -b * w[1] / (nrm * nrm), dx = -w[1] / nrm, dy = w[0] / nrm;
+        g.strokeStyle = C.fg; g.lineWidth = 2.5; g.beginPath(); g.moveTo(px(cx - dx * 4), py(cy - dy * 4)); g.lineTo(px(cx + dx * 4), py(cy + dy * 4)); g.stroke();
+      }
+      pts.forEach(function (p, i) {
+        var wrong = (hidden ? mlpP(p.x, p.y) > 0.5 : pred(p) === 1) !== (p.c === 1);
+        g.beginPath(); g.arc(px(p.x), py(p.y), 6.5, 0, 7); g.fillStyle = p.c ? C.accent2 : C.accent; g.fill();
+        g.lineWidth = wrong ? 2.5 : 1.5; g.strokeStyle = wrong ? C.bad : C.bg; g.stroke();
+        if (i === focus && !hidden) { g.beginPath(); g.arc(px(p.x), py(p.y), 11 + (1 - focusT) * 8, 0, 7); g.strokeStyle = C.fg; g.lineWidth = 1.5; g.globalAlpha = Math.max(0.2, focusT); g.stroke(); g.globalAlpha = 1; }
+      });
+      if (!pts.length) H.text(g, 'Click anywhere to place dots', W / 2, Hh / 2, C.muted, 14, 'center');
+      H.text(g, 'wrong dots are outlined in pink', 8, Hh - 10, C.muted, 11, 'left');
+    }
+    cv.c.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+    cv.c.addEventListener('pointerdown', function (e) {
+      e.preventDefault(); var q = cv.pos(e);
+      for (var i = 0; i < pts.length; i++) if (Math.hypot((pts[i].x + 1) / 2 * cv.w - q.x, (1 - pts[i].y) / 2 * cv.h - q.y) < 11) { pts.splice(i, 1); focus = -1; S.redraw(); status(); return; }
+      var c = (e.shiftKey || e.button === 2) ? 1 - cls : cls;
+      pts.push({ x: q.x / cv.w * 2 - 1, y: 1 - q.y / cv.h * 2, c: c }); S.redraw(); status();
+    });
+    var acc2 = 0;
+    S.run(function (dt) {
+      if (focusT > 0) { focusT = Math.max(0, focusT - dt / 500); S.redraw(); }
+      if (!auto) return;
+      acc2 += dt;
+      if (hidden) { trainMlp(8); S.redraw(); status(); return; }
+      if (acc2 > 110) { acc2 = 0; var moved = step(); S.redraw(); status(); if (!moved) { auto = false; sync(); } }
+    });
+    reset();
+    return { destroy: S.destroy };
+  }
+};
 
 })();
