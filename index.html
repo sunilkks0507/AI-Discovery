@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Story of AI — From Myths to Machines That Think</title>
+<meta name="description" content="An illustrated, interactive, source-cited history of artificial intelligence: timeline, breakthroughs, concepts, people, papers and capabilities — explained simply.">
+<meta name="theme-color" content="#0b1020">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta property="og:title" content="The Story of AI">
+<meta property="og:description" content="From ancient automata to reasoning machines: the complete, visual, source-cited story of artificial intelligence.">
+<link rel="stylesheet" href="css/style.css">
+<script>try{var t=localStorage.getItem('ai-theme');if(t)document.documentElement.dataset.theme=t;else if(matchMedia('(prefers-color-scheme: light)').matches)document.documentElement.dataset.theme='light'}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top" id="top">
+  <a class="brand" href="#/" aria-label="The Story of AI — home"><span class="logo" aria-hidden="true"></span><span>Story&nbsp;of&nbsp;AI</span></a>
+  <nav id="nav" aria-label="Main"></nav>
+  <div class="tools">
+    <button class="icon-btn" id="searchBtn" title="Search (press /)" aria-label="Search">⌕</button>
+    <button class="icon-btn" id="themeBtn" title="Toggle light/dark" aria-label="Toggle theme">◐</button>
+    <button class="icon-btn menu" id="menuBtn" aria-label="Menu" aria-expanded="false">☰</button>
+  </div>
+</header>
+<div class="progress" id="readProgress" aria-hidden="true"><i></i></div>
+<main id="main" tabindex="-1"><div class="boot"><div class="spinner"></div><p>Loading the story of AI…</p></div></main>
+<footer class="foot" id="foot"></footer>
+<div class="modal" id="searchModal" hidden role="dialog" aria-label="Search">
+  <div class="modal-box">
+    <input id="searchInput" type="search" placeholder="Search concepts, people, papers, events, terms…" autocomplete="off" aria-label="Search everything">
+    <div id="searchResults" role="listbox"></div>
+    <p class="hint">↑↓ to move · Enter to open · Esc to close</p>
+  </div>
+</div>
+<noscript><p style="padding:2rem">This site needs JavaScript to render its interactive content.</p></noscript>
+<script src="js/core.js"></script>
+<script src="js/files.js"></script>
+<script>
+(function(){
+  var list=(window.AI_FILES&&[].concat(AI_FILES.viz,AI_FILES.data))||[];
+  var left=list.length, started=false;
+  function boot(){ if(started)return; started=true; var s=document.createElement('script'); s.src='js/app.js'; document.body.appendChild(s); }
+  if(!left) return boot();
+  list.forEach(function(f){var s=document.createElement('script');s.src=f;s.async=true;s.onload=s.onerror=function(){if(--left===0)boot();};document.body.appendChild(s);});
+})();
+if('serviceWorker' in navigator && location.protocol.indexOf('http')===0) addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})});
+</script>
+</body>
+</html>
