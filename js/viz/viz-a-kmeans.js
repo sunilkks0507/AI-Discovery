@@ -47,7 +47,7 @@ H.CSS = [
 '§read{margin:10px 0 0;font-size:14px;min-height:3em;color:var(--fg,#e8ecf8)}',
 '§read em{font-style:normal;color:var(--accent2,#ffb86b);font-weight:600}',
 '§tag{display:inline-block;font-size:12px;color:var(--muted,#9aa3c2);margin-right:4px}',
-'§dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:baseline}',
+'§dot{border:1px solid rgba(255,255,255,.5);display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:baseline}',
 '@media (prefers-reduced-motion:reduce){§root *{transition:none!important;animation:none!important}}'
 ].join('\n');
 
@@ -145,5 +145,95 @@ H.text = function (g, s, x, y, col, size, align, weight) {
   g.textAlign = align || 'left'; g.textBaseline = 'middle'; g.fillText(s, x, y);
 };
 
+AI.viz['kmeans'] = {
+  title: 'K-means: finding groups on its own',
+  caption: 'Choose how many groups (k), then step through the two-move dance: assign every dot to its nearest centre, then move each centre to the middle of its dots.',
+  height: 520,
+  mount: function (el, ctx) {
+    var S = H.start(el, 'kmeans', '', ctx);
+    var PAL = ['#7c9cff', '#ffb86b', '#5fd3a0', '#ff6b8a', '#c792ea', '#f2e86d', '#4fd1e8', '#ff9f7a'];
+    var k = 3, pts = [], cent = [], asg = null, phase = 'assign', iter = 0, conv = false, run = false, acc = 0, trails = [];
+    var bar = S.bar();
+    var bStep = S.btn(bar, 'Step: assign', function () { run = false; step(); sync(); });
+    var bRun = S.btn(bar, 'Run', function () { run = !run; if (conv) { initC(); } sync(); }, true);
+    S.btn(bar, 'New centres', function () { initC(); sync(); });
+    S.btn(bar, 'New dots', function () { newPts(); initC(); sync(); });
+    H.mk(bar, 'span', 'sp');
+    S.btn(bar, 'Reset', function () { k = 3; sk.set(3); newPts(); initC(); sync(); });
+    var cv = S.cv(S.root, function (w) { return H.clamp(w * 0.6, 260, 400); }, draw, 'Scatter plot of dots grouped into k clusters with moving centres');
+    var grid = H.mk(S.root, 'div', S.P + 'grid');
+    var sk = S.slider(grid, 'Number of groups (k)', 1, 8, 1, k, function (v) { k = v; initC(); sync(); }, function (v) { return v; });
+    var read = H.mk(S.root, 'div', S.P + 'read');
+    S.what('Dots are data with no labels. Big ringed circles are the k centres. Colours show which centre each dot currently belongs to. The computer never sees the "true" groups; it only repeats assign → move until nothing changes. Click the plot to add dots.');
+    var rnd = H.rng(5);
+
+    function newPts() {
+      pts = []; var nb = 3 + Math.floor(Math.random() * 2), r = H.rng(Math.floor(Math.random() * 1e9));
+      for (var b = 0; b < nb; b++) {
+        var cx = 0.15 + r() * 0.7, cy = 0.2 + r() * 0.6, s = 0.05 + r() * 0.04;
+        for (var i = 0; i < 40; i++) pts.push({ x: H.clamp(cx + H.gauss(r) * s, 0.02, 0.98), y: H.clamp(cy + H.gauss(r) * s * 1.2, 0.02, 0.98) });
+      }
+    }
+    function initC() {
+      var idx = [], c = 0; cent = []; trails = [];
+      while (cent.length < Math.min(k, pts.length) && c++ < 999) { var i = Math.floor(Math.random() * pts.length); if (idx.indexOf(i) < 0) { idx.push(i); cent.push({ x: pts[i].x, y: pts[i].y, dx: pts[i].x, dy: pts[i].y }); trails.push([[pts[i].x, pts[i].y]]); } }
+      asg = null; phase = 'assign'; iter = 0; conv = false; status();
+    }
+    function step() {
+      if (conv) return;
+      if (phase === 'assign') {
+        var na = pts.map(function (p) { var bi = 0, bd = 1e9; cent.forEach(function (c, i) { var d = (p.x - c.x) * (p.x - c.x) + (p.y - c.y) * (p.y - c.y); if (d < bd) { bd = d; bi = i; } }); return bi; });
+        var same = asg && na.every(function (v, i) { return v === asg[i]; });
+        asg = na;
+        if (same) { conv = true; run = false; } else phase = 'update';
+      } else {
+        cent.forEach(function (c, i) {
+          var sx = 0, sy = 0, n = 0; pts.forEach(function (p, j) { if (asg[j] === i) { sx += p.x; sy += p.y; n++; } });
+          if (n) { c.x = sx / n; c.y = sy / n; } trails[i].push([c.x, c.y]);
+        });
+        phase = 'assign'; iter++;
+      }
+      status();
+    }
+    function inertia() { var s = 0; if (!asg) return 0; pts.forEach(function (p, j) { var c = cent[asg[j]]; s += (p.x - c.x) * (p.x - c.x) + (p.y - c.y) * (p.y - c.y); }); return s; }
+    function status() {
+      var t;
+      if (conv) t = '<em>Converged</em> after ' + iter + ' rounds: re-assigning the dots changed nothing, so the centres are final. Total squared distance to centres: <b>' + inertia().toFixed(2) + '</b>. Try <b>New centres</b> — a different start can give different groups.';
+      else if (!asg) t = 'Round 0: ' + cent.length + ' centres were dropped on random dots. Press <b>Step</b> to assign every dot to its nearest centre.';
+      else if (phase === 'update') t = 'Round ' + (iter + 1) + ' — dots now coloured by nearest centre (total squared distance <b>' + inertia().toFixed(2) + '</b>). Next: move each centre to the average of its dots.';
+      else t = 'Round ' + iter + ' done — centres moved to the middle of their groups. Next: re-assign the dots.';
+      read.innerHTML = t;
+    }
+    function sync() {
+      bRun.setAttribute('aria-pressed', run); bRun.textContent = run ? 'Pause' : 'Run';
+      bStep.textContent = conv ? 'Converged' : phase === 'assign' ? 'Step: assign' : 'Step: move centres'; bStep.disabled = conv;
+      S.redraw();
+    }
+    function draw(o, C) {
+      var g = o.g, w = o.w, h = o.h; g.clearRect(0, 0, w, h);
+      var X = function (x) { return 12 + x * (w - 24); }, Y = function (y) { return 12 + y * (h - 24); };
+      g.strokeStyle = C.grid; g.lineWidth = 1; for (var i = 1; i < 6; i++) { g.beginPath(); g.moveTo(X(i / 6), 0); g.lineTo(X(i / 6), h); g.moveTo(0, Y(i / 6)); g.lineTo(w, Y(i / 6)); g.stroke(); }
+      if (asg) { g.lineWidth = 1; g.globalAlpha = 0.18; pts.forEach(function (p, j) { var c = cent[asg[j]]; g.strokeStyle = PAL[asg[j] % 8]; g.beginPath(); g.moveTo(X(p.x), Y(p.y)); g.lineTo(X(c.dx), Y(c.dy)); g.stroke(); }); g.globalAlpha = 1; }
+      trails.forEach(function (t, i) { if (t.length < 2) return; g.strokeStyle = PAL[i % 8]; g.lineWidth = 2; g.globalAlpha = 0.6; g.setLineDash([3, 3]); g.beginPath(); t.forEach(function (q, j) { j ? g.lineTo(X(q[0]), Y(q[1])) : g.moveTo(X(q[0]), Y(q[1])); }); g.stroke(); g.setLineDash([]); g.globalAlpha = 1; });
+      pts.forEach(function (p, j) { g.beginPath(); g.arc(X(p.x), Y(p.y), 4, 0, 7); g.fillStyle = asg ? PAL[asg[j] % 8] : C.muted; g.fill(); });
+      cent.forEach(function (c, i) {
+        g.beginPath(); g.arc(X(c.dx), Y(c.dy), 11, 0, 7); g.fillStyle = PAL[i % 8]; g.fill(); g.lineWidth = 3; g.strokeStyle = C.fg; g.stroke();
+        g.beginPath(); g.arc(X(c.dx), Y(c.dy), 11, 0, 7); g.lineWidth = 1; g.strokeStyle = C.bg; g.stroke();
+      });
+    }
+    cv.c.addEventListener('pointerdown', function (e) {
+      var q = cv.pos(e); pts.push({ x: H.clamp((q.x - 12) / (cv.w - 24), 0, 1), y: H.clamp((q.y - 12) / (cv.h - 24), 0, 1) });
+      if (asg) { asg = null; phase = 'assign'; conv = false; } status(); sync();
+    });
+    S.run(function (dt) {
+      var moving = false;
+      cent.forEach(function (c) { var a = 1 - Math.exp(-dt / 110); if (Math.abs(c.x - c.dx) > 1e-4 || Math.abs(c.y - c.dy) > 1e-4) { c.dx += (c.x - c.dx) * a; c.dy += (c.y - c.dy) * a; moving = true; } else { c.dx = c.x; c.dy = c.y; } });
+      if (moving) S.redraw();
+      if (run && !conv) { acc += dt; if (acc > 750) { acc = 0; step(); sync(); } }
+    });
+    newPts(); initC(); sync();
+    return { destroy: S.destroy };
+  }
+};
 
 })();

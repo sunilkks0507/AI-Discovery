@@ -57,7 +57,7 @@
   /* HOME */
   const PATH = ['what-is-ai', 'machine-learning', 'neural-network', 'gradient-descent', 'backpropagation', 'cnn', 'word-embeddings', 'self-attention', 'transformer', 'language-model', 'rlhf', 'reasoning-models', 'agents-tool-use'];
   pages.home = () => {
-    const eras = AI.eras, span = eras.length ? eras[eras.length - 1].end - eras[0].start : 1;
+    const eras = AI.eras, span = 1;
     const path = PATH.map(id => AI.get('concepts', id)).filter(Boolean);
     const big = AI.timeline.filter(e => e.impact === 3);
     return `<section class="hero"><canvas id="heroCv" aria-hidden="true"></canvas><div class="wrap"><div class="in">
@@ -69,7 +69,7 @@
     <div class="wrap">
       <div class="stats">${[['Events', AI.timeline.length], ['Concepts', AI.concepts.length], ['People', AI.people.length], ['Papers & books', AI.papers.length], ['Capabilities', AI.capabilities.length], ['Models', AI.models.length], ['Interactive visuals', Object.keys(AI.viz).length]].map(([l, n]) => `<div class="stat"><b>${n}</b><span>${l}</span></div>`).join('')}</div>
       <section class="block"><div class="sec-h"><div><h2>Eleven eras, one story</h2><p>Click an era to read how it unfolded — what was tried, what failed, and what changed everything.</p></div></div>
-      <div class="ribbon">${eras.map(e => `<a href="#/era/${e.id}" style="--c:${e.color};--w:${Math.max(e.end - e.start, 6)}" title="${esc(e.tagline)}"><b>${esc(e.name)}</b><span>${e.start}–${e.end}</span></a>`).join('')}</div></section>
+      <div class="ribbon">${eras.map(e => `<a href="#/era/${e.id}" style="--c:${e.color};--w:${Math.max(Math.min(e.end - e.start, 40), 6)}" title="${esc(e.tagline)}"><b>${esc(e.name)}</b><span>${yr(e.start)}–${e.end}</span></a>`).join('')}</div></section>
       ${AI.viz['timeline-race'] ? `<section class="block"><div class="sec-h"><div><h2>How fast did it accelerate?</h2><p>Drag through time and watch the compute used to train landmark systems explode.</p></div></div>${vizHost('timeline-race')}</section>` : ''}
       ${path.length ? `<section class="block"><div class="sec-h"><div><h2>Start here: a learning path</h2><p>Follow these ${path.length} concepts in order to go from "what is AI?" to modern AI agents. Your progress is saved on this device.</p></div><a class="btn sm" href="#/concepts">All concepts →</a></div>
       <div class="path">${path.map((c, i) => `<a href="#/concept/${c.id}"><span class="n">${i + 1}</span><b>${esc(c.name)}</b><br><small>${esc((c.eli5 || '').slice(0, 90))}${(c.eli5 || '').length > 90 ? '…' : ''}</small></a>`).join('')}</div></section>` : ''}
@@ -107,12 +107,12 @@
 
   /* STORY / ERAS */
   pages.story = () => `${pageHead('The Story', 'Eleven eras, from mechanical dreams to reasoning machines. Read them in order, like chapters.')}
-    <div class="wrap"><div class="grid wide">${AI.eras.map((e, i) => `<a class="card" href="#/era/${e.id}" style="border-top:4px solid ${e.color}"><div class="meta"><b>Chapter ${i + 1}</b><span>${e.start}–${e.end}</span><span class="chip">${esc(e.mood || '')}</span></div><h3>${esc(e.name)}</h3><p>${esc(e.tagline)}</p><p><b>What changed:</b> ${esc(e.whatChanged || '')}</p></a>`).join('')}</div></div>`;
+    <div class="wrap"><div class="grid wide">${AI.eras.map((e, i) => `<a class="card" href="#/era/${e.id}" style="border-top:4px solid ${e.color}"><div class="meta"><b>Chapter ${i + 1}</b><span>${yr(e.start)}–${e.end}</span><span class="chip">${esc(e.mood || '')}</span></div><h3>${esc(e.name)}</h3><p>${esc(e.tagline)}</p><p><b>What changed:</b> ${esc(e.whatChanged || '')}</p></a>`).join('')}</div></div>`;
   pages.era = id => {
     const e = AI.get('eras', id); if (!e) return notFound();
     const i = AI.eraIndex[id], prev = AI.eras[i - 1], next = AI.eras[i + 1];
     const evs = AI.timeline.filter(t => t.era === id), ppl = AI.people.filter(x => x.era === id), con = AI.concepts.filter(x => x.era === id);
-    return `<div class="page-h" style="--c:${e.color}"><div class="wrap"><div class="crumbs"><a href="#/story">Story</a> › Chapter ${i + 1}</div><span class="kicker" style="color:${e.color}">${e.start}–${e.end} · ${esc(e.mood || '')}</span><h1>${esc(e.name)}</h1><p class="lead">${esc(e.tagline)}</p></div></div>
+    return `<div class="page-h" style="--c:${e.color}"><div class="wrap"><div class="crumbs"><a href="#/story">Story</a> › Chapter ${i + 1}</div><span class="kicker" style="color:${e.color}">${yr(e.start)}–${e.end} · ${esc(e.mood || '')}</span><h1>${esc(e.name)}</h1><p class="lead">${esc(e.tagline)}</p></div></div>
     <div class="wrap"><div class="cols"><article class="prose">${p(e.story)}${callout('eli', 'What changed', e.whatChanged)}${e.keyIdeas && e.keyIdeas.length ? `<h3>Key ideas of the era</h3><ul>${e.keyIdeas.map(k => `<li>${esc(k)}</li>`).join('')}</ul>` : ''}
       <h3>Events in this era</h3>${evs.length ? `<div class="grid">${evs.filter(x => x.impact >= 2).slice(0, 12).map(evCard).join('')}</div><p style="margin-top:1rem"><a class="btn sm" href="#/timeline?era=${id}">All ${evs.length} events →</a></p>` : '<p class="empty">No events yet.</p>'}
       <div style="display:flex;justify-content:space-between;gap:1rem;margin-top:2rem">${prev ? `<a class="btn" href="#/era/${prev.id}">← ${esc(prev.name)}</a>` : '<span></span>'}${next ? `<a class="btn primary" href="#/era/${next.id}">${esc(next.name)} →</a>` : ''}</div></article>
@@ -141,7 +141,7 @@
       if (!list.length) { out.innerHTML = '<div class="empty">Nothing matches those filters.</div>'; return; }
       let h = '<div class="tl">', lastEra = null, lastYear = null;
       list.forEach(e => {
-        if (e.era !== lastEra) { const E = eraOf(e.era); if (E) h += `</div><div class="era-sep" style="--c:${E.color}"><h2><a href="#/era/${E.id}" style="color:inherit">${esc(E.name)}</a> <small style="color:var(--muted);font-weight:400">${E.start}–${E.end}</small></h2><p>${esc(E.tagline)}</p></div><div class="tl">`; lastEra = e.era; }
+        if (e.era !== lastEra) { const E = eraOf(e.era); if (E) h += `</div><div class="era-sep" style="--c:${E.color}"><h2><a href="#/era/${E.id}" style="color:inherit">${esc(E.name)}</a> <small style="color:var(--muted);font-weight:400">${yr(E.start)}–${E.end}</small></h2><p>${esc(E.tagline)}</p></div><div class="tl">`; lastEra = e.era; }
         if (e.year !== lastYear) { h += `<div class="tl-year" style="--c:${eraColor(e.era)}"><b>${yr(e.year)}</b></div>`; lastYear = e.year; }
         h += `<article class="ev" id="ev-${e.id}" style="--c:${CAT[e.cat] || 'var(--accent)'}" tabindex="0" role="button" aria-expanded="false"><h3>${e.impact >= 3 ? '<span class="star" title="Major milestone">★</span>' : ''}${esc(e.title)} <span class="chip dot" style="--c:${CAT[e.cat]}">${CATN[e.cat] || e.cat}</span></h3><p class="sum">${esc(e.eli5 || e.summary)}</p>
           <div class="more">${e.eli5 ? `<p>${esc(e.summary)}</p>` : ''}${e.date ? `<p class="meta"><b>Date:</b> ${esc(e.date)}</p>` : ''}${chipsOf(e.people, personChip)}${chipsOf(e.concepts, conceptChip)}${srcList(e.sources)}</div></article>`;
@@ -316,7 +316,7 @@
   pages.about = () => `${pageHead('About, method & sources')}<div class="wrap"><div class="prose">
     <h2>What this is</h2><p>An open, visual, beginner-friendly encyclopedia of artificial intelligence — its history, breakthroughs, people, papers and capabilities — built as an offline-capable web app (PWA). Install it from your browser menu to use it without internet.</p>
     <h2>How it was made</h2><p>The project was produced by a team of AI agents coordinated by a lead agent: separate agents researched and wrote the timeline, era narratives, concepts, biographies, paper catalogue, capabilities, models, organisations, societal topics, glossary and resource lists, and built the interactive visuals. A final pass validated structure and cross-references automatically.</p>
-    <h2>How to trust it (and how not to)</h2><ul><li><b>Every entry lists sources.</b> Prefer the primary source (paper, official page) over any summary here.</li><li><b>Links were not machine-verified</b> against the live web at build time; conservative, stable URLs (arXiv, DOI, Wikipedia, official sites) were used. If a link has moved, search the title.</li><li><b>Interactive visuals are teaching toys.</b> They are real, tiny simulations, but numbers (e.g. attention weights, embeddings, scaling curves) are illustrative, not outputs of production models.</li><li><b>Recent events (2025–2026)</b> change fast; treat them as a snapshot and check the cited pages.</li><li><b>Credit in AI is contested.</b> Where historians disagree, entries say so.</li></ul>
+    <h2>How to trust it (and how not to)</h2><ul><li><b>Every entry lists sources.</b> Prefer the primary source (paper, official page) over any summary here.</li><li><b>Links were not machine-verified</b> against the live web at build time; conservative, stable URLs (arXiv, DOI, Wikipedia, official sites) were used. If a link has moved, search the title.</li><li><b>Interactive visuals are teaching toys.</b> They are real, tiny simulations, but numbers (e.g. attention weights, embeddings, scaling curves) are illustrative, not outputs of production models.</li><li><b>Recent events (2025–2026)</b> change fast. The authoring agents had no live web access, so 2025 entries rest on training knowledge (many marked medium confidence) and 2026 is thinly covered. Treat the latest items as a snapshot and check the cited pages.</li><li><b>Credit in AI is contested.</b> Where historians disagree, entries say so.</li></ul>
     <h2>Beyond this site: trusted places to keep learning</h2><ul>
     <li><a href="https://aiindex.stanford.edu/" target="_blank" rel="noopener noreferrer">Stanford AI Index</a> — annual data-driven state of AI.</li>
     <li><a href="https://ourworldindata.org/artificial-intelligence" target="_blank" rel="noopener noreferrer">Our World in Data — AI</a> — charts with sources.</li>

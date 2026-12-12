@@ -78,7 +78,7 @@ AI.timeline.push(
 { id:"mnist-cnn-gpu-2010", year:2011, date:"2011-08", title:"GPU-trained CNNs set records on vision benchmarks", cat:"algorithm", era:"ml", impact:2,
   summary:"Dan Ciresan, Jurgen Schmidhuber and colleagues trained GPU-based convolutional nets that won several contests in 2011-2012, including traffic sign recognition where they reportedly beat humans. These results foreshadowed AlexNet, though they received less attention at the time.",
   eli5:"Before the famous 2012 breakthrough, a Swiss team already showed graphics-card-trained networks could beat other methods at recognizing images.",
-  people:["juergen-schmidhuber","dan-ciresan"], concepts:["cnn","gpu-computing"],
+  people:["jurgen-schmidhuber","dan-ciresan"], concepts:["cnn","gpu-computing"],
   sources:[{t:"Convolutional neural network",u:"https://en.wikipedia.org/wiki/Convolutional_neural_network",k:"wiki"}], confidence:"medium" },
 { id:"collobert-nlp-2011", year:2011, date:"2011-08", title:"Collobert et al. 'NLP (almost) from scratch'", cat:"algorithm", era:"ml", impact:1,
   summary:"Ronan Collobert, Jason Weston and colleagues showed a single neural network with learned word representations could handle several language-labeling tasks without hand-crafted features. It anticipated the embedding-based approaches that became standard after 2013.",

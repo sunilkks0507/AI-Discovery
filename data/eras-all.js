@@ -1,7 +1,7 @@
 (globalThis.AI = globalThis.AI || {}); AI.eras = AI.eras || [];
 AI.eras.push(
 {
-  id: "prehistory", name: "Myths & Mechanical Dreams", start: 1700, end: 1942,
+  id: "prehistory", name: "Myths & Mechanical Dreams", start: -350, end: 1942,
   tagline: "Long before computers, people imagined thinking machines and slowly built the logic to describe thought.",
   color: "#e0953a",
   story: [

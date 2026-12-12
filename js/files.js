@@ -10,6 +10,8 @@ window.AI_FILES={
   "data/concepts-2-a.js",
   "data/concepts-2-b.js",
   "data/concepts-2-c.js",
+  "data/concepts-2-d.js",
+  "data/concepts-2-e.js",
   "data/eras-all.js",
   "data/futures-all.js",
   "data/glossary-a.js",

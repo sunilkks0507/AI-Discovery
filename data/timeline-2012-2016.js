@@ -153,7 +153,7 @@ AI.timeline.push(
 { id:"tpu-announced-2016", year:2016, date:"2016-05-18", title:"Google reveals the TPU", cat:"hardware", era:"deep", impact:2,
   summary:"Google disclosed it had been running custom Tensor Processing Units in its data centers for about a year, specialized chips for neural network inference. TPUs began a wave of AI-specific accelerators that later powered training of large models.",
   eli5:"Google built its own chips designed just for running neural networks.",
-  people:["norm-jouppi"], concepts:["ai-chips-tpus"],
+  people:["norman-jouppi"], concepts:["ai-chips-tpus"],
   sources:[{t:"Tensor Processing Unit",u:"https://en.wikipedia.org/wiki/Tensor_Processing_Unit",k:"wiki"}] },
 { id:"stanford-100-year-ai-2016", year:2016, date:"2016-09", title:"AI100 report on AI and life in 2030", cat:"policy", era:"deep", impact:1,
   summary:"Stanford's One Hundred Year Study on AI published its first report assessing AI's likely impact on a typical North American city by 2030, one of the first broad expert assessments aimed at policymakers.",

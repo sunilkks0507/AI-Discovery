@@ -11,7 +11,7 @@
       AI[k].forEach(x => { if (x.id) m[x.id] = x; });
     });
     AI.eras.sort((a, b) => a.start - b.start);
-    AI.timeline.sort((a, b) => (a.date || String(a.year)).localeCompare(b.date || String(b.year)) || a.year - b.year);
+    AI.timeline.sort((a, b) => a.year - b.year || String(a.date || '').localeCompare(String(b.date || '')));
     AI.eraIndex = Object.fromEntries(AI.eras.map((e, i) => [e.id, i]));
   };
   AI.get = (col, id) => (AI.idx[col] || {})[id];
