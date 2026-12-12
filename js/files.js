@@ -29,6 +29,8 @@ window.AI_FILES={
   "data/papers-modern-c.js",
   "data/people-extra-a1.js",
   "data/people-extra-a2.js",
+  "data/people-extra-b1.js",
+  "data/people-extra-b2.js",
   "data/people-modern-a.js",
   "data/people-modern-b.js",
   "data/people-modern-c.js",
