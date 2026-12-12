@@ -81,8 +81,8 @@
         if (s >= 4) h += '<text x="' + (P.o[0] + 34) + '" y="' + (P.o[1] + 12) + '" font-size="13" font-weight="600" fill="var(--good,#5fd39a)">loss ' + f(c.loss, 4) + '</text>';
         if (s >= 5) h += '<text x="' + P.o[0] + '" y="' + (P.o[1] + 46) + '" text-anchor="middle" font-size="12" fill="var(--bad,#ff7a7a)">δ ' + f(c.do_, 3) + '</text>';
         if (s >= 7) { h += '<text x="' + P.h[0][0] + '" y="' + (P.h[0][1] - 36) + '" text-anchor="middle" font-size="12" fill="var(--bad,#ff7a7a)">δ ' + f(c.dh1, 4) + '</text><text x="' + P.h[1][0] + '" y="' + (P.h[1][1] + 46) + '" text-anchor="middle" font-size="12" fill="var(--bad,#ff7a7a)">δ ' + f(c.dh2, 4) + '</text>'; }
-        h += '<text x="10" y="260" font-size="11" fill="var(--muted,#8b93a7)">forward = blue &nbsp; gradient (∇) / delta (δ) = red</text>';
-        svg.innerHTML = h.replace('&nbsp;', ' ');
+        h += '<text x="10" y="260" font-size="11" fill="var(--muted,#8b93a7)">blue = forward pass; red = gradient (∇) / delta (δ)</text>';
+        svg.innerHTML = h;
         var t = TXT[s](c);
         panel.innerHTML = '<h4>Step ' + s + ' of ' + (n - 1) + ': ' + t[0] + '</h4><p>' + t[1] + '</p><code></code>';
         panel.querySelector('code').textContent = t[2];

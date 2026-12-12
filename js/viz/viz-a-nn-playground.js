@@ -156,7 +156,7 @@ AI.viz['nn-playground'] = {
     var train = [], test = [], net = null, hist = [], steps = 0, frame = 0, heat = null;
     var bar = S.bar(), dsb = {};
     [['circle', 'Circle'], ['xor', 'XOR'], ['spiral', 'Spiral'], ['gaussian', 'Gaussian']].forEach(function (d) {
-      dsb[d[0]] = S.btn(bar, d[1], function () { dsName = d[0]; newData(); }, true);
+      dsb[d[0]] = S.btn(bar, d[1], function () { dsName = d[0]; if (d[0] === 'spiral' && hid.length < 3) hid = [8, 6, 4]; newData(); }, true);
     });
     H.mk(bar, 'span', 'sp');
     var bPlay = S.btn(bar, 'Play', function () { playing = !playing; sync(); }, true);
@@ -313,7 +313,7 @@ AI.viz['nn-playground'] = {
       var g = o.g, w = o.w, h = o.h; g.clearRect(0, 0, w, h);
       var px = 36, py = 14, pw = w - px - 10, ph = h - py - 22;
       g.strokeStyle = C.grid; g.lineWidth = 1; g.strokeRect(px, py, pw, ph);
-      H.text(g, 'loss', 6, py + 6, C.muted, 10, 'left'); H.text(g, 'training steps →', px + pw, h - 8, C.muted, 10, 'right');
+      H.text(g, 'loss', 4, h - 8, C.muted, 10, 'left'); H.text(g, 'training steps →', px + pw, h - 8, C.muted, 10, 'right');
       if (hist.length < 2) return;
       var mxS = hist[hist.length - 1][0] || 1, mxL = 0.8; hist.forEach(function (q) { mxL = Math.max(mxL, Math.min(q[1], 1.5), Math.min(q[2], 1.5)); });
       H.text(g, mxL.toFixed(1), px - 4, py + 4, C.muted, 10, 'right'); H.text(g, '0', px - 4, py + ph, C.muted, 10, 'right');
