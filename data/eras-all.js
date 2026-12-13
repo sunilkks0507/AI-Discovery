@@ -16,7 +16,7 @@ AI.eras.push(
   mood: "Wonder and speculation",
   sources: [
     { t: "Ada Lovelace (Wikipedia)", u: "https://en.wikipedia.org/wiki/Ada_Lovelace", k: "wiki" },
-    { t: "History of artificial intelligence (Wikipedia)", u: "https://en.wikipedia.org/wiki/History_of_artificial_intelligence", k: "wiki" },
+    { t: "History of artificial intelligence (Wikipedia)", u: "https://en.wikipedia.org/wiki/History_of_artificial_intelligence", k: "wiki", unverified: true },
     { t: "Computer History Museum", u: "https://www.computerhistory.org/", k: "museum", unverified: true }
   ]
 },
