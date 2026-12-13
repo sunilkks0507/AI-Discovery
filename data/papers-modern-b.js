@@ -1,6 +1,6 @@
 (globalThis.AI = globalThis.AI || {}); AI.papers = AI.papers || [];
 AI.papers.push(
-{ id:"cot-prompting", title:"Chain-of-Thought Prompting Elicits Reasoning in Large Language Models", authors:"Wei et al.", year:2022, venue:"NeurIPS 2022", url:"https://arxiv.org/abs/2201.11903",
+{ id:"cot-prompting", checked:"2026-12", title:"Chain-of-Thought Prompting Elicits Reasoning in Large Language Models", authors:"Wei et al.", year:2022, venue:"NeurIPS 2022", url:"https://arxiv.org/abs/2201.11903",
   summary:"Showed that including worked step-by-step reasoning in prompts greatly improves large models on math and logic problems.",
   eli5:"If you ask the model to show its work, it makes fewer mistakes.",
   impact:"Led to the modern focus on reasoning traces and later reasoning models.", cat:"language", people:[], concepts:["chain-of-thought","prompt-engineering"] },
