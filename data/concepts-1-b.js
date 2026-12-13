@@ -39,7 +39,7 @@ AI.concepts.push(
   learnMore: [{ t: "Neural Networks and Deep Learning, Ch.1 (Nielsen)", u: "http://neuralnetworksanddeeplearning.com/chap1.html", k: "book" }, { t: "scikit-learn: Perceptron", u: "https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.Perceptron.html", k: "article" }]
 },
 {
-  id: "neural-network", name: "Neural Network", group: "Neural Nets", level: 1, era: "expert", year: 1986, viz: "nn-playground",
+  id: "neural-network", checked: "2026-12", name: "Neural Network", group: "Neural Nets", level: 1, era: "expert", year: 1986, viz: "nn-playground",
   eli5: "A neural network is lots of tiny calculators arranged in layers; each layer passes its results to the next, and together they can learn very complicated patterns.",
   analogy: "Think of an assembly line in a factory. The first station spots simple things like edges, the next combines edges into shapes, the next shapes into faces. Each station is simple, but the line as a whole can do something remarkable.",
   explain: [
@@ -54,7 +54,7 @@ AI.concepts.push(
   misconceptions: ["Myth: More layers always means smarter. Reality: depth helps only with enough data, good design and stable training."],
   related: ["artificial-neuron", "backpropagation", "activation-functions", "deep-learning", "universal-approximation"],
   people: ["geoffrey-hinton", "david-rumelhart", "yann-lecun", "yoshua-bengio"],
-  sources: [{ t: "Neural Networks and Deep Learning (Nielsen)", u: "http://neuralnetworksanddeeplearning.com/", k: "book", unverified: true }, { t: "Neural network (machine learning)", u: "https://en.wikipedia.org/wiki/Neural_network_(machine_learning)", k: "wiki", unverified: true }, { t: "Deep Learning (Goodfellow, Bengio, Courville)", u: "https://www.deeplearningbook.org/", k: "book", unverified: true }],
+  sources: [{ t: "Learning representations by back-propagating errors (Nature, 1986)", u: "https://www.doi.org/10.1038/323533A0", k: "paper" }, { t: "Neural Networks and Deep Learning (Nielsen)", u: "http://neuralnetworksanddeeplearning.com/", k: "book", unverified: true }, { t: "Neural network (machine learning)", u: "https://en.wikipedia.org/wiki/Neural_network_(machine_learning)", k: "wiki", unverified: true }, { t: "Deep Learning (Goodfellow, Bengio, Courville)", u: "https://www.deeplearningbook.org/", k: "book", unverified: true }],
   learnMore: [{ t: "3Blue1Brown: Neural networks series", u: "https://www.3blue1brown.com/topics/neural-networks", k: "video" }, { t: "TensorFlow Playground", u: "https://playground.tensorflow.org/", k: "article" }, { t: "Karpathy: Neural Networks, Zero to Hero", u: "https://karpathy.ai/zero-to-hero.html", k: "course" }]
 },
 {

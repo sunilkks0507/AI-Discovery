@@ -80,7 +80,7 @@ AI.people.push(
   concepts:["machine-learning","supervised-learning","overfitting"],
   awards:["ACM A.M. Turing Award (2010)"],
   sources:[{t:"A Theory of the Learnable (CACM, 1984)",u:"https://doi.org/10.1145/1968.1972",k:"paper"},{t:"Leslie Valiant (Wikipedia)",u:"https://en.wikipedia.org/wiki/Leslie_Valiant",k:"wiki"}], checked:"2026-12" },
-{ id:"leo-breiman", name:"Leo Breiman", born:1928, died:2005, nationality:"American", role:"Statistician at UC Berkeley", orgs:["UC Berkeley","UCLA"], era:"winter2",
+{ id:"leo-breiman", checked:"2026-12", name:"Leo Breiman", born:1928, died:2005, nationality:"American", role:"Statistician at UC Berkeley", orgs:["UC Berkeley","UCLA"], era:"winter2",
   known_for:"Created bagging and random forests and urged statisticians to embrace predictive modeling.",
   bio:"Breiman began as a probability theorist, spent years as an industry consultant, then returned to academia at Berkeley. He co-developed CART decision trees (1984), introduced bagging (1996) to combine many models trained on resampled data, and random forests (2001), still a strong method for tabular data. His 2001 essay 'Statistical Modeling: The Two Cultures' argued that statistics should focus more on predictive accuracy than on assuming a data model, a stance that helped bridge statistics and machine learning.",
   contributions:["Co-developed CART decision trees (1984)","Invented bagging (1996)","Invented random forests (2001)","Wrote 'Statistical Modeling: The Two Cultures'"],
@@ -93,11 +93,11 @@ AI.people.push(
   concepts:["ensemble-methods","machine-learning","supervised-learning"],
   awards:["Gödel Prize (2003, with Yoav Freund)"],
   sources:[{t:"Robert Schapire (Wikipedia)",u:"https://en.wikipedia.org/wiki/Robert_Schapire",k:"wiki"},{t:"AdaBoost (Wikipedia)",u:"https://en.wikipedia.org/wiki/AdaBoost",k:"wiki"}], checked:"2026-12" },
-{ id:"yoav-freund", name:"Yoav Freund", born:null, nationality:"Israeli-American", role:"Machine-learning researcher", orgs:["AT&T Labs","UC San Diego"], era:"winter2",
+{ id:"yoav-freund", checked:"2026-12", name:"Yoav Freund", born:null, nationality:"Israeli-American", role:"Machine-learning researcher", orgs:["AT&T Labs","UC San Diego"], era:"winter2",
   known_for:"Co-created AdaBoost, the best-known boosting algorithm, with Robert Schapire.",
   bio:"Freund worked at AT&T Labs when he and Robert Schapire developed AdaBoost, a method that repeatedly reweights training examples so each new weak model focuses on past mistakes. Their 1997 paper explained why it works, and the algorithm became a standard tool, including in the Viola-Jones face detector. He later became a professor at UC San Diego. Birth details vary in sources.",
   contributions:["Co-created AdaBoost (1995-97)","Developed the voted perceptron","Shared the 2003 Gödel Prize"],
   concepts:["ensemble-methods","machine-learning","supervised-learning"],
   awards:["Gödel Prize (2003, with Robert Schapire)"],
-  sources:[{t:"Yoav Freund (Wikipedia)",u:"https://en.wikipedia.org/wiki/Yoav_Freund",k:"wiki"},{t:"AdaBoost (Wikipedia)",u:"https://en.wikipedia.org/wiki/AdaBoost",k:"wiki"}], confidence:"medium" }
+  sources:[{t:"Yoav Freund (Wikipedia)",u:"https://en.wikipedia.org/wiki/Yoav_Freund",k:"wiki"},{t:"2003 Gödel Prize (ACM SIGACT)",u:"https://www.2016.sigact.hosting.acm.org/Prizes/Godel/2003.html",k:"official"},{t:"AdaBoost (Wikipedia)",u:"https://en.wikipedia.org/wiki/AdaBoost",k:"wiki"}], confidence:"medium" }
 );
