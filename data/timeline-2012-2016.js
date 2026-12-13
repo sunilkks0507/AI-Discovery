@@ -155,9 +155,9 @@ AI.timeline.push(
   eli5:"Google built its own chips designed just for running neural networks.",
   people:["norman-jouppi"], concepts:["ai-chips-tpus"],
   sources:[{t:"Google supercharges machine learning tasks with TPU custom chip",u:"https://cloud.google.com/blog/products/ai-machine-learning/google-supercharges-machine-learning-tasks-with-custom-chip",k:"official"}] },
-{ id:"stanford-100-year-ai-2016", year:2016, date:"2016-09", title:"AI100 report on AI and life in 2030", cat:"policy", era:"deep", impact:1,
+{ id:"stanford-100-year-ai-2016", year:2016, date:"2016-09", title:"AI100 report on AI and life in 2030", cat:"policy", era:"deep", checked:"2026-12", impact:1,
   summary:"Stanford's One Hundred Year Study on AI published its first report assessing AI's likely impact on a typical North American city by 2030, one of the first broad expert assessments aimed at policymakers.",
   eli5:"Stanford experts wrote a report about how AI might change everyday life in the near future.",
   people:[], concepts:["ai-regulation"],
-  sources:[{t:"One Hundred Year Study on AI (AI100)",u:"https://ai100.stanford.edu/",k:"official"}] }
+  sources:[{t:"One Hundred Year Study on AI (AI100)",u:"https://ai100.stanford.edu/2016-report",k:"official"}] }
 );
