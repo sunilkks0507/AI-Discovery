@@ -17,14 +17,15 @@
   const conceptChip = id => { const c = AI.get('concepts', id); return c ? link('concept', id, c.name) : ''; };
   const chipsOf = (ids, fn) => { const h = (ids || []).map(fn).filter(Boolean).join(''); return h ? `<div class="chips">${h}</div>` : ''; };
   const KIND = { paper: 'Paper', book: 'Book', article: 'Article', official: 'Official', wiki: 'Wikipedia', video: 'Video', course: 'Course', data: 'Data', museum: 'Museum', interview: 'Interview' };
-  const srcList = (src, title = 'Sources') => !src || !src.length ? '' : `<div class="box sources"><h4>${esc(title)}</h4><ul>${src.map(s => `<li><span class="k">${esc(KIND[s.k] || s.k || 'link')}</span><a href="${esc(s.u)}" target="_blank" rel="noopener noreferrer">${esc(s.t)}</a></li>`).join('')}</ul></div>`;
+  const srcList = (src, title = 'Sources') => !src || !src.length ? '' : `<div class="box sources"><h4>${esc(title)}</h4><ul>${src.map(s => `<li><span class="k">${esc(KIND[s.k] || s.k || 'link')}</span><a href="${esc(s.u)}" target="_blank" rel="noopener noreferrer">${esc(s.t)}</a>${s.unverified ? ' <span class="k" title="This link could not be confirmed">unverified link</span>' : ''}</li>`).join('')}</ul></div>`;
   const p = t => (Array.isArray(t) ? t : [t]).filter(Boolean).map(x => `<p>${esc(x)}</p>`).join('');
   const callout = (cls, title, text) => text ? `<div class="callout ${cls}"><b class="t">${title}</b>${esc(text)}</div>` : '';
+  const fc = x => x && x.checked ? `<span class="chip ok" title="Key claims verified against web sources (${esc(x.checked)})">✓ fact-checked</span>` : (x && x.confidence === 'medium' ? '<span class="chip warnc" title="Some details could not be fully verified">~ partly verified</span>' : '');
   const yr = n => (n < 0 ? Math.abs(n) + ' BCE' : String(n));
   const norm = s => String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
 
   /* ------------------------------------------------------------ nav */
-  const NAV = [['story', 'Story'], ['timeline', 'Timeline'], ['concepts', 'Concepts'], ['people', 'People'], ['papers', 'Papers'], ['capabilities', 'Capabilities'], ['models', 'Models'], ['society', 'Society'], ['futures', 'Frontiers'], ['learn', 'Learn more'], ['about', 'About & sources']];
+  const NAV = [['story', 'Story'], ['timeline', 'Timeline'], ['concepts', 'Concepts'], ['people', 'People'], ['papers', 'Papers'], ['capabilities', 'Capabilities'], ['models', 'Models'], ['society', 'Society'], ['futures', 'Frontiers'], ['learn', 'Learn more'], ['factcheck', 'Fact-check'], ['about', 'About & sources']];
   $('#nav').innerHTML = NAV.map(([k, l]) => `<a href="#/${k}" data-k="${k}">${l}</a>`).join('');
   $('#menuBtn').onclick = () => { const o = $('#nav').classList.toggle('open'); $('#menuBtn').setAttribute('aria-expanded', o); };
   $('#themeBtn').onclick = () => { const t = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'; document.documentElement.dataset.theme = t; store.set('ai-theme', t); try { localStorage.setItem('ai-theme', t); } catch (e) {} route(true); };
@@ -67,7 +68,7 @@
       <div class="cta"><a class="btn primary" href="#/story">Begin the story →</a><a class="btn" href="#/timeline">Explore the timeline</a><a class="btn" href="#/concepts">Learn the concepts</a><button class="btn" id="randBtn">🎲 Surprise me</button></div>
     </div></div></section>
     <div class="wrap">
-      <div class="stats">${[['Events', AI.timeline.length], ['Concepts', AI.concepts.length], ['People', AI.people.length], ['Papers & books', AI.papers.length], ['Capabilities', AI.capabilities.length], ['Models', AI.models.length], ['Interactive visuals', Object.keys(AI.viz).length]].map(([l, n]) => `<div class="stat"><b>${n}</b><span>${l}</span></div>`).join('')}</div>
+      <div class="stats">${[['Events', AI.timeline.length], ['Concepts', AI.concepts.length], ['People', AI.people.length], ['Papers & books', AI.papers.length], ['Capabilities', AI.capabilities.length], ['Models', AI.models.length], ['Interactive visuals', Object.keys(AI.viz).length], ['Entries fact-checked', Math.round(100 * ['timeline','people','concepts','papers','capabilities','models'].reduce((n, c) => n + AI[c].filter(x => x.checked).length, 0) / Math.max(1, ['timeline','people','concepts','papers','capabilities','models'].reduce((n, c) => n + AI[c].length, 0))) + '%']].map(([l, n]) => `<div class="stat"><b>${n}</b><span>${l}</span></div>`).join('')}</div>
       <section class="block"><div class="sec-h"><div><h2>Eleven eras, one story</h2><p>Click an era to read how it unfolded — what was tried, what failed, and what changed everything.</p></div></div>
       <div class="ribbon">${eras.map(e => `<a href="#/era/${e.id}" style="--c:${e.color};--w:${Math.max(Math.min(e.end - e.start, 40), 6)}" title="${esc(e.tagline)}"><b>${esc(e.name)}</b><span>${yr(e.start)}–${e.end}</span></a>`).join('')}</div></section>
       ${AI.viz['timeline-race'] ? `<section class="block"><div class="sec-h"><div><h2>How fast did it accelerate?</h2><p>Drag through time and watch the compute used to train landmark systems explode.</p></div></div>${vizHost('timeline-race')}</section>` : ''}
@@ -143,7 +144,7 @@
       list.forEach(e => {
         if (e.era !== lastEra) { const E = eraOf(e.era); if (E) h += `</div><div class="era-sep" style="--c:${E.color}"><h2><a href="#/era/${E.id}" style="color:inherit">${esc(E.name)}</a> <small style="color:var(--muted);font-weight:400">${yr(E.start)}–${E.end}</small></h2><p>${esc(E.tagline)}</p></div><div class="tl">`; lastEra = e.era; }
         if (e.year !== lastYear) { h += `<div class="tl-year" style="--c:${eraColor(e.era)}"><b>${yr(e.year)}</b></div>`; lastYear = e.year; }
-        h += `<article class="ev" id="ev-${e.id}" style="--c:${CAT[e.cat] || 'var(--accent)'}" tabindex="0" role="button" aria-expanded="false"><h3>${e.impact >= 3 ? '<span class="star" title="Major milestone">★</span>' : ''}${esc(e.title)} <span class="chip dot" style="--c:${CAT[e.cat]}">${CATN[e.cat] || e.cat}</span></h3><p class="sum">${esc(e.eli5 || e.summary)}</p>
+        h += `<article class="ev" id="ev-${e.id}" style="--c:${CAT[e.cat] || 'var(--accent)'}" tabindex="0" role="button" aria-expanded="false"><h3>${e.impact >= 3 ? '<span class="star" title="Major milestone">★</span>' : ''}${esc(e.title)} <span class="chip dot" style="--c:${CAT[e.cat]}">${CATN[e.cat] || e.cat}</span> ${fc(e)}</h3><p class="sum">${esc(e.eli5 || e.summary)}</p>
           <div class="more">${e.eli5 ? `<p>${esc(e.summary)}</p>` : ''}${e.date ? `<p class="meta"><b>Date:</b> ${esc(e.date)}</p>` : ''}${chipsOf(e.people, personChip)}${chipsOf(e.concepts, conceptChip)}${srcList(e.sources)}</div></article>`;
       });
       out.innerHTML = h + '</div>';
@@ -176,7 +177,7 @@
     const E = eraOf(c.era), bl = AI.backlinks('concepts', id);
     const done = store.get('ai-read', {});
     const i = AI.concepts.findIndex(x => x.id === id), prev = AI.concepts[i - 1], next = AI.concepts[i + 1];
-    return `<div class="page-h" style="--c:${E ? E.color : 'var(--accent)'}"><div class="wrap"><div class="crumbs"><a href="#/concepts">Concepts</a> › ${esc(c.group || '')}</div><h1>${esc(c.name)}</h1><div class="chips"><span class="lvl l${c.level || 1}">Level ${c.level || 1}</span>${c.year ? `<span class="chip">${yr(c.year)}</span>` : ''}${E ? `<a class="chip dot" style="--c:${E.color}" href="#/era/${E.id}">${esc(E.name)}</a>` : ''}</div></div></div>
+    return `<div class="page-h" style="--c:${E ? E.color : 'var(--accent)'}"><div class="wrap"><div class="crumbs"><a href="#/concepts">Concepts</a> › ${esc(c.group || '')}</div><h1>${esc(c.name)}</h1><div class="chips"><span class="lvl l${c.level || 1}">Level ${c.level || 1}</span>${c.year ? `<span class="chip">${yr(c.year)}</span>` : ''}${E ? `<a class="chip dot" style="--c:${E.color}" href="#/era/${E.id}">${esc(E.name)}</a>` : ''}${fc(c)}</div></div></div>
     <div class="wrap"><div class="cols"><article class="prose">
       ${callout('eli', 'In one breath (ELI5)', c.eli5)}${callout('analogy', 'Think of it like…', c.analogy)}
       ${c.viz && AI.viz[c.viz] ? `<div data-viz="${esc(c.viz)}"></div>` : ''}
@@ -217,7 +218,7 @@
   pages.person = id => {
     const x = AI.get('people', id); if (!x) return notFound();
     const bl = AI.backlinks('people', id), E = eraOf(x.era);
-    return `<div class="page-h" style="--c:${eraColor(x.era)}"><div class="wrap"><div class="crumbs"><a href="#/people">People</a></div><h1>${esc(x.name)}</h1><p class="lead">${esc(x.role || '')}</p><div class="chips"><span class="chip">${x.born != null ? yr(x.born) : '?'}${x.died ? '–' + x.died : ' – present'}</span>${x.nationality ? `<span class="chip">${esc(x.nationality)}</span>` : ''}${E ? `<a class="chip dot" style="--c:${E.color}" href="#/era/${E.id}">${esc(E.name)}</a>` : ''}${(x.orgs || []).map(o => `<span class="chip">${esc(o)}</span>`).join('')}</div></div></div>
+    return `<div class="page-h" style="--c:${eraColor(x.era)}"><div class="wrap"><div class="crumbs"><a href="#/people">People</a></div><h1>${esc(x.name)}</h1><p class="lead">${esc(x.role || '')}</p><div class="chips"><span class="chip">${x.born != null ? yr(x.born) : '?'}${x.died ? '–' + x.died : ' – present'}</span>${x.nationality ? `<span class="chip">${esc(x.nationality)}</span>` : ''}${E ? `<a class="chip dot" style="--c:${E.color}" href="#/era/${E.id}">${esc(E.name)}</a>` : ''}${(x.orgs || []).map(o => `<span class="chip">${esc(o)}</span>`).join('')}${fc(x)}</div></div></div>
     <div class="wrap"><div class="cols"><article class="prose">${callout('eli', 'Known for', x.known_for)}${p(x.bio)}
       ${x.contributions && x.contributions.length ? `<h3>Key contributions</h3><ul>${x.contributions.map(c => `<li>${esc(c)}</li>`).join('')}</ul>` : ''}
       ${x.awards && x.awards.length ? `<h3>Recognition</h3><ul>${x.awards.map(c => `<li>${esc(c)}</li>`).join('')}</ul>` : ''}${x.funFact ? callout('analogy', 'Fun fact', x.funFact) : ''}</article>
@@ -235,7 +236,7 @@
     function render() {
       const t = norm(q.value), l = AI.papers.filter(x => (!c.value || x.cat === c.value) && (!t || norm(x.title + ' ' + x.authors + ' ' + x.summary).includes(t))).sort((a, b) => a.year - b.year);
       $('#ac2').textContent = l.length + ' items';
-      out.innerHTML = l.map(x => `<div class="card"><div class="meta"><b>${x.year}</b><span class="chip">${esc(x.cat || '')}</span><span>${esc(x.venue || '')}</span></div><h3><a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">${esc(x.title)}</a></h3><div class="meta">${esc(x.authors)}</div><p>${esc(x.eli5 || x.summary)}</p><p><b>Why it mattered:</b> ${esc(x.impact || '')}</p>${chipsOf(x.concepts, conceptChip)}${chipsOf(x.people, personChip)}</div>`).join('') || '<div class="empty">No matches.</div>';
+      out.innerHTML = l.map(x => `<div class="card"><div class="meta"><b>${x.year}</b><span class="chip">${esc(x.cat || '')}</span><span>${esc(x.venue || '')}</span>${fc(x)}</div><h3><a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">${esc(x.title)}</a></h3><div class="meta">${esc(x.authors)}</div><p>${esc(x.eli5 || x.summary)}</p><p><b>Why it mattered:</b> ${esc(x.impact || '')}</p>${chipsOf(x.concepts, conceptChip)}${chipsOf(x.people, personChip)}</div>`).join('') || '<div class="empty">No matches.</div>';
     }
     [q, c].forEach(x => x.addEventListener('input', render)); render();
   };
@@ -264,7 +265,7 @@
       const t = norm(q.value), l = AI.models.filter(m => (!tp.value || m.type === tp.value) && (!t || norm(m.name + ' ' + m.org + ' ' + m.note).includes(t))).sort((a, b) => a.year - b.year);
       $('#mc').textContent = l.length + ' systems';
       const by = {}; l.forEach(m => (by[m.year] = by[m.year] || []).push(m));
-      out.innerHTML = Object.keys(by).map(y => `<h2 style="margin-top:1.6rem">${y}</h2><div class="grid">${by[y].map(m => `<div class="card"><div class="meta"><span class="chip">${esc(m.type)}</span>${m.open === true ? '<span class="chip">open weights</span>' : ''}${m.params ? `<span class="chip">${esc(m.params)} params</span>` : ''}</div><h3>${esc(m.name)}</h3><div class="meta">${esc(m.org || '')}</div><p>${esc(m.note)}</p>${chipsOf(m.concepts, conceptChip)}${(m.sources || []).length ? `<div class="meta">${m.sources.map(s => `<a href="${esc(s.u)}" target="_blank" rel="noopener noreferrer">${esc(s.t)}</a>`).join(' · ')}</div>` : ''}</div>`).join('')}</div>`).join('') || '<div class="empty">No matches.</div>';
+      out.innerHTML = Object.keys(by).map(y => `<h2 style="margin-top:1.6rem">${y}</h2><div class="grid">${by[y].map(m => `<div class="card"><div class="meta"><span class="chip">${esc(m.type)}</span>${m.open === true ? '<span class="chip">open weights</span>' : ''}${m.params ? `<span class="chip">${esc(m.params)} params</span>` : ''}${fc(m)}</div><h3>${esc(m.name)}</h3><div class="meta">${esc(m.org || '')}</div><p>${esc(m.note)}</p>${chipsOf(m.concepts, conceptChip)}${(m.sources || []).length ? `<div class="meta">${m.sources.map(s => `<a href="${esc(s.u)}" target="_blank" rel="noopener noreferrer">${esc(s.t)}</a>`).join(' · ')}</div>` : ''}</div>`).join('')}</div>`).join('') || '<div class="empty">No matches.</div>';
     }
     [q, tp].forEach(x => x.addEventListener('input', render)); render();
   };
@@ -312,11 +313,24 @@
     q.addEventListener('input', render); render();
   };
 
+
+  /* FACT-CHECK */
+  pages.factcheck = () => {
+    const cols = ['timeline', 'people', 'concepts', 'papers', 'capabilities', 'models', 'orgs', 'society'];
+    const rows = cols.map(c => { const t = AI[c].length, k = AI[c].filter(x => x.checked).length; return `<tr><td>${c}</td><td>${k}</td><td>${t}</td><td>${t ? Math.round(100 * k / t) : 0}%</td></tr>`; }).join('');
+    const logs = AI.factcheck || {};
+    const md = t => { const lines = String(t).split('\n'); let h = '', tbl = false; lines.forEach(l => { if (/^\|/.test(l)) { if (/^\|\s*-/.test(l)) return; const cells = l.replace(/^\||\|\s*$/g, '').split('|').map(c => c.trim()); h += (tbl ? '' : '<table class="t">') + '<tr>' + cells.map(c => (tbl ? '<td>' : '<td>') + esc(c).replace(/(https?:\/\/[^\s<)]+)/g, '<a href="$1" target="_blank" rel="noopener noreferrer">link</a>') + '</td>').join('') + '</tr>'; tbl = true; } else { if (tbl) { h += '</table>'; tbl = false; } if (/^#+\s/.test(l)) h += `<h4 style="margin:1rem 0 .3rem">${esc(l.replace(/^#+\s/, ''))}</h4>`; else if (l.trim()) h += `<p style="margin:.2rem 0;font-size:.9rem">${esc(l)}</p>`; } }); return h + (tbl ? '</table>' : ''); };
+    return `${pageHead('Fact-check log', 'This site was first drafted from model memory without web access. A second pass of AI fact-checkers then searched the live web to verify and correct entries. Every correction is logged here — transparency over polish.')}
+    <div class="wrap"><div class="prose"><h2>Coverage</h2><p>Entries marked <span class="chip ok">✓ fact-checked</span> had their key claims (dates, names, attributions, numbers, links) confirmed against web search results; <span class="chip warnc">~ partly verified</span> entries still contain details we could not confirm. Unmarked entries have <b>not</b> been checked yet. This is automated checking, not peer review — always consult the primary sources.</p>
+    <table class="t"><tr><th>Collection</th><th>Checked</th><th>Total</th><th>%</th></tr>${rows}</table>
+    <h2 style="margin-top:2rem">Corrections made</h2>${Object.keys(logs).length ? Object.keys(logs).sort().map(k => `<details class="box"><summary><b>${esc(k)}</b></summary>${md(logs[k])}</details>`).join('') : '<p class="empty">Logs will appear here.</p>'}</div></div>`;
+  };
+
   /* ABOUT */
   pages.about = () => `${pageHead('About, method & sources')}<div class="wrap"><div class="prose">
     <h2>What this is</h2><p>An open, visual, beginner-friendly encyclopedia of artificial intelligence — its history, breakthroughs, people, papers and capabilities — built as an offline-capable web app (PWA). Install it from your browser menu to use it without internet.</p>
     <h2>How it was made</h2><p>The project was produced by a team of AI agents coordinated by a lead agent: separate agents researched and wrote the timeline, era narratives, concepts, biographies, paper catalogue, capabilities, models, organisations, societal topics, glossary and resource lists, and built the interactive visuals. A final pass validated structure and cross-references automatically.</p>
-    <h2>How to trust it (and how not to)</h2><ul><li><b>Every entry lists sources.</b> Prefer the primary source (paper, official page) over any summary here.</li><li><b>Links were not machine-verified</b> against the live web at build time; conservative, stable URLs (arXiv, DOI, Wikipedia, official sites) were used. If a link has moved, search the title.</li><li><b>Interactive visuals are teaching toys.</b> They are real, tiny simulations, but numbers (e.g. attention weights, embeddings, scaling curves) are illustrative, not outputs of production models.</li><li><b>Recent events (2025–2026)</b> change fast. The authoring agents had no live web access, so 2025 entries rest on training knowledge (many marked medium confidence) and 2026 is thinly covered. Treat the latest items as a snapshot and check the cited pages.</li><li><b>Credit in AI is contested.</b> Where historians disagree, entries say so.</li></ul>
+    <h2>How to trust it (and how not to)</h2><ul><li><b>Every entry lists sources.</b> Prefer the primary source (paper, official page) over any summary here.</li><li><b>Fact-checking:</b> after the first draft, AI fact-checkers verified entries against live web search and logged every correction — see the <a href="#/factcheck">Fact-check log</a>. Verified entries carry a ✓ badge; entries without it are unchecked. Links marked <i>unverified</i> could not be confirmed; if any link has moved, search the title.</li><li><b>Interactive visuals are teaching toys.</b> They are real, tiny simulations, but numbers (e.g. attention weights, embeddings, scaling curves) are illustrative, not outputs of production models.</li><li><b>Recent events (2025–2026)</b> change fast. The authoring agents had no live web access, so 2025 entries rest on training knowledge (many marked medium confidence) and 2026 is thinly covered. Treat the latest items as a snapshot and check the cited pages.</li><li><b>Credit in AI is contested.</b> Where historians disagree, entries say so.</li></ul>
     <h2>Beyond this site: trusted places to keep learning</h2><ul>
     <li><a href="https://aiindex.stanford.edu/" target="_blank" rel="noopener noreferrer">Stanford AI Index</a> — annual data-driven state of AI.</li>
     <li><a href="https://ourworldindata.org/artificial-intelligence" target="_blank" rel="noopener noreferrer">Our World in Data — AI</a> — charts with sources.</li>

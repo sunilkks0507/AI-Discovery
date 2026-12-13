@@ -13,6 +13,7 @@ window.AI_FILES={
   "data/concepts-2-d.js",
   "data/concepts-2-e.js",
   "data/eras-all.js",
+  "data/factcheck-logs.js",
   "data/futures-all.js",
   "data/glossary-a.js",
   "data/glossary-b.js",
