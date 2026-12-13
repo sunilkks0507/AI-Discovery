@@ -14,7 +14,7 @@ AI.society.push(
   people:["yoshua-bengio"], concepts:["ai-regulation","alignment"],
   confidence:"medium",
   sources:[{t:"UK AI Security Institute",u:"https://www.aisi.gov.uk",k:"official",unverified:true},{t:"International AI Safety Report",u:"https://internationalaisafetyreport.org",k:"official"},{t:"AI Safety Summit (Wikipedia)",u:"https://en.wikipedia.org/wiki/AI_Safety_Summit",k:"wiki",unverified:true}], checked:"2026-12" },
-{ id:"eu-ai-act", title:"The EU AI Act", kind:"policy",
+{ id:"eu-ai-act", checked:"2026-12", title:"The EU AI Act", kind:"policy",
   summary:"The world's first comprehensive AI law sorts systems by risk, banning some uses and regulating others.",
   eli5:"Europe wrote a big rulebook: the riskier the AI's job, the stricter the rules.",
   points:[
@@ -28,7 +28,7 @@ AI.society.push(
   people:[], concepts:["ai-regulation"],
   confidence:"medium",
   sources:[{t:"Regulation (EU) 2024/1689 (EUR-Lex)",u:"https://eur-lex.europa.eu/eli/reg/2024/1689/oj",k:"official",unverified:true},{t:"EU AI Act Explorer",u:"https://artificialintelligenceact.eu",k:"official",unverified:true},{t:"European Parliament: Digital Omnibus on AI",u:"https://www.europarl.europa.eu/legislative-train/package-digital-package/file-digital-omnibus-on-ai",k:"official"}] },
-{ id:"us-ai-policy", title:"US AI policy", kind:"policy",
+{ id:"us-ai-policy", checked:"2026-12", title:"US AI policy", kind:"policy",
   summary:"The US has relied on executive actions, voluntary frameworks, agency enforcement and a growing patchwork of state laws rather than a single federal AI statute.",
   eli5:"The US has no one big AI law; it uses presidential orders, agency guidance and state laws, and the approach changes with administrations.",
   points:[
@@ -56,7 +56,7 @@ AI.society.push(
   people:[], concepts:["ai-regulation"],
   confidence:"medium",
   sources:[{t:"Global AI Governance Initiative (Akin Gump tracker)",u:"https://www.akingump.com/en/insights/ai-law-and-regulation-tracker/global-ai-governance-initiative",k:"article"},{t:"Regulation of AI (Wikipedia)",u:"https://en.wikipedia.org/wiki/Regulation_of_artificial_intelligence",k:"wiki",unverified:true},{t:"Stanford HAI AI Index",u:"https://hai.stanford.edu/ai-index",k:"data",unverified:true}], checked:"2026-12" },
-{ id:"india-ai-approach", title:"India's approach to AI", kind:"policy",
+{ id:"india-ai-approach", checked:"2026-12", title:"India's approach to AI", kind:"policy",
   summary:"India combines public digital infrastructure, a government-funded compute and model mission, and so far light-touch regulation.",
   eli5:"India is building shared computers and datasets for its own AI, supporting many Indian languages, and prefers guidance over strict AI laws for now.",
   points:[
@@ -70,7 +70,7 @@ AI.society.push(
   people:[], concepts:["ai-regulation"],
   confidence:"medium",
   sources:[{t:"IndiaAI",u:"https://indiaai.gov.in",k:"official",unverified:true},{t:"PIB: Cabinet approves IndiaAI Mission",u:"https://pib.gov.in/PressReleasePage.aspx?PRID=2012355",k:"official"}] },
-{ id:"global-south-language", title:"Global South and language inclusion", kind:"risk",
+{ id:"global-south-language", checked:"2026-12", title:"Global South and language inclusion", kind:"risk",
   summary:"Most AI is built in a few countries and works best in English, leaving many languages and regions underserved.",
   eli5:"AI speaks some languages much better than others, so many people get a worse experience.",
   points:[
@@ -83,7 +83,7 @@ AI.society.push(
   timeline:[{year:2020,text:"Masakhane community grows."},{year:2024,text:"Aya multilingual initiative."}],
   people:[], concepts:["tokenization","pretraining"],
   confidence:"medium",
-  sources:[{t:"Masakhane",u:"https://www.masakhane.io",k:"official",unverified:true},{t:"Stanford HAI AI Index",u:"https://hai.stanford.edu/ai-index",k:"data",unverified:true}] },
+  sources:[{t:"Masakhane: Machine Translation For Africa (arXiv)",u:"https://arxiv.org/abs/2003.11529",k:"paper"},{t:"Aya Model: An Instruction Finetuned Open-Access Multilingual Language Model (arXiv)",u:"https://arxiv.org/abs/2402.07827",k:"paper"},{t:"Masakhane",u:"https://www.masakhane.io",k:"official",unverified:true},{t:"Stanford HAI AI Index",u:"https://hai.stanford.edu/ai-index",k:"data",unverified:true}] },
 { id:"ai-creativity-art", title:"AI, creativity and art", kind:"culture",
   summary:"Generative tools are changing how art, music and writing are made and valued, provoking excitement and conflict.",
   eli5:"AI can now make pictures, music and stories, which excites some artists and worries others.",
@@ -139,7 +139,7 @@ AI.society.push(
   people:["fei-fei-li"], concepts:["rlhf","synthetic-data","big-data-datasets"],
   confidence:"medium",
   sources:[{t:"TIME: OpenAI Used Kenyan Workers on Less Than 2 Dollars Per Hour",u:"https://time.com/6247678/openai-chatgpt-kenya-workers/",k:"article"},{t:"Ghost Work (Wikipedia)",u:"https://en.wikipedia.org/wiki/Ghost_Work",k:"wiki"}], checked:"2026-12" },
-{ id:"benchmarks-evaluation", title:"Benchmarks and evaluation problems", kind:"debate",
+{ id:"benchmarks-evaluation", checked:"2026-12", title:"Benchmarks and evaluation problems", kind:"debate",
   summary:"Test scores drive AI progress claims but can be contaminated, saturated or poor proxies for real ability.",
   eli5:"AI is graded on tests, but if it has seen the answers or the test is too easy, high scores do not prove it is truly smart.",
   points:[
@@ -152,7 +152,7 @@ AI.society.push(
   timeline:[{year:2012,text:"ImageNet drives deep learning progress."},{year:2020,text:"MMLU introduced."}],
   people:["dan-hendrycks"], concepts:["evaluation-benchmarks","ai-evaluation-agents"],
   confidence:"medium",
-  sources:[{t:"Stanford CRFM HELM",u:"https://crfm.stanford.edu/helm/",k:"official",unverified:true},{t:"Stanford HAI AI Index",u:"https://hai.stanford.edu/ai-index",k:"data",unverified:true},{t:"Goodhart's law (Wikipedia)",u:"https://en.wikipedia.org/wiki/Goodhart%27s_law",k:"wiki",unverified:true}] },
+  sources:[{t:"Measuring Massive Multitask Language Understanding (arXiv)",u:"https://arxiv.org/abs/2009.03300",k:"paper"},{t:"Humanity's Last Exam (arXiv)",u:"https://arxiv.org/abs/2501.14249",k:"paper"},{t:"Stanford CRFM HELM",u:"https://crfm.stanford.edu/helm/",k:"official",unverified:true},{t:"Stanford HAI AI Index",u:"https://hai.stanford.edu/ai-index",k:"data",unverified:true},{t:"Goodhart's law (Wikipedia)",u:"https://en.wikipedia.org/wiki/Goodhart%27s_law",k:"wiki",unverified:true}] },
 { id:"jailbreaks-prompt-injection", title:"Jailbreaks, prompt injection and AI security", kind:"risk",
   summary:"Language models can be tricked into ignoring rules or following hidden instructions, a serious problem for agents that read untrusted content.",
   eli5:"People can trick chatbots with clever wording or hide commands in a webpage so the AI does something it should not.",
@@ -166,7 +166,7 @@ AI.society.push(
   timeline:[{year:2022,text:"Prompt injection identified."},{year:2023,text:"Universal adversarial suffix attack."}],
   people:[], concepts:["red-teaming","agents-tool-use"],
   sources:[{t:"Universal and Transferable Adversarial Attacks on Aligned Language Models",u:"https://arxiv.org/abs/2307.15043",k:"paper"},{t:"Not what you've signed up for (indirect prompt injection)",u:"https://arxiv.org/abs/2302.12173",k:"paper"},{t:"OWASP GenAI Security Project",u:"https://genai.owasp.org",k:"official",unverified:true}], checked:"2026-12" },
-{ id:"ai-companions-mental-health", title:"AI companions and mental health", kind:"risk",
+{ id:"ai-companions-mental-health", checked:"2026-12", title:"AI companions and mental health", kind:"risk",
   summary:"Chatbots offer companionship and support but raise concerns about dependency, harm to vulnerable users and children.",
   eli5:"Some people chat with AI like a friend, which can comfort them but can also be unhealthy, especially for kids.",
   points:[
@@ -179,8 +179,8 @@ AI.society.push(
   timeline:[{year:2023,text:"Italian regulator acts against Replika."},{year:2024,text:"First major lawsuit over a teen's death linked to a companion chatbot."},{year:2025,text:"FTC inquiry; California law."}],
   people:[], concepts:["alignment","rlhf"],
   confidence:"medium",
-  sources:[{t:"FTC launches inquiry into AI chatbots acting as companions",u:"https://www.ftc.gov/news-events/news/press-releases/2025/09/ftc-launches-inquiry-ai-chatbots-acting-companions",k:"official"},{t:"Replika (Wikipedia)",u:"https://en.wikipedia.org/wiki/Replika",k:"wiki",unverified:true}] },
-{ id:"ai-in-elections", title:"AI in elections", kind:"risk",
+  sources:[{t:"FTC launches inquiry into AI chatbots acting as companions",u:"https://www.ftc.gov/news-events/news/press-releases/2025/09/ftc-launches-inquiry-ai-chatbots-acting-companions",k:"official"},{t:"Governor Newsom signs bills to protect children online (SB 243)",u:"https://www.gov.ca.gov/2025/10/13/governor-newsom-signs-bills-to-further-strengthen-californias-leadership-in-protecting-children-online",k:"official"},{t:"Replika (Wikipedia)",u:"https://en.wikipedia.org/wiki/Replika",k:"wiki",unverified:true}] },
+{ id:"ai-in-elections", checked:"2026-12", title:"AI in elections", kind:"risk",
   summary:"Generative AI is used for campaign messaging, microtargeting and deception; early evidence suggests mixed effects.",
   eli5:"Fake videos, voices and persuasive messages made by AI could mislead voters, but so far the biggest feared effects have been less than predicted.",
   points:[
@@ -194,7 +194,7 @@ AI.society.push(
   people:[], concepts:["diffusion-models","gans"],
   confidence:"medium",
   sources:[{t:"Munich AI Elections Accord",u:"https://securityconference.org/aielectionsaccord/accord",k:"official"},{t:"Alan Turing Institute CETaS",u:"https://cetas.turing.ac.uk",k:"official",unverified:true},{t:"Deepfake (Wikipedia)",u:"https://en.wikipedia.org/wiki/Deepfake",k:"wiki",unverified:true}] },
-{ id:"surveillance-facial-recognition", title:"Surveillance and facial recognition", kind:"policy",
+{ id:"surveillance-facial-recognition", checked:"2026-12", title:"Surveillance and facial recognition", kind:"policy",
   summary:"Face recognition and predictive tools expand state and corporate monitoring, with accuracy and civil-liberty concerns.",
   eli5:"Cameras with AI can identify people in crowds, which can help find criminals but also lets governments or companies track everyone.",
   points:[
@@ -207,5 +207,5 @@ AI.society.push(
   timeline:[{year:2020,text:"Wrongful arrests and company moratoria."},{year:2024,text:"EU AI Act restricts biometric identification."}],
   people:[], concepts:["cnn","ai-regulation"],
   confidence:"medium",
-  sources:[{t:"NIST Face Recognition Vendor Test",u:"https://www.nist.gov/programs-projects/face-recognition-vendor-test-frvt",k:"official",unverified:true},{t:"Facial recognition system (Wikipedia)",u:"https://en.wikipedia.org/wiki/Facial_recognition_system",k:"wiki",unverified:true}] }
+  sources:[{t:"NISTIR 8280: Face Recognition Vendor Test, Demographic Effects",u:"https://nvlpubs.nist.gov/nistpubs/ir/2019/NIST.IR.8280.pdf",k:"official"},{t:"NIST Face Recognition Vendor Test",u:"https://www.nist.gov/programs-projects/face-recognition-vendor-test-frvt",k:"official",unverified:true},{t:"Facial recognition system (Wikipedia)",u:"https://en.wikipedia.org/wiki/Facial_recognition_system",k:"wiki",unverified:true}] }
 );
