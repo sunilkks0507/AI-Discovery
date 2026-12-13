@@ -71,7 +71,7 @@ AI.concepts.push(
   misconceptions: ["Myth: AlphaGo just memorised human games. Reality: it began with human games but surpassed them through self-play, finding new strategies."],
   related: ["game-playing-minimax", "reinforcement-learning", "deep-rl", "search-heuristics", "test-time-compute", "world-models"], people: ["david-silver", "demis-hassabis", "aja-huang", "lee-sedol", "julian-schrittwieser"],
   sources: [{ t: "Mastering the game of Go with deep neural networks and tree search (Nature)", u: "https://doi.org/10.1038/nature16961", k: "paper" }, { t: "Mastering the game of Go without human knowledge (Nature)", u: "https://doi.org/10.1038/nature24270", k: "paper" }, { t: "Monte Carlo tree search, Wikipedia", u: "https://en.wikipedia.org/wiki/Monte_Carlo_tree_search", k: "wiki" }],
-  learnMore: [{ t: "Google DeepMind: AlphaGo", u: "https://deepmind.google/research/breakthroughs/alphago/", k: "official" }, { t: "AlphaZero: Mastering Chess and Shogi by Self-Play", u: "https://arxiv.org/abs/1712.01815", k: "paper" }]
+  learnMore: [{ t: "Google DeepMind: AlphaGo", u: "https://deepmind.google/research/breakthroughs/alphago/", k: "official" }, { t: "Mastering Chess and Shogi by Self-Play with a General Reinforcement Learning Algorithm (AlphaZero)", u: "https://arxiv.org/abs/1712.01815", k: "paper" }]
 },
 {
   id: "deep-rl", name: "Deep Reinforcement Learning", group: "Reasoning & Agents", level: 2, era: "deep", year: 2013, checked: "2026-12",
@@ -88,7 +88,7 @@ AI.concepts.push(
   limits: "Sample hungry, unstable, reward-design problems, and hard to transfer from simulation to reality.",
   misconceptions: ["Myth: RL agents understand the goal like people do. Reality: they optimise the reward they are given, even if the shortcut is not what designers meant."],
   related: ["reinforcement-learning", "alphago-mcts", "rlhf", "reasoning-models", "robotics-embodied-ai", "world-models"], people: ["volodymyr-mnih", "richard-sutton", "john-schulman", "david-silver", "pieter-abbeel"],
-  sources: [{ t: "Human-level control through deep reinforcement learning (Nature)", u: "https://doi.org/10.1038/nature14236", k: "paper" }, { t: "Playing Atari with Deep Reinforcement Learning", u: "https://arxiv.org/abs/1312.5602", k: "paper" }, { t: "Proximal Policy Optimization Algorithms", u: "https://arxiv.org/abs/1707.06347", k: "paper" }],
+  sources: [{ t: "Human-level control through deep reinforcement learning (Nature)", u: "https://doi.org/10.1038/nature14236", k: "paper" }, { t: "Playing Atari with Deep Reinforcement Learning", u: "https://arxiv.org/abs/1312.5602", k: "paper", unverified: true }, { t: "Proximal Policy Optimization Algorithms", u: "https://arxiv.org/abs/1707.06347", k: "paper" }],
   learnMore: [{ t: "OpenAI Spinning Up in Deep RL", u: "https://spinningup.openai.com/", k: "course" }, { t: "Hugging Face Deep RL Course", u: "https://huggingface.co/learn/deep-rl-course", k: "course" }]
 },
 {
@@ -125,7 +125,7 @@ AI.concepts.push(
   limits: "No current method removes hallucinations entirely; reducing them often trades off against helpfulness or coverage.",
   misconceptions: ["Myth: Hallucinations are random glitches that will vanish with the next version. Reality: they are a consequence of how models are trained; they are decreasing but not gone.", "Myth: The AI is lying. Reality: lying implies intent; the model has no intent to deceive, it produces plausible text."],
   related: ["rag", "language-model", "alignment", "evaluation-benchmarks", "chain-of-thought", "agents-tool-use"], people: ["ziwei-ji", "pascale-fung", "stephanie-lin"],
-  sources: [{ t: "Survey of Hallucination in Natural Language Generation (Ji et al.)", u: "https://arxiv.org/abs/2202.03629", k: "paper" }, { t: "TruthfulQA: Measuring How Models Mimic Human Falsehoods", u: "https://arxiv.org/abs/2109.07958", k: "paper" }],
+  sources: [{ t: "Survey of Hallucination in Natural Language Generation (Ji et al.)", u: "https://arxiv.org/abs/2202.03629", k: "paper" }, { t: "TruthfulQA: Measuring How Models Mimic Human Falsehoods", u: "https://arxiv.org/abs/2109.07958", k: "paper", unverified: true }],
   learnMore: [{ t: "Lilian Weng: Extrinsic Hallucinations in LLMs", u: "https://lilianweng.github.io/posts/2024-07-07-hallucination/", k: "article" }, { t: "Karpathy: Intro to Large Language Models", u: "https://www.youtube.com/watch?v=zjkBMFhNj_g", k: "video" }]
 },
 {
@@ -143,7 +143,7 @@ AI.concepts.push(
   limits: "Human preferences are inconsistent, training can teach appearances of good behaviour, and no one has a complete solution.",
   misconceptions: ["Myth: Alignment means making AI obedient or politically biased. Reality: it is about intended behaviour and avoiding harm; what that means is itself debated."],
   related: ["rlhf", "constitutional-ai", "interpretability", "red-teaming", "agi-asi", "hallucination"], people: ["stuart-russell", "paul-christiano", "jan-leike", "dario-amodei", "nick-bostrom"],
-  sources: [{ t: "Concrete Problems in AI Safety", u: "https://arxiv.org/abs/1606.06565", k: "paper" }, { t: "Specification gaming: the flip side of AI ingenuity (DeepMind)", u: "https://deepmind.google/discover/blog/specification-gaming-the-flip-side-of-ai-ingenuity/", k: "official" }],
+  sources: [{ t: "Concrete Problems in AI Safety", u: "https://arxiv.org/abs/1606.06565", k: "paper", unverified: true }, { t: "Specification gaming: the flip side of AI ingenuity (DeepMind)", u: "https://deepmind.google/discover/blog/specification-gaming-the-flip-side-of-ai-ingenuity/", k: "official" }],
   learnMore: [{ t: "Stuart Russell: Human Compatible (book page)", u: "https://en.wikipedia.org/wiki/Human_Compatible", k: "wiki" }, { t: "Anthropic Research", u: "https://www.anthropic.com/research", k: "official" }]
 },
 {

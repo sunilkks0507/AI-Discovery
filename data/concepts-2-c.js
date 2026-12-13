@@ -87,7 +87,7 @@ AI.concepts.push(
   limits: "The model can choose the wrong tool or invent arguments, and results depend on how clearly tools are described.",
   misconceptions: ["Myth: The model runs the code itself. Reality: it only requests a call; your application runs it."],
   related: ["agents-tool-use", "mcp-model-context-protocol", "prompt-engineering", "computer-use", "rag"], people: ["timo-schick", "shunyu-yao"],
-  sources: [{ t: "OpenAI Docs: Function calling", u: "https://platform.openai.com/docs/guides/function-calling", k: "official" }, { t: "Anthropic Docs: Tool use with Claude", u: "https://docs.anthropic.com/en/docs/build-with-claude/tool-use", k: "official" }, { t: "Toolformer", u: "https://arxiv.org/abs/2302.04761", k: "paper" }],
+  sources: [{ t: "OpenAI: Function calling and other API updates (June 2023)", u: "https://openai.com/index/function-calling-and-other-api-updates", k: "official" }, { t: "OpenAI Docs: Function calling", u: "https://platform.openai.com/docs/guides/function-calling", k: "official", unverified: true }, { t: "Anthropic Docs: Tool use with Claude", u: "https://docs.anthropic.com/en/docs/build-with-claude/tool-use", k: "official", unverified: true }, { t: "Toolformer", u: "https://arxiv.org/abs/2302.04761", k: "paper" }],
   learnMore: [{ t: "Hugging Face Agents Course", u: "https://huggingface.co/learn/agents-course", k: "course" }, { t: "Lilian Weng: LLM Powered Autonomous Agents", u: "https://lilianweng.github.io/posts/2023-06-23-agent/", k: "article" }]
 },
 {
@@ -105,7 +105,7 @@ AI.concepts.push(
   limits: "Security and trust are open challenges; a standard connection does not make a tool trustworthy, and too many tools can confuse a model.",
   misconceptions: ["Myth: MCP is an AI model or an Anthropic-only product. Reality: it is an open protocol that many vendors support."],
   related: ["function-calling", "agents-tool-use", "computer-use", "rag", "ai-regulation"], people: ["david-soria-parra", "justin-spahr-summers"],
-  sources: [{ t: "Model Context Protocol: official site and specification", u: "https://modelcontextprotocol.io/", k: "official" }, { t: "Anthropic: Introducing the Model Context Protocol", u: "https://www.anthropic.com/news/model-context-protocol", k: "official" }],
+  sources: [{ t: "Model Context Protocol: official site and specification", u: "https://modelcontextprotocol.io/", k: "official", unverified: true }, { t: "Anthropic: Introducing the Model Context Protocol", u: "https://www.anthropic.com/news/model-context-protocol", k: "official" }],
   learnMore: [{ t: "MCP documentation: Introduction", u: "https://modelcontextprotocol.io/introduction", k: "official" }, { t: "Hugging Face Agents Course", u: "https://huggingface.co/learn/agents-course", k: "course" }],
   confidence: "medium"
 },
@@ -124,7 +124,7 @@ AI.concepts.push(
   limits: "Still slower and less reliable than people on many tasks, vulnerable to injection, and needs sandboxing and oversight.",
   misconceptions: ["Myth: The AI has full control of your computer by default. Reality: it acts only in the environment and permissions a developer or user grants."],
   related: ["agents-tool-use", "multimodal-models", "mcp-model-context-protocol", "ai-evaluation-agents", "red-teaming"], people: ["dario-amodei", "shunyu-yao"],
-  sources: [{ t: "Anthropic: Developing a computer use model", u: "https://www.anthropic.com/news/3-5-models-and-computer-use", k: "official" }, { t: "OSWorld: Benchmarking Multimodal Agents in Real Computer Environments", u: "https://arxiv.org/abs/2404.07972", k: "paper" }, { t: "WebArena", u: "https://arxiv.org/abs/2307.13854", k: "paper" }],
+  sources: [{ t: "Anthropic: Introducing computer use, a new Claude 3.5 Sonnet, and Claude 3.5 Haiku", u: "https://www.anthropic.com/news/3-5-models-and-computer-use", k: "official" }, { t: "OSWorld: Benchmarking Multimodal Agents for Open-Ended Tasks in Real Computer Environments", u: "https://arxiv.org/abs/2404.07972", k: "paper" }, { t: "WebArena", u: "https://arxiv.org/abs/2307.13854", k: "paper" }],
   learnMore: [{ t: "Anthropic Docs: Computer use tool", u: "https://docs.anthropic.com/en/docs/agents-and-tools/computer-use", k: "official" }],
   confidence: "medium"
 },
@@ -181,7 +181,7 @@ AI.concepts.push(
   limits: "Visual hallucination, weak spatial and counting skills, and bias from training data remain.",
   misconceptions: ["Myth: A multimodal model 'sees' like a human. Reality: it processes pixel patterns into numbers, and can fail in ways people would not."],
   related: ["vision-transformers", "clip", "text-to-image", "speech-recognition-synthesis", "computer-use"], people: ["alec-radford", "jean-baptiste-alayrac", "demis-hassabis"],
-  sources: [{ t: "Flamingo: a Visual Language Model for Few-Shot Learning", u: "https://arxiv.org/abs/2204.14198", k: "paper" }, { t: "GPT-4 Technical Report", u: "https://arxiv.org/abs/2303.08774", k: "paper" }],
+  sources: [{ t: "Flamingo: a Visual Language Model for Few-Shot Learning", u: "https://arxiv.org/abs/2204.14198", k: "paper" }, { t: "GPT-4 Technical Report", u: "https://arxiv.org/abs/2303.08774", k: "paper", unverified: true }],
   learnMore: [{ t: "Hugging Face: Vision language models explained", u: "https://huggingface.co/blog/vlms", k: "article" }, { t: "Stanford CS231n", u: "https://cs231n.stanford.edu/", k: "course" }]
 },
 {
@@ -217,7 +217,7 @@ AI.concepts.push(
   limits: "Bias from web data, weak counting and spatial reasoning, and sensitivity to prompt wording.",
   misconceptions: ["Myth: CLIP generates images. Reality: it scores image-text matches; other models use it as a guide."],
   related: ["multimodal-models", "text-to-image", "embeddings-semantic", "vision-transformers", "diffusion-models"], people: ["alec-radford", "jong-wook-kim", "ilya-sutskever"],
-  sources: [{ t: "Learning Transferable Visual Models From Natural Language Supervision (CLIP)", u: "https://arxiv.org/abs/2103.00020", k: "paper" }, { t: "OpenAI: CLIP", u: "https://openai.com/index/clip/", k: "official" }],
+  sources: [{ t: "Learning Transferable Visual Models From Natural Language Supervision (CLIP)", u: "https://arxiv.org/abs/2103.00020", k: "paper" }, { t: "OpenAI: CLIP", u: "https://openai.com/index/clip/", k: "official", unverified: true }],
   learnMore: [{ t: "Hugging Face: CLIP docs", u: "https://huggingface.co/docs/transformers/model_doc/clip", k: "official" }, { t: "Stanford CS231n", u: "https://cs231n.stanford.edu/", k: "course" }]
 },
 {
