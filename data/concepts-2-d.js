@@ -111,7 +111,7 @@ AI.concepts.push(
   confidence: "medium"
 },
 {
-  id: "hallucination", name: "Hallucination", group: "Safety & Society", level: 1, era: "generative", year: 2022, confidence: "medium",
+  id: "hallucination", name: "Hallucination", group: "Safety & Society", level: 1, era: "generative", year: 2022, checked: "2026-12",
   eli5: "Sometimes an AI states something false with total confidence, like inventing a book that does not exist. That is called a hallucination.",
   analogy: "Like a student who never says 'I don't know' and fills every exam answer with something plausible-sounding. Fluent writing is not the same as knowing.",
   explain: [
@@ -125,11 +125,11 @@ AI.concepts.push(
   limits: "No current method removes hallucinations entirely; reducing them often trades off against helpfulness or coverage.",
   misconceptions: ["Myth: Hallucinations are random glitches that will vanish with the next version. Reality: they are a consequence of how models are trained; they are decreasing but not gone.", "Myth: The AI is lying. Reality: lying implies intent; the model has no intent to deceive, it produces plausible text."],
   related: ["rag", "language-model", "alignment", "evaluation-benchmarks", "chain-of-thought", "agents-tool-use"], people: ["ziwei-ji", "pascale-fung", "stephanie-lin"],
-  sources: [{ t: "Survey of Hallucination in Natural Language Generation (Ji et al.)", u: "https://arxiv.org/abs/2202.03629", k: "paper" }, { t: "TruthfulQA: Measuring How Models Mimic Human Falsehoods", u: "https://arxiv.org/abs/2109.07958", k: "paper", unverified: true }],
+  sources: [{ t: "Survey of Hallucination in Natural Language Generation (Ji et al.)", u: "https://arxiv.org/abs/2202.03629", k: "paper" }, { t: "TruthfulQA: Measuring How Models Mimic Human Falsehoods", u: "https://arxiv.org/abs/2109.07958", k: "paper" }],
   learnMore: [{ t: "Lilian Weng: Extrinsic Hallucinations in LLMs", u: "https://lilianweng.github.io/posts/2024-07-07-hallucination/", k: "article" }, { t: "Karpathy: Intro to Large Language Models", u: "https://www.youtube.com/watch?v=zjkBMFhNj_g", k: "video" }]
 },
 {
-  id: "alignment", name: "AI Alignment", group: "Safety & Society", level: 2, era: "generative", year: 2016, confidence: "medium",
+  id: "alignment", name: "AI Alignment", group: "Safety & Society", level: 2, era: "generative", year: 2016, checked: "2026-12",
   eli5: "Alignment is the challenge of making AI systems actually do what people want and value, not just what we literally typed.",
   analogy: "The old story of the genie: you wish for 'the most money possible' and get a cursed result. Alignment is about getting AI to grasp the intention behind a request, not just its wording.",
   explain: [
@@ -143,7 +143,7 @@ AI.concepts.push(
   limits: "Human preferences are inconsistent, training can teach appearances of good behaviour, and no one has a complete solution.",
   misconceptions: ["Myth: Alignment means making AI obedient or politically biased. Reality: it is about intended behaviour and avoiding harm; what that means is itself debated."],
   related: ["rlhf", "constitutional-ai", "interpretability", "red-teaming", "agi-asi", "hallucination"], people: ["stuart-russell", "paul-christiano", "jan-leike", "dario-amodei", "nick-bostrom"],
-  sources: [{ t: "Concrete Problems in AI Safety", u: "https://arxiv.org/abs/1606.06565", k: "paper", unverified: true }, { t: "Specification gaming: the flip side of AI ingenuity (DeepMind)", u: "https://deepmind.google/discover/blog/specification-gaming-the-flip-side-of-ai-ingenuity/", k: "official" }],
+  sources: [{ t: "Concrete Problems in AI Safety", u: "https://arxiv.org/abs/1606.06565", k: "paper" }, { t: "Specification gaming: the flip side of AI ingenuity (DeepMind)", u: "https://deepmind.google/discover/blog/specification-gaming-the-flip-side-of-ai-ingenuity/", k: "official" }],
   learnMore: [{ t: "Stuart Russell: Human Compatible (book page)", u: "https://en.wikipedia.org/wiki/Human_Compatible", k: "wiki" }, { t: "Anthropic Research", u: "https://www.anthropic.com/research", k: "official" }]
 },
 {

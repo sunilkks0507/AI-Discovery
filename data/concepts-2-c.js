@@ -167,7 +167,7 @@ AI.concepts.push(
   confidence: "medium"
 },
 {
-  id: "multimodal-models", name: "Multimodal Models", group: "Vision & Media", level: 2, era: "generative", year: 2023, confidence: "medium",
+  id: "multimodal-models", name: "Multimodal Models", group: "Vision & Media", level: 2, era: "generative", year: 2023, checked: "2026-12",
   eli5: "Multimodal AI can handle several kinds of input, such as text, pictures, sound and video, in one conversation.",
   analogy: "A person can read a menu, look at a photo of the dish and listen to the waiter at the same time. A multimodal model combines these senses rather than using a separate expert for each.",
   explain: [
@@ -181,7 +181,7 @@ AI.concepts.push(
   limits: "Visual hallucination, weak spatial and counting skills, and bias from training data remain.",
   misconceptions: ["Myth: A multimodal model 'sees' like a human. Reality: it processes pixel patterns into numbers, and can fail in ways people would not."],
   related: ["vision-transformers", "clip", "text-to-image", "speech-recognition-synthesis", "computer-use"], people: ["alec-radford", "jean-baptiste-alayrac", "demis-hassabis"],
-  sources: [{ t: "Flamingo: a Visual Language Model for Few-Shot Learning", u: "https://arxiv.org/abs/2204.14198", k: "paper" }, { t: "GPT-4 Technical Report", u: "https://arxiv.org/abs/2303.08774", k: "paper", unverified: true }],
+  sources: [{ t: "Flamingo: a Visual Language Model for Few-Shot Learning", u: "https://arxiv.org/abs/2204.14198", k: "paper" }, { t: "GPT-4 Technical Report", u: "https://arxiv.org/abs/2303.08774", k: "paper" }],
   learnMore: [{ t: "Hugging Face: Vision language models explained", u: "https://huggingface.co/blog/vlms", k: "article" }, { t: "Stanford CS231n", u: "https://cs231n.stanford.edu/", k: "course" }]
 },
 {

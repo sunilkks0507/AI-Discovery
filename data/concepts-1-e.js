@@ -134,7 +134,7 @@ AI.concepts.push(
   learnMore: [{ t: "Stanford CS231n: Transfer Learning", u: "https://cs231n.github.io/transfer-learning/", k: "course" }, { t: "fast.ai Practical Deep Learning", u: "https://course.fast.ai/", k: "course" }]
 },
 {
-  id: "activation-functions", confidence: "medium", name: "Activation Functions", group: "Neural Nets", level: 2, era: "deep", year: 2011,
+  id: "activation-functions", checked: "2026-12", name: "Activation Functions", group: "Neural Nets", level: 2, era: "deep", year: 2011,
   eli5: "The little bend a neuron adds to its output, which lets a network learn curvy, complicated patterns instead of only straight lines.",
   analogy: "A dimmer switch versus a plain wire. A wire passes signal proportionally; an activation function can say 'ignore weak signals, and let strong ones through', which adds real decision-making.",
   explain: [
@@ -149,7 +149,7 @@ AI.concepts.push(
   misconceptions: ["Myth: Activation functions are optional details. Reality: remove them and a deep network collapses into a simple linear model."],
   related: ["artificial-neuron", "neural-network", "universal-approximation", "backpropagation"],
   people: ["yoshua-bengio", "xavier-glorot", "geoffrey-hinton", "kunihiko-fukushima"],
-  sources: [{ t: "Activation function", u: "https://en.wikipedia.org/wiki/Activation_function", k: "wiki", unverified: true }, { t: "Rectifier (neural networks)", u: "https://en.wikipedia.org/wiki/Rectified_linear_unit", k: "wiki" }, { t: "Deep Learning (Goodfellow et al.), Ch.6", u: "https://www.deeplearningbook.org/", k: "book", unverified: true }],
+  sources: [{ t: "Activation function", u: "https://en.wikipedia.org/wiki/Activation_function", k: "wiki", unverified: true }, { t: "Deep Sparse Rectifier Neural Networks (Glorot, Bordes, Bengio, AISTATS 2011)", u: "https://proceedings.mlr.press/v15/glorot11a.html", k: "paper" }, { t: "Rectifier (neural networks)", u: "https://en.wikipedia.org/wiki/Rectified_linear_unit", k: "wiki", unverified: true }, { t: "Deep Learning (Goodfellow et al.), Ch.6", u: "https://www.deeplearningbook.org/", k: "book", unverified: true }],
   learnMore: [{ t: "Nielsen: Why are deep networks hard to train?", u: "http://neuralnetworksanddeeplearning.com/chap5.html", k: "book" }, { t: "TensorFlow Playground", u: "https://playground.tensorflow.org/", k: "article" }]
 },
 {

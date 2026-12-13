@@ -55,7 +55,7 @@ AI.concepts.push(
   learnMore: [{ t: "Hugging Face: Illustrating RLHF", u: "https://huggingface.co/blog/rlhf", k: "article" }, { t: "Chip Huyen: RLHF", u: "https://huyenchip.com/2023/05/02/rlhf.html", k: "article" }]
 },
 {
-  id: "constitutional-ai", confidence: "medium", name: "Constitutional AI", group: "Safety & Society", level: 2, era: "generative", year: 2022,
+  id: "constitutional-ai", checked: "2026-12", name: "Constitutional AI", group: "Safety & Society", level: 2, era: "generative", year: 2022,
   eli5: "Instead of having people judge every answer, the AI is given a written list of principles and learns to critique and improve its own answers using them.",
   analogy: "A student given a style guide can review their own essay against its rules, fix what breaks them, and learn from the corrections, without a teacher marking every draft.",
   explain: [
@@ -145,7 +145,7 @@ AI.concepts.push(
   learnMore: [{ t: "Hugging Face: Quantization documentation", u: "https://huggingface.co/docs/transformers/quantization/overview", k: "official" }, { t: "Hugging Face LLM Course", u: "https://huggingface.co/learn/llm-course", k: "course" }]
 },
 {
-  id: "distillation", confidence: "medium", name: "Knowledge Distillation", group: "Training & Efficiency", level: 2, era: "deep", year: 2015,
+  id: "distillation", checked: "2026-12", name: "Knowledge Distillation", group: "Training & Efficiency", level: 2, era: "deep", year: 2015,
   eli5: "A small 'student' model learns by copying the answers of a big 'teacher' model, so it ends up much smarter than if it studied alone.",
   analogy: "A master chef writes out not only the final recipe but how much each ingredient was considered. An apprentice who studies those notes learns the craft faster than by tasting finished dishes alone.",
   explain: [
