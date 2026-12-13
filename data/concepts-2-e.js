@@ -145,7 +145,7 @@ AI.concepts.push(
   misconceptions: ["Myth: AI is unregulated everywhere. Reality: existing laws on privacy, discrimination and consumer protection already apply, and AI-specific rules are emerging."],
   related: ["alignment", "red-teaming", "open-weights", "agi-asi", "data-centers-energy", "hallucination"], people: ["margrethe-vestager", "gina-raimondo"],
   sources: [{ t: "EU Artificial Intelligence Act, official explorer", u: "https://artificialintelligenceact.eu/", k: "official", unverified: true }, { t: "NIST AI Risk Management Framework", u: "https://www.nist.gov/itl/ai-risk-management-framework", k: "official", unverified: true }, { t: "Regulation of artificial intelligence, Wikipedia", u: "https://en.wikipedia.org/wiki/Regulation_of_artificial_intelligence", k: "wiki", unverified: true }],
-  learnMore: [{ t: "OECD AI Policy Observatory", u: "https://oecd.ai/", k: "official" }, { t: "Stanford AI Index Report", u: "https://aiindex.stanford.edu/report/", k: "data" }],
+  learnMore: [{ t: "OECD AI Policy Observatory", u: "https://oecd.ai/", k: "official" }, { t: "Stanford HAI AI Index Report 2025", u: "https://hai.stanford.edu/ai-index/2025-ai-index-report", k: "data" }],
   confidence: "medium"
 },
 {
