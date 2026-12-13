@@ -159,7 +159,7 @@ AI.timeline.push(
   summary:"DeepMind released the 280-billion-parameter Gopher and an analysis across 152 tasks, finding scale helped knowledge-heavy tasks but gave smaller gains on reasoning. It also examined toxicity and bias.",
   eli5:"DeepMind built a very large language model and measured what bigger sizes did and did not fix.",
   people:["jack-rae"], concepts:["scaling-laws","language-model"],
-  sources:[{t:"Scaling Language Models: Methods, Analysis & Insights from Training Gopher",u:"https://arxiv.org/abs/2112.11446",k:"paper"}], checked:"2026-12" },
+  sources:[{t:"Scaling Language Models: Methods, Analysis & Insights from Training Gopher",u:"https://arxiv.org/abs/2112.11446",k:"paper"}] },
 { id:"latent-diffusion-2021", year:2021, date:"2021-12-20", title:"Latent diffusion paper", cat:"algorithm", era:"transformer", impact:2,
   summary:"Researchers from LMU Munich and Runway (Rombach, Blattmann, Lorenz, Esser, Ommer) ran diffusion in a compressed latent space, making high-quality image generation affordable on a single consumer GPU. It became the foundation of Stable Diffusion.",
   eli5:"By drawing in a small compressed version of the image first, image generators became fast enough to run on a home computer.",
