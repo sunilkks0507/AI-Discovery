@@ -54,7 +54,7 @@ AI.concepts.push(
   misconceptions: ["Myth: More layers always means smarter. Reality: depth helps only with enough data, good design and stable training."],
   related: ["artificial-neuron", "backpropagation", "activation-functions", "deep-learning", "universal-approximation"],
   people: ["geoffrey-hinton", "david-rumelhart", "yann-lecun", "yoshua-bengio"],
-  sources: [{ t: "Neural Networks and Deep Learning (Nielsen)", u: "http://neuralnetworksanddeeplearning.com/", k: "book" }, { t: "Neural network (machine learning)", u: "https://en.wikipedia.org/wiki/Neural_network_(machine_learning)", k: "wiki" }, { t: "Deep Learning (Goodfellow, Bengio, Courville)", u: "https://www.deeplearningbook.org/", k: "book" }],
+  sources: [{ t: "Neural Networks and Deep Learning (Nielsen)", u: "http://neuralnetworksanddeeplearning.com/", k: "book", unverified: true }, { t: "Neural network (machine learning)", u: "https://en.wikipedia.org/wiki/Neural_network_(machine_learning)", k: "wiki", unverified: true }, { t: "Deep Learning (Goodfellow, Bengio, Courville)", u: "https://www.deeplearningbook.org/", k: "book", unverified: true }],
   learnMore: [{ t: "3Blue1Brown: Neural networks series", u: "https://www.3blue1brown.com/topics/neural-networks", k: "video" }, { t: "TensorFlow Playground", u: "https://playground.tensorflow.org/", k: "article" }, { t: "Karpathy: Neural Networks, Zero to Hero", u: "https://karpathy.ai/zero-to-hero.html", k: "course" }]
 },
 {

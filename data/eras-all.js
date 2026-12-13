@@ -1,14 +1,14 @@
 (globalThis.AI = globalThis.AI || {}); AI.eras = AI.eras || [];
 AI.eras.push(
 {
-  id: "prehistory", name: "Myths & Mechanical Dreams", start: -350, end: 1942,
+  id: "prehistory", checked: "2026-12", name: "Myths & Mechanical Dreams", start: -350, end: 1942,
   tagline: "Long before computers, people imagined thinking machines and slowly built the logic to describe thought.",
   color: "#e0953a",
   story: [
     "People dreamed of artificial minds long before anyone could build one. Greek myths told of Talos, a bronze guardian, and of golden helpers forged by Hephaestus. Jewish folklore imagined the Golem, a clay figure brought to life. These stories were less about engineering than about a question that never went away: could made things think, and what would we owe them, or fear from them?",
     "Craftsmen turned the dream into clockwork. In the 1700s, automata such as Jacques de Vaucanson's mechanical duck and the Jaquet-Droz writing figures amazed audiences, while the Mechanical Turk chess 'machine' of 1770 turned out to hide a human player. The lesson was early and lasting: it is easy to be fooled into seeing intelligence, and hard to tell show from substance.",
     "The deeper groundwork was mathematical. Ramon Llull, Gottfried Leibniz and later George Boole argued that reasoning might be reduced to symbols and rules; Boole's 1854 work showed logic could be written as algebra. Gottlob Frege then built modern formal logic in 1879. Charles Babbage designed a programmable Analytical Engine, and Ada Lovelace, in her 1843 notes, saw that such a machine could manipulate symbols beyond numbers, though she cautioned that it could not originate anything on its own.",
-    "In 1936 Alan Turing described an abstract machine that could carry out any step-by-step procedure, giving a precise meaning to 'computation' and showing there are questions no algorithm can answer. In 1920 the play R.U.R. by Karel Capek had given the world the word 'robot'. Meanwhile, wartime problems such as aiming anti-aircraft guns pushed Norbert Wiener and colleagues toward feedback and control, the seeds of cybernetics.",
+    "In 1936 Alan Turing described an abstract machine that could carry out any step-by-step procedure, giving a precise meaning to 'computation' and showing there are questions no algorithm can answer. Karel Capek's play R.U.R. (published 1920, first staged 1921) gave the world the word 'robot'. Meanwhile, wartime problems such as aiming anti-aircraft guns pushed Norbert Wiener and colleagues toward feedback and control, the seeds of cybernetics.",
     "What was missing was hardware fast enough to run these ideas and a theory linking brains to computation. Both arrived within a few years, and the next era is where the field gets its name."
   ],
   whatChanged: "Thinking was reframed as something that might be written down as symbols and rules, which a machine could in principle carry out.",
@@ -17,7 +17,7 @@ AI.eras.push(
   sources: [
     { t: "Ada Lovelace (Wikipedia)", u: "https://en.wikipedia.org/wiki/Ada_Lovelace", k: "wiki" },
     { t: "History of artificial intelligence (Wikipedia)", u: "https://en.wikipedia.org/wiki/History_of_artificial_intelligence", k: "wiki" },
-    { t: "Computer History Museum", u: "https://www.computerhistory.org/", k: "museum" }
+    { t: "Computer History Museum", u: "https://www.computerhistory.org/", k: "museum", unverified: true }
   ]
 },
 {
@@ -81,7 +81,7 @@ AI.eras.push(
   ]
 },
 {
-  id: "expert", name: "Expert Systems Boom", start: 1980, end: 1987,
+  id: "expert", checked: "2026-12", name: "Expert Systems Boom", start: 1980, end: 1987,
   tagline: "Rule-based programs capture human expertise, businesses invest billions, and neural nets quietly return.",
   color: "#d1457d",
   story: [
@@ -95,13 +95,13 @@ AI.eras.push(
   keyIdeas: ["Expert systems and knowledge engineering", "Backpropagation for multi-layer nets", "Hopfield nets and Boltzmann machines", "Lisp machines", "National AI programs (Japan's Fifth Generation)"],
   mood: "Corporate gold rush",
   sources: [
-    { t: "Expert system (Wikipedia)", u: "https://en.wikipedia.org/wiki/Expert_system", k: "wiki" },
-    { t: "Fifth generation computer (Wikipedia)", u: "https://en.wikipedia.org/wiki/Fifth_generation_computer", k: "wiki" },
-    { t: "Backpropagation (Wikipedia)", u: "https://en.wikipedia.org/wiki/Backpropagation", k: "wiki" }
+    { t: "Xcon (Wikipedia)", u: "https://en.wikipedia.org/wiki/Xcon", k: "wiki" },
+    { t: "Fifth generation computer (Wikipedia)", u: "https://en.wikipedia.org/wiki/Fifth_Generation_Computer_Systems", k: "wiki" },
+    { t: "Backpropagation (Wikipedia)", u: "https://en.wikipedia.org/wiki/Backpropagation", k: "wiki", unverified: true }
   ]
 },
 {
-  id: "winter2", name: "Second Winter & Quiet Revolution", start: 1987, end: 1999,
+  id: "winter2", checked: "2026-12", name: "Second Winter & Quiet Revolution", start: 1987, end: 1999,
   tagline: "The hype collapses again, while statistics and learning quietly take over.",
   color: "#bd4ba0",
   story: [
@@ -121,7 +121,7 @@ AI.eras.push(
   ]
 },
 {
-  id: "ml", name: "Machine Learning Era", start: 2000, end: 2011,
+  id: "ml", checked: "2026-12", name: "Machine Learning Era", start: 2000, end: 2011,
   tagline: "The web creates oceans of data, and learning systems quietly power search, spam filters and recommendations.",
   color: "#9a58c4",
   story: [

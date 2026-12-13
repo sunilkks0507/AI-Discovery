@@ -18,7 +18,7 @@ AI.futures.push(
   ]
 },
 {
-  id: "scaling-vs-new-ideas", title: "Will scale be enough, or do we need new ideas?", kind: "open-question",
+  id: "scaling-vs-new-ideas", checked: "2026-12", title: "Will scale be enough, or do we need new ideas?", kind: "open-question",
   summary: "Performance has improved predictably as models, data and compute grew, yet whether that trend continues to broad human-level ability is disputed.",
   eli5: "If we keep making AI bigger and feeding it more, will it just keep getting smarter, or will it need a different kind of recipe?",
   views: [
@@ -35,7 +35,7 @@ AI.futures.push(
   ]
 },
 {
-  id: "reasoning-reliability", title: "Reasoning and reliability", kind: "frontier",
+  id: "reasoning-reliability", checked: "2026-12", title: "Reasoning and reliability", kind: "frontier",
   summary: "Models now produce long chains of reasoning and solve hard math and coding problems, but still make confident errors and hallucinate. Making them dependably correct is a central challenge.",
   eli5: "AI can solve tricky puzzles but sometimes confidently gets simple things wrong. How do we make it trustworthy?",
   views: [
@@ -47,12 +47,12 @@ AI.futures.push(
   whatToWatch: ["Error rates on long multi-step tasks", "Faithfulness of shown reasoning", "Hallucination rates in real deployments"],
   sources: [
     { t: "Chain-of-Thought Prompting Elicits Reasoning in Large Language Models (arXiv)", u: "https://arxiv.org/abs/2201.11903", k: "paper" },
-    { t: "Hallucination (artificial intelligence) (Wikipedia)", u: "https://en.wikipedia.org/wiki/Hallucination_(artificial_intelligence)", k: "wiki" },
-    { t: "OpenAI o1 (Wikipedia)", u: "https://en.wikipedia.org/wiki/OpenAI_o1", k: "wiki" }
+    { t: "Hallucination (artificial intelligence) (Wikipedia)", u: "https://en.wikipedia.org/wiki/Hallucination_(artificial_intelligence)", k: "wiki", unverified: true },
+    { t: "OpenAI o1 (Wikipedia)", u: "https://en.wikipedia.org/wiki/OpenAI_o1", k: "wiki", unverified: true }
   ]
 },
 {
-  id: "agi-definitions-timelines", title: "What is AGI, and when might it arrive?", kind: "forecast-debate",
+  id: "agi-definitions-timelines", checked: "2026-12", title: "What is AGI, and when might it arrive?", kind: "forecast-debate",
   summary: "Artificial general intelligence has no agreed definition, and forecasts range from a few years to many decades to possibly never. Much of the argument is about the definition.",
   eli5: "Everyone talks about 'human-level AI', but nobody agrees what it means or when it will happen, if ever.",
   views: [
@@ -63,13 +63,13 @@ AI.futures.push(
   ],
   whatToWatch: ["How labs define their own milestones", "Expert survey results over time", "Performance on novel-task benchmarks"],
   sources: [
-    { t: "Artificial general intelligence (Wikipedia)", u: "https://en.wikipedia.org/wiki/Artificial_general_intelligence", k: "wiki" },
+    { t: "Artificial general intelligence (Wikipedia)", u: "https://en.wikipedia.org/wiki/Artificial_general_intelligence", k: "wiki", unverified: true },
     { t: "On the Measure of Intelligence (arXiv)", u: "https://arxiv.org/abs/1911.01547", k: "paper" },
-    { t: "Technological singularity (Wikipedia)", u: "https://en.wikipedia.org/wiki/Technological_singularity", k: "wiki" }
+    { t: "Technological singularity (Wikipedia)", u: "https://en.wikipedia.org/wiki/Technological_singularity", k: "wiki", unverified: true }
   ]
 },
 {
-  id: "alignment-control", title: "Alignment and control of advanced AI", kind: "open-question",
+  id: "alignment-control", checked: "2026-12", title: "Alignment and control of advanced AI", kind: "open-question",
   summary: "How do we make sure increasingly capable systems reliably pursue what people intend? Researchers disagree on how hard and how urgent this is.",
   eli5: "If AI gets very powerful, how do we make sure it does what we truly want, not just what we literally said?",
   views: [
@@ -82,11 +82,11 @@ AI.futures.push(
   sources: [
     { t: "Concrete Problems in AI Safety (arXiv)", u: "https://arxiv.org/abs/1606.06565", k: "paper" },
     { t: "Constitutional AI: Harmlessness from AI Feedback (arXiv)", u: "https://arxiv.org/abs/2212.08073", k: "paper" },
-    { t: "AI alignment (Wikipedia)", u: "https://en.wikipedia.org/wiki/AI_alignment", k: "wiki" }
+    { t: "AI alignment (Wikipedia)", u: "https://en.wikipedia.org/wiki/AI_alignment", k: "wiki", unverified: true }
   ]
 },
 {
-  id: "interpretability", title: "Opening the black box: interpretability", kind: "frontier",
+  id: "interpretability", checked: "2026-12", title: "Opening the black box: interpretability", kind: "frontier",
   summary: "We can build powerful networks without understanding how they work inside. Interpretability research tries to read their internal workings the way neuroscientists study brains.",
   eli5: "AI is like a machine we grew rather than designed. Can we look inside and see why it said what it said?",
   views: [
@@ -98,16 +98,16 @@ AI.futures.push(
   whatToWatch: ["Whether feature discovery scales", "Use of interpretability in real safety audits", "Causal tests that edit internal features"],
   sources: [
     { t: "Scaling Monosemanticity (Anthropic)", u: "https://transformer-circuits.pub/2024/scaling-monosemanticity/", k: "article" },
-    { t: "Mechanistic interpretability (Wikipedia)", u: "https://en.wikipedia.org/wiki/Mechanistic_interpretability", k: "wiki" },
-    { t: "Distill", u: "https://distill.pub/", k: "article" }
+    { t: "Mechanistic interpretability (Wikipedia)", u: "https://en.wikipedia.org/wiki/Mechanistic_interpretability", k: "wiki", unverified: true },
+    { t: "Distill", u: "https://distill.pub/", k: "article", unverified: true }
   ]
 },
 {
-  id: "data-compute-limits", title: "Running out of data and compute?", kind: "open-question",
+  id: "data-compute-limits", checked: "2026-12", title: "Running out of data and compute?", kind: "open-question",
   summary: "Frontier models use a large share of high-quality public text, and training costs keep climbing. Whether supply of data, chips and money will constrain progress is debated.",
   eli5: "AI has read much of the internet already. What does it learn from next, and can we afford to keep making it bigger?",
   views: [
-    { who: "Data-wall analysts", claim: "Estimates suggest the stock of quality human-written text could be nearly used up within years at current growth rates (Epoch AI analysis)." },
+    { who: "Data-wall analysts", claim: "Estimates suggest the stock of quality human-written text could be fully used between roughly 2026 and 2032 at current growth rates (Epoch AI analysis, 2024 update)." },
     { who: "Synthetic-data optimists", claim: "Models can generate and verify new training data, especially in math and code, sidestepping the limit." },
     { who: "Multimodal and real-world data advocates", claim: "Video, audio, sensors and interaction offer vastly more data than text." },
     { who: "Efficiency researchers", claim: "Smarter training, such as compute-optimal scaling and distillation, can deliver more from less." }
@@ -116,11 +116,11 @@ AI.futures.push(
   sources: [
     { t: "Will we run out of data? (arXiv)", u: "https://arxiv.org/abs/2211.04325", k: "paper" },
     { t: "Training Compute-Optimal Large Language Models (arXiv)", u: "https://arxiv.org/abs/2203.15556", k: "paper" },
-    { t: "Epoch AI", u: "https://epochai.org/", k: "data" }
+    { t: "Epoch AI", u: "https://epoch.ai/", k: "data" }
   ]
 },
 {
-  id: "energy-environment", title: "Energy and the environmental footprint", kind: "frontier",
+  id: "energy-environment", checked: "2026-12", title: "Energy and the environmental footprint", kind: "frontier",
   summary: "Training and running AI at scale needs large data centers and electricity. Estimates of the footprint and its trajectory vary widely.",
   eli5: "Thinking machines need lots of power. How much, and can we make it clean and efficient?",
   views: [
@@ -132,12 +132,13 @@ AI.futures.push(
   whatToWatch: ["Disclosure of real energy and water data", "Grid build-out and nuclear or renewable deals", "Efficiency of inference chips"],
   sources: [
     { t: "Energy and Policy Considerations for Deep Learning in NLP (arXiv)", u: "https://arxiv.org/abs/1906.02243", k: "paper" },
-    { t: "Data center (Wikipedia)", u: "https://en.wikipedia.org/wiki/Data_center", k: "wiki" },
-    { t: "Stanford AI Index", u: "https://aiindex.stanford.edu/", k: "data" }
+    { t: "Data center (Wikipedia)", u: "https://en.wikipedia.org/wiki/Data_center", k: "wiki", unverified: true },
+    { t: "IEA: Energy and AI (executive summary)", u: "https://www.iea.org/reports/energy-and-ai/executive-summary", k: "official" },
+    { t: "Stanford HAI AI Index Report 2025", u: "https://hai.stanford.edu/ai-index/2025-ai-index-report", k: "data" }
   ]
 },
 {
-  id: "jobs-economy", title: "Jobs, productivity and the economy", kind: "forecast-debate",
+  id: "jobs-economy", checked: "2026-12", title: "Jobs, productivity and the economy", kind: "forecast-debate",
   summary: "Economists disagree about how AI will change work, wages and growth. History shows automation both destroys and creates jobs, but speed and breadth may differ this time.",
   eli5: "Will AI take jobs, create new ones, or change what jobs look like? Experts are not sure.",
   views: [
@@ -148,13 +149,14 @@ AI.futures.push(
   ],
   whatToWatch: ["Measured productivity statistics", "Entry-level hiring trends", "Policy responses such as retraining"],
   sources: [
-    { t: "Technological unemployment (Wikipedia)", u: "https://en.wikipedia.org/wiki/Technological_unemployment", k: "wiki" },
-    { t: "Stanford AI Index", u: "https://aiindex.stanford.edu/", k: "data" },
+    { t: "Generative AI at Work (Brynjolfsson, Li, Raymond; arXiv)", u: "https://arxiv.org/pdf/2304.11771v2", k: "paper" },
+    { t: "Technological unemployment (Wikipedia)", u: "https://en.wikipedia.org/wiki/Technological_unemployment", k: "wiki", unverified: true },
+    { t: "Stanford HAI AI Index Report 2025", u: "https://hai.stanford.edu/ai-index/2025-ai-index-report", k: "data" },
     { t: "Our World in Data: Artificial Intelligence", u: "https://ourworldindata.org/artificial-intelligence", k: "data" }
   ]
 },
 {
-  id: "ai-for-science", title: "AI as a scientist", kind: "frontier",
+  id: "ai-for-science", checked: "2026-12", title: "AI as a scientist", kind: "frontier",
   summary: "From AlphaFold's protein structures to materials and math, AI is accelerating discovery. Whether it can generate truly new scientific ideas is still debated.",
   eli5: "AI helps scientists find new medicines and materials. Could it one day make discoveries by itself?",
   views: [
@@ -165,13 +167,13 @@ AI.futures.push(
   ],
   whatToWatch: ["Validated drug and materials candidates", "Independent confirmations of AI-proposed results", "Math and theorem-proving progress"],
   sources: [
-    { t: "AlphaFold (Wikipedia)", u: "https://en.wikipedia.org/wiki/AlphaFold", k: "wiki" },
-    { t: "The Nobel Prize in Chemistry 2024", u: "https://www.nobelprize.org/prizes/chemistry/2024/summary/", k: "official" },
+    { t: "AlphaFold (Wikipedia)", u: "https://en.wikipedia.org/wiki/AlphaFold", k: "wiki", unverified: true },
+    { t: "The Nobel Prize in Chemistry 2024 (press release)", u: "https://www.nobelprize.org/prizes/chemistry/2024/press-release/", k: "official" },
     { t: "Google DeepMind", u: "https://deepmind.google/", k: "official" }
   ]
 },
 {
-  id: "robotics-embodied", title: "Robots and embodied AI", kind: "frontier",
+  id: "robotics-embodied", checked: "2026-12", title: "Robots and embodied AI", kind: "frontier",
   summary: "Language and image AI has leapt forward, but robots that handle messy real-world tasks lag behind. Researchers debate whether foundation-model methods can close the gap.",
   eli5: "AI can write essays but still struggles to fold laundry. Why is the physical world so hard?",
   views: [
@@ -183,12 +185,12 @@ AI.futures.push(
   whatToWatch: ["Real-world success rates, not demos", "Cost of hardware", "Safe deployment around people"],
   sources: [
     { t: "Moravec's paradox (Wikipedia)", u: "https://en.wikipedia.org/wiki/Moravec%27s_paradox", k: "wiki" },
-    { t: "Robotics (Wikipedia)", u: "https://en.wikipedia.org/wiki/Robotics", k: "wiki" },
-    { t: "Stanford AI Index", u: "https://aiindex.stanford.edu/", k: "data" }
+    { t: "Robotics (Wikipedia)", u: "https://en.wikipedia.org/wiki/Robotics", k: "wiki", unverified: true },
+    { t: "Stanford HAI AI Index Report 2025", u: "https://hai.stanford.edu/ai-index/2025-ai-index-report", k: "data" }
   ]
 },
 {
-  id: "open-vs-closed", title: "Open versus closed models", kind: "open-question",
+  id: "open-vs-closed", checked: "2026-12", title: "Open versus closed models", kind: "open-question",
   summary: "Some developers release model weights for anyone to use; others keep them behind an API. The debate covers innovation, safety, competition and national security.",
   eli5: "Should the recipe for powerful AI be shared with everyone, or kept secret?",
   views: [
@@ -199,13 +201,13 @@ AI.futures.push(
   ],
   whatToWatch: ["Capability gap between open and closed models", "Policy treatment of open weights", "Licenses and definitions of 'open'"],
   sources: [
-    { t: "Open-source artificial intelligence (Wikipedia)", u: "https://en.wikipedia.org/wiki/Open-source_artificial_intelligence", k: "wiki" },
-    { t: "Large language model (Wikipedia)", u: "https://en.wikipedia.org/wiki/Large_language_model", k: "wiki" },
-    { t: "Stanford AI Index", u: "https://aiindex.stanford.edu/", k: "data" }
+    { t: "Open-source artificial intelligence (Wikipedia)", u: "https://en.wikipedia.org/wiki/Open-source_artificial_intelligence", k: "wiki", unverified: true },
+    { t: "Large language model (Wikipedia)", u: "https://en.wikipedia.org/wiki/Large_language_model", k: "wiki", unverified: true },
+    { t: "Stanford HAI AI Index Report 2025", u: "https://hai.stanford.edu/ai-index/2025-ai-index-report", k: "data" }
   ]
 },
 {
-  id: "evaluation-benchmarks", title: "Measuring AI: benchmarks and saturation", kind: "open-question",
+  id: "evaluation-benchmarks", checked: "2026-12", title: "Measuring AI: benchmarks and saturation", kind: "open-question",
   summary: "Benchmarks get solved or memorized quickly, and scores may not predict real-world usefulness. Better evaluation is a research problem in itself.",
   eli5: "AI keeps acing tests we make for it. Are the tests too easy, or is the AI learning the answers?",
   views: [
@@ -222,7 +224,7 @@ AI.futures.push(
   ]
 },
 {
-  id: "creativity-copyright", title: "Creativity, copyright and training data", kind: "open-question",
+  id: "creativity-copyright", checked: "2026-12", title: "Creativity, copyright and training data", kind: "open-question",
   summary: "Generative models learn from vast amounts of human work, raising questions about consent, payment and authorship. Courts and legislatures worldwide are still deciding.",
   eli5: "AI learned to draw and write by studying human art. Is that fair, and who owns what it makes?",
   views: [
@@ -233,13 +235,13 @@ AI.futures.push(
   ],
   whatToWatch: ["Court rulings in major lawsuits", "Licensing deals", "Provenance and watermark standards"],
   sources: [
-    { t: "Generative artificial intelligence (Wikipedia)", u: "https://en.wikipedia.org/wiki/Generative_artificial_intelligence", k: "wiki" },
-    { t: "Regulation of artificial intelligence (Wikipedia)", u: "https://en.wikipedia.org/wiki/Regulation_of_artificial_intelligence", k: "wiki" },
+    { t: "Generative artificial intelligence (Wikipedia)", u: "https://en.wikipedia.org/wiki/Generative_artificial_intelligence", k: "wiki", unverified: true },
+    { t: "Regulation of artificial intelligence (Wikipedia)", u: "https://en.wikipedia.org/wiki/Regulation_of_artificial_intelligence", k: "wiki", unverified: true },
     { t: "U.S. Copyright Office: Artificial Intelligence", u: "https://www.copyright.gov/ai/", k: "official" }
   ]
 },
 {
-  id: "world-models", title: "World models and learning like animals", kind: "frontier",
+  id: "world-models", checked: "2026-12", title: "World models and learning like animals", kind: "frontier",
   summary: "Some researchers think AI needs internal models of how the world works, learned from video and interaction, not only from text.",
   eli5: "A child learns that dropped things fall without reading about it. Can AI learn the way, by watching the world?",
   views: [
@@ -251,12 +253,12 @@ AI.futures.push(
   whatToWatch: ["Planning performance of world-model agents", "Physical-consistency tests for video models", "Links with robotics"],
   sources: [
     { t: "World Models (arXiv)", u: "https://arxiv.org/abs/1803.10122", k: "paper" },
-    { t: "Yann LeCun (Wikipedia)", u: "https://en.wikipedia.org/wiki/Yann_LeCun", k: "wiki" },
+    { t: "Yann LeCun (Wikipedia)", u: "https://en.wikipedia.org/wiki/Yann_LeCun", k: "wiki", unverified: true },
     { t: "Google DeepMind", u: "https://deepmind.google/", k: "official" }
   ]
 },
 {
-  id: "agents-autonomy-security", title: "Autonomous agents: capability and security", kind: "frontier",
+  id: "agents-autonomy-security", checked: "2026-12", title: "Autonomous agents: capability and security", kind: "frontier",
   summary: "Agents that browse, code and use software can do multi-step work, but they err, can be manipulated, and raise questions about oversight and liability.",
   eli5: "AI helpers that can click, buy and send emails for you are useful, but what if they make a mistake or get tricked?",
   views: [
@@ -268,12 +270,12 @@ AI.futures.push(
   whatToWatch: ["Success rates on long-horizon tasks", "Standards for tool access such as MCP", "Incidents involving agent misuse"],
   sources: [
     { t: "Model Context Protocol (Anthropic)", u: "https://www.anthropic.com/news/model-context-protocol", k: "official" },
-    { t: "Prompt injection (Wikipedia)", u: "https://en.wikipedia.org/wiki/Prompt_injection", k: "wiki" },
-    { t: "Intelligent agent (Wikipedia)", u: "https://en.wikipedia.org/wiki/Intelligent_agent", k: "wiki" }
+    { t: "Prompt injection (Wikipedia)", u: "https://en.wikipedia.org/wiki/Prompt_injection", k: "wiki", unverified: true },
+    { t: "Intelligent agent (Wikipedia)", u: "https://en.wikipedia.org/wiki/Intelligent_agent", k: "wiki", unverified: true }
   ]
 },
 {
-  id: "regulation-geopolitics", title: "Regulation and geopolitics", kind: "forecast-debate",
+  id: "regulation-geopolitics", checked: "2026-12", title: "Regulation and geopolitics", kind: "forecast-debate",
   summary: "Governments are choosing between binding rules, voluntary commitments and light-touch approaches, while competing over chips, talent and influence.",
   eli5: "Countries are deciding how to set rules for AI, and also racing each other to lead in it.",
   views: [
@@ -284,8 +286,8 @@ AI.futures.push(
   ],
   whatToWatch: ["Enforcement of the EU AI Act", "Chip export-control changes", "International safety institute cooperation"],
   sources: [
-    { t: "Artificial Intelligence Act (Wikipedia)", u: "https://en.wikipedia.org/wiki/Artificial_Intelligence_Act", k: "wiki" },
-    { t: "Regulation of artificial intelligence (Wikipedia)", u: "https://en.wikipedia.org/wiki/Regulation_of_artificial_intelligence", k: "wiki" },
+    { t: "Artificial Intelligence Act (Wikipedia)", u: "https://en.wikipedia.org/wiki/Artificial_Intelligence_Act", k: "wiki", unverified: true },
+    { t: "Regulation of artificial intelligence (Wikipedia)", u: "https://en.wikipedia.org/wiki/Regulation_of_artificial_intelligence", k: "wiki", unverified: true },
     { t: "OECD AI Policy Observatory", u: "https://oecd.ai/", k: "data" }
   ]
 }

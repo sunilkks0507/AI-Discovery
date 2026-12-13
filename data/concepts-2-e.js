@@ -130,7 +130,7 @@ AI.concepts.push(
   confidence: "medium"
 },
 {
-  id: "ai-regulation", name: "AI Regulation", group: "Safety & Society", level: 1, era: "agentic", year: 2021,
+  id: "ai-regulation", checked: "2026-12", name: "AI Regulation", group: "Safety & Society", level: 1, era: "agentic", year: 2021,
   eli5: "Governments are writing rules for AI, like safety checks and transparency requirements, to get the benefits while limiting harm.",
   analogy: "Cars, medicines and aircraft all became safer once rules, tests and licences arrived. AI regulation tries to do something similar, though AI changes faster and is harder to define.",
   explain: [
