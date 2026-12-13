@@ -124,7 +124,7 @@ AI.timeline.push(
   summary:"Facebook's AI Research lab released PyTorch (publicly in early 2017 in its present form), offering dynamic computation graphs and a Python-first feel that researchers loved. It became the dominant framework in research and later moved under the Linux Foundation (2022).",
   eli5:"A friendly tool for building neural networks that researchers found easy to experiment with.",
   people:["soumith-chintala"], concepts:["deep-learning"],
-  sources:[{t:"Welcoming PyTorch to the Linux Foundation",u:"https://www.linuxfoundation.org/blog/blog/welcoming-pytorch-to-the-linux-foundation",k:"official"},{t:"PyTorch",u:"https://en.wikipedia.org/wiki/PyTorch",k:"wiki",unverified:true}], confidence:"medium" },
+  sources:[{t:"Welcoming PyTorch to the Linux Foundation",u:"https://www.linuxfoundation.org/blog/blog/welcoming-pytorch-to-the-linux-foundation",k:"official"},{t:"PyTorch",u:"https://en.wikipedia.org/wiki/PyTorch",k:"wiki"}], checked:"2026-12" },
 { id:"wavenet-2016", year:2016, date:"2016-09-12", title:"WaveNet generates realistic speech", cat:"model", era:"deep", checked:"2026-12", impact:2,
   summary:"DeepMind's WaveNet generated raw audio waveform sample by sample with dilated convolutions, producing much more natural synthetic speech than prior systems. A faster version was later deployed in Google Assistant.",
   eli5:"A neural network learned to speak with a natural-sounding voice by predicting sound one tiny piece at a time.",
