@@ -1,7 +1,7 @@
 (globalThis.AI = globalThis.AI || {}); AI.concepts = AI.concepts || [];
 AI.concepts.push(
 {
-  id: "autoencoders", name: "Autoencoders", group: "Neural Nets", level: 2, era: "deep", year: 2006,
+  id: "autoencoders", checked: "2026-12", name: "Autoencoders", group: "Neural Nets", level: 2, era: "deep", year: 2006,
   eli5: "A network that squeezes its input into a tiny summary and then tries to rebuild the original from that summary; to do well, it must learn what really matters.",
   analogy: "Describing a painting over the phone to a friend who then redraws it. If you can only speak for ten seconds, you must pick the most important details, and the friend's redraw shows how well you chose.",
   explain: [
@@ -20,7 +20,7 @@ AI.concepts.push(
   learnMore: [{ t: "Deep Learning Book, Ch.14 Autoencoders", u: "https://www.deeplearningbook.org/", k: "book" }, { t: "Variational autoencoder", u: "https://en.wikipedia.org/wiki/Variational_autoencoder", k: "wiki" }]
 },
 {
-  id: "gans", name: "Generative Adversarial Networks", group: "Vision & Media", level: 2, era: "deep", year: 2014,
+  id: "gans", checked: "2026-12", name: "Generative Adversarial Networks", group: "Vision & Media", level: 2, era: "deep", year: 2014,
   eli5: "Two networks play a game: one forges fake pictures, the other tries to spot the fakes. Each gets better by beating the other.",
   analogy: "A counterfeiter and a detective locked in an arms race. The detective learns the tell-tale flaws; the counterfeiter fixes them; eventually the fakes are very convincing.",
   explain: [
@@ -39,7 +39,7 @@ AI.concepts.push(
   learnMore: [{ t: "GAN Lab (interactive)", u: "https://poloclub.github.io/ganlab/", k: "article" }, { t: "Deep Learning Book, Ch.20", u: "https://www.deeplearningbook.org/", k: "book" }, { t: "Google ML Crash Course: GANs", u: "https://developers.google.com/machine-learning/gan", k: "course" }]
 },
 {
-  id: "evaluation-benchmarks", name: "Evaluation & Benchmarks", group: "Foundations", level: 2, era: "deep", year: 2010,
+  id: "evaluation-benchmarks", checked: "2026-12", name: "Evaluation & Benchmarks", group: "Foundations", level: 2, era: "deep", year: 2010,
   eli5: "Benchmarks are standard tests for AI, like exams, so we can compare models fairly and see progress over time.",
   analogy: "A track meet. Everyone runs the same distance on the same track, so times can be compared. But a runner who only trains for that one track might not be a good all-round athlete.",
   explain: [
@@ -58,7 +58,7 @@ AI.concepts.push(
   learnMore: [{ t: "Precision and recall", u: "https://en.wikipedia.org/wiki/Precision_and_recall", k: "wiki" }, { t: "Goodhart's law", u: "https://en.wikipedia.org/wiki/Goodhart%27s_law", k: "wiki" }, { t: "scikit-learn: Model evaluation", u: "https://scikit-learn.org/stable/modules/model_evaluation.html", k: "article" }]
 },
 {
-  id: "optimizers-adam", name: "Optimizers & Adam", group: "Training & Efficiency", level: 3, era: "deep", year: 2014,
+  id: "optimizers-adam", checked: "2026-12", name: "Optimizers & Adam", group: "Training & Efficiency", level: 3, era: "deep", year: 2014,
   eli5: "An optimizer is the rule for how to step downhill while training. Adam is a popular clever one that adjusts its step size for each weight.",
   analogy: "Hiking in fog: plain gradient descent takes equal steps by feel. Momentum is like a heavy ball that keeps rolling in a steady direction. Adam also remembers how bumpy each path has been and takes careful steps where the ground is jittery.",
   explain: [
@@ -77,7 +77,7 @@ AI.concepts.push(
   learnMore: [{ t: "Ruder: An overview of gradient descent optimization algorithms", u: "https://www.ruder.io/optimizing-gradient-descent/", k: "article" }, { t: "Distill: Why Momentum Really Works", u: "https://distill.pub/2017/momentum/", k: "article" }]
 },
 {
-  id: "batch-normalization", name: "Batch Normalization", group: "Training & Efficiency", level: 3, era: "deep", year: 2015,
+  id: "batch-normalization", checked: "2026-12", name: "Batch Normalization", group: "Training & Efficiency", level: 3, era: "deep", year: 2015,
   eli5: "A trick that keeps the numbers flowing through a network tidy and well-scaled, so training is faster and steadier.",
   analogy: "Imagine each class in a school grading on a wildly different scale. Before comparing, you rescale every class's scores to the same average and spread. Batch normalization does that rescaling inside the network, layer after layer.",
   explain: [
@@ -96,7 +96,7 @@ AI.concepts.push(
   learnMore: [{ t: "How Does Batch Normalization Help Optimization? (Santurkar et al.)", u: "https://arxiv.org/abs/1805.11604", k: "paper" }, { t: "Layer Normalization (Ba et al.)", u: "https://arxiv.org/abs/1607.06450", k: "paper" }]
 },
 {
-  id: "dropout", name: "Dropout", group: "Training & Efficiency", level: 2, era: "deep", year: 2012,
+  id: "dropout", checked: "2026-12", name: "Dropout", group: "Training & Efficiency", level: 2, era: "deep", year: 2012,
   eli5: "During training, randomly switch off some neurons so the network cannot rely on any single one, which makes it sturdier.",
   analogy: "A sports team that randomly benches players in practice. Everyone has to learn to cover for others, so the team is not helpless when one star is missing.",
   explain: [
@@ -115,7 +115,7 @@ AI.concepts.push(
   learnMore: [{ t: "Dilution (neural networks)", u: "https://en.wikipedia.org/wiki/Dilution_(neural_networks)", k: "wiki" }, { t: "Deep Learning Book, Ch.7", u: "https://www.deeplearningbook.org/", k: "book" }]
 },
 {
-  id: "transfer-learning", name: "Transfer Learning", group: "Training & Efficiency", level: 1, era: "deep", year: 2014,
+  id: "transfer-learning", checked: "2026-12", name: "Transfer Learning", group: "Training & Efficiency", level: 1, era: "deep", year: 2014,
   eli5: "Reuse what a model already learned on one big task as a head start for a new, smaller task.",
   analogy: "Someone who plays piano learns the guitar faster than a total beginner. Reading music, rhythm and finger skills carry over.",
   explain: [
@@ -130,11 +130,11 @@ AI.concepts.push(
   misconceptions: ["Myth: You always need millions of examples. Reality: with a good pretrained model, hundreds can suffice."],
   related: ["fine-tuning", "pretraining", "deep-learning", "cnn"],
   people: ["jason-yosinski", "jeremy-howard", "andrew-ng", "sebastian-ruder"],
-  sources: [{ t: "How transferable are features in deep neural networks? (Yosinski et al.)", u: "https://arxiv.org/abs/1411.1792", k: "paper" }, { t: "Transfer learning", u: "https://en.wikipedia.org/wiki/Transfer_learning", k: "wiki" }, { t: "A Survey on Transfer Learning (Pan & Yang, 2010)", u: "https://doi.org/10.1109/TKDE.2009.191", k: "paper" }],
+  sources: [{ t: "How transferable are features in deep neural networks? (Yosinski et al.)", u: "https://arxiv.org/abs/1411.1792", k: "paper" }, { t: "Transfer learning", u: "https://en.wikipedia.org/wiki/Transfer_learning", k: "wiki", unverified: true }, { t: "A Survey on Transfer Learning (Pan & Yang, 2010)", u: "https://doi.org/10.1109/TKDE.2009.191", k: "paper" }],
   learnMore: [{ t: "Stanford CS231n: Transfer Learning", u: "https://cs231n.github.io/transfer-learning/", k: "course" }, { t: "fast.ai Practical Deep Learning", u: "https://course.fast.ai/", k: "course" }]
 },
 {
-  id: "activation-functions", name: "Activation Functions", group: "Neural Nets", level: 2, era: "deep", year: 2011,
+  id: "activation-functions", confidence: "medium", name: "Activation Functions", group: "Neural Nets", level: 2, era: "deep", year: 2011,
   eli5: "The little bend a neuron adds to its output, which lets a network learn curvy, complicated patterns instead of only straight lines.",
   analogy: "A dimmer switch versus a plain wire. A wire passes signal proportionally; an activation function can say 'ignore weak signals, and let strong ones through', which adds real decision-making.",
   explain: [
@@ -149,11 +149,11 @@ AI.concepts.push(
   misconceptions: ["Myth: Activation functions are optional details. Reality: remove them and a deep network collapses into a simple linear model."],
   related: ["artificial-neuron", "neural-network", "universal-approximation", "backpropagation"],
   people: ["yoshua-bengio", "xavier-glorot", "geoffrey-hinton", "kunihiko-fukushima"],
-  sources: [{ t: "Activation function", u: "https://en.wikipedia.org/wiki/Activation_function", k: "wiki" }, { t: "Rectifier (neural networks)", u: "https://en.wikipedia.org/wiki/Rectifier_(neural_networks)", k: "wiki" }, { t: "Deep Learning (Goodfellow et al.), Ch.6", u: "https://www.deeplearningbook.org/", k: "book" }],
+  sources: [{ t: "Activation function", u: "https://en.wikipedia.org/wiki/Activation_function", k: "wiki", unverified: true }, { t: "Rectifier (neural networks)", u: "https://en.wikipedia.org/wiki/Rectified_linear_unit", k: "wiki" }, { t: "Deep Learning (Goodfellow et al.), Ch.6", u: "https://www.deeplearningbook.org/", k: "book", unverified: true }],
   learnMore: [{ t: "Nielsen: Why are deep networks hard to train?", u: "http://neuralnetworksanddeeplearning.com/chap5.html", k: "book" }, { t: "TensorFlow Playground", u: "https://playground.tensorflow.org/", k: "article" }]
 },
 {
-  id: "universal-approximation", name: "Universal Approximation", group: "Neural Nets", level: 3, era: "winter2", year: 1989,
+  id: "universal-approximation", checked: "2026-12", name: "Universal Approximation", group: "Neural Nets", level: 3, era: "winter2", year: 1989,
   eli5: "A neural network with enough neurons can imitate almost any smooth pattern or function, to whatever accuracy you want.",
   analogy: "Building any shape out of enough tiny LEGO bricks. With enough bricks, you can approximate any smooth curve closely, though the theorem does not tell you how to find the right arrangement.",
   explain: [
@@ -168,7 +168,7 @@ AI.concepts.push(
   misconceptions: ["Myth: It proves any neural network can learn anything. Reality: it proves a good network exists, not that training will find it."],
   related: ["neural-network", "activation-functions", "perceptron", "deep-learning"],
   people: ["george-cybenko", "kurt-hornik"],
-  sources: [{ t: "Approximation by superpositions of a sigmoidal function (Cybenko, 1989)", u: "https://doi.org/10.1007/BF02551274", k: "paper" }, { t: "Multilayer feedforward networks are universal approximators (Hornik et al., 1989)", u: "https://doi.org/10.1016/0893-6080(89)90020-8", k: "paper" }, { t: "Universal approximation theorem", u: "https://en.wikipedia.org/wiki/Universal_approximation_theorem", k: "wiki" }],
+  sources: [{ t: "Approximation by superpositions of a sigmoidal function (Cybenko, 1989)", u: "https://doi.org/10.1007/BF02551274", k: "paper" }, { t: "Multilayer feedforward networks are universal approximators (Hornik et al., 1989)", u: "https://doi.org/10.1016/0893-6080(89)90020-8", k: "paper", unverified: true }, { t: "Universal approximation theorem", u: "https://en.wikipedia.org/wiki/Universal_approximation_theorem", k: "wiki", unverified: true }],
   learnMore: [{ t: "Nielsen: A visual proof that neural nets can compute any function", u: "http://neuralnetworksanddeeplearning.com/chap4.html", k: "book" }, { t: "Deep Learning Book, Ch.6.4", u: "https://www.deeplearningbook.org/", k: "book" }]
 }
 );

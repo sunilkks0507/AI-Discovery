@@ -1,7 +1,7 @@
 (globalThis.AI = globalThis.AI || {}); AI.futures = AI.futures || [];
 AI.futures.push(
 {
-  id: "do-llms-understand", title: "Do large language models understand anything?", kind: "open-question",
+  id: "do-llms-understand", checked: "2026-12", title: "Do large language models understand anything?", kind: "open-question",
   summary: "Language models write fluent, useful text, but experts disagree about whether this reflects real understanding, clever pattern matching, or something in between. The answer depends partly on what we mean by 'understand'.",
   eli5: "A chatbot can explain how rainbows work, but does it know what a rainbow is, or is it just very good at guessing the next word?",
   views: [

@@ -1,7 +1,7 @@
 (globalThis.AI = globalThis.AI || {}); AI.concepts = AI.concepts || [];
 AI.concepts.push(
 {
-  id: "decision-trees", name: "Decision Trees", group: "Learning", level: 1, era: "winter2", year: 1986,
+  id: "decision-trees", checked: "2026-12", name: "Decision Trees", group: "Learning", level: 1, era: "winter2", year: 1986,
   eli5: "A decision tree is a flowchart of yes/no questions that leads to an answer, and the computer learns which questions to ask from data.",
   analogy: "The game Twenty Questions. Each smart question splits the possibilities, and after a handful you land on the answer.",
   explain: [
@@ -20,7 +20,7 @@ AI.concepts.push(
   learnMore: [{ t: "A Visual Introduction to Machine Learning (R2D3)", u: "http://www.r2d3.us/visual-intro-to-machine-learning-part-1/", k: "article" }, { t: "An Introduction to Statistical Learning", u: "https://www.statlearning.com/", k: "book" }]
 },
 {
-  id: "svm", name: "Support Vector Machines", group: "Learning", level: 2, era: "winter2", year: 1995,
+  id: "svm", checked: "2026-12", name: "Support Vector Machines", group: "Learning", level: 2, era: "winter2", year: 1995,
   eli5: "An SVM draws the dividing line between two groups so that it sits as far as possible from the closest examples on both sides.",
   analogy: "Laying a road between two villages. You do not want it hugging one village's fences; you want the widest possible buffer on both sides.",
   explain: [
@@ -39,7 +39,7 @@ AI.concepts.push(
   learnMore: [{ t: "Stanford CS229 lecture notes", u: "https://cs229.stanford.edu/", k: "course" }, { t: "Kernel method", u: "https://en.wikipedia.org/wiki/Kernel_method", k: "wiki" }]
 },
 {
-  id: "bayesian-reasoning", name: "Bayesian Reasoning", group: "Foundations", level: 2, era: "winter2", year: 1763,
+  id: "bayesian-reasoning", checked: "2026-12", name: "Bayesian Reasoning", group: "Foundations", level: 2, era: "winter2", year: 1763,
   eli5: "Start with a best guess, then update it sensibly every time you see new evidence.",
   analogy: "A detective who suspects the butler at 30 percent. When a muddy footprint turns up that fits the butler's boots, the suspicion rises. Each clue shifts belief by exactly as much as it should.",
   explain: [
@@ -58,7 +58,7 @@ AI.concepts.push(
   learnMore: [{ t: "3Blue1Brown: Bayes theorem", u: "https://www.3blue1brown.com/topics/probability", k: "video" }, { t: "Judea Pearl, The Book of Why", u: "https://en.wikipedia.org/wiki/The_Book_of_Why", k: "book" }]
 },
 {
-  id: "probabilistic-models", name: "Probabilistic Models", group: "Learning", level: 2, era: "winter2", year: 1988,
+  id: "probabilistic-models", checked: "2026-12", name: "Probabilistic Models", group: "Learning", level: 2, era: "winter2", year: 1988,
   eli5: "Instead of a single confident answer, a probabilistic model gives chances for each possibility, such as 'probably 80 percent rain'.",
   analogy: "A weather forecaster who says '70 percent chance of rain' is telling you both a guess and how sure she is. Probabilistic models talk like that.",
   explain: [
@@ -73,11 +73,11 @@ AI.concepts.push(
   misconceptions: ["Myth: A model that outputs 99 percent is 99 percent likely correct. Reality: that is true only if the model is well calibrated."],
   related: ["bayesian-reasoning", "hidden-markov-models", "language-model", "machine-learning"],
   people: ["judea-pearl", "daphne-koller", "michael-jordan"],
-  sources: [{ t: "Graphical model", u: "https://en.wikipedia.org/wiki/Graphical_model", k: "wiki" }, { t: "Probabilistic Reasoning in Intelligent Systems (Pearl, 1988)", u: "https://en.wikipedia.org/wiki/Judea_Pearl", k: "book" }, { t: "Maximum likelihood estimation", u: "https://en.wikipedia.org/wiki/Maximum_likelihood_estimation", k: "wiki" }],
+  sources: [{ t: "Graphical model", u: "https://en.wikipedia.org/wiki/Graphical_model", k: "wiki" }, { t: "Probabilistic Reasoning in Intelligent Systems (Pearl, 1988)", u: "https://shop.elsevier.com/books/probabilistic-reasoning-in-intelligent-systems/pearl/978-1-55860-479-7", k: "book" }, { t: "Maximum likelihood estimation", u: "https://en.wikipedia.org/wiki/Maximum_likelihood_estimation", k: "wiki" }],
   learnMore: [{ t: "Pattern Recognition and Machine Learning (Bishop)", u: "https://www.microsoft.com/en-us/research/publication/pattern-recognition-machine-learning/", k: "book" }, { t: "Stanford CS228: Probabilistic graphical models", u: "https://ermongroup.github.io/cs228-notes/", k: "course" }]
 },
 {
-  id: "hidden-markov-models", name: "Hidden Markov Models", group: "Learning", level: 3, era: "winter2", year: 1989,
+  id: "hidden-markov-models", checked: "2026-12", name: "Hidden Markov Models", group: "Learning", level: 3, era: "winter2", year: 1989,
   eli5: "A model for sequences where something hidden changes over time and we only see clues, like guessing the weather from whether someone carries an umbrella.",
   analogy: "You are in a windowless room and can only watch whether visitors bring umbrellas. From the pattern over days you infer which days were rainy, even though you never saw the sky.",
   explain: [
@@ -96,7 +96,7 @@ AI.concepts.push(
   learnMore: [{ t: "Jurafsky & Martin: Speech and Language Processing", u: "https://web.stanford.edu/~jurafsky/slp3/", k: "book" }, { t: "Markov chain", u: "https://en.wikipedia.org/wiki/Markov_chain", k: "wiki" }]
 },
 {
-  id: "k-means-clustering", name: "k-Means Clustering", group: "Learning", level: 1, era: "winter2", year: 1957, viz: "kmeans",
+  id: "k-means-clustering", checked: "2026-12", name: "k-Means Clustering", group: "Learning", level: 1, era: "winter2", year: 1957, viz: "kmeans",
   eli5: "Pick k centers, assign every dot to its nearest center, move each center to the middle of its dots, and repeat until nothing changes.",
   analogy: "Placing k pizza shops in a city. Each house goes to its nearest shop; then each shop relocates to the middle of its customers. Repeat, and neighborhoods settle.",
   explain: [
@@ -115,7 +115,7 @@ AI.concepts.push(
   learnMore: [{ t: "Visualizing K-Means (Naftali Harris)", u: "https://www.naftaliharris.com/blog/visualizing-k-means-clustering/", k: "article" }, { t: "Google: Clustering course", u: "https://developers.google.com/machine-learning/clustering", k: "course" }]
 },
 {
-  id: "dimensionality-reduction", name: "Dimensionality Reduction", group: "Learning", level: 2, era: "winter2", year: 1901,
+  id: "dimensionality-reduction", checked: "2026-12", name: "Dimensionality Reduction", group: "Learning", level: 2, era: "winter2", year: 1901,
   eli5: "Squash data with many measurements into a few numbers that keep the most important differences, so it is easier to see and work with.",
   analogy: "A shadow of a 3D object on a wall loses a dimension but, if you pick the right angle, still shows the shape well. Dimensionality reduction hunts for the best angle.",
   explain: [
@@ -130,11 +130,11 @@ AI.concepts.push(
   misconceptions: ["Myth: Clusters and gaps in a t-SNE plot are exact. Reality: they depend on settings and distort distances."],
   related: ["unsupervised-learning", "autoencoders", "word-embeddings", "feature-engineering"],
   people: ["karl-pearson", "harold-hotelling", "laurens-van-der-maaten", "geoffrey-hinton"],
-  sources: [{ t: "Principal component analysis", u: "https://en.wikipedia.org/wiki/Principal_component_analysis", k: "wiki" }, { t: "scikit-learn: Decomposition (PCA)", u: "https://scikit-learn.org/stable/modules/decomposition.html", k: "article" }, { t: "t-distributed stochastic neighbor embedding", u: "https://en.wikipedia.org/wiki/T-distributed_stochastic_neighbor_embedding", k: "wiki" }],
+  sources: [{ t: "Principal component analysis", u: "https://en.wikipedia.org/wiki/Principal_component_analysis", k: "wiki" }, { t: "scikit-learn: Decomposition (PCA)", u: "https://scikit-learn.org/stable/modules/decomposition.html", k: "article" }, { t: "t-distributed stochastic neighbor embedding", u: "https://en.wikipedia.org/wiki/T-distributed_stochastic_neighbor_embedding", k: "wiki" }, { t: "UMAP: Uniform Manifold Approximation and Projection (McInnes et al., 2018)", u: "https://arxiv.org/abs/1802.03426", k: "paper" }],
   learnMore: [{ t: "Distill: How to Use t-SNE Effectively", u: "https://distill.pub/2016/misread-tsne/", k: "article" }, { t: "Curse of dimensionality", u: "https://en.wikipedia.org/wiki/Curse_of_dimensionality", k: "wiki" }]
 },
 {
-  id: "feature-engineering", name: "Feature Engineering", group: "Learning", level: 1, era: "winter2", year: 1990,
+  id: "feature-engineering", checked: "2026-12", name: "Feature Engineering", group: "Learning", level: 1, era: "winter2", year: 1990,
   eli5: "Choosing and shaping the clues you give a model, such as turning a date into 'day of week', so learning gets easier.",
   analogy: "Before a doctor can diagnose, someone must decide what to measure: temperature, blood pressure, age. Choosing good measurements often matters more than the doctor's cleverness.",
   explain: [
@@ -153,7 +153,7 @@ AI.concepts.push(
   learnMore: [{ t: "Google ML Crash Course: Working with numerical and categorical data", u: "https://developers.google.com/machine-learning/crash-course", k: "course" }, { t: "Representation Learning: A Review (Bengio et al.)", u: "https://arxiv.org/abs/1206.5538", k: "paper" }]
 },
 {
-  id: "ensemble-methods", name: "Ensemble Methods", group: "Learning", level: 2, era: "winter2", year: 1996,
+  id: "ensemble-methods", checked: "2026-12", name: "Ensemble Methods", group: "Learning", level: 2, era: "winter2", year: 1996,
   eli5: "Combine many models and let them vote. The crowd is usually wiser than any single member.",
   analogy: "Guessing the number of jellybeans in a jar. Individual guesses are wildly off, but the average of hundreds is often remarkably close.",
   explain: [

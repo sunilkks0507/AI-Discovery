@@ -147,7 +147,7 @@ AI.concepts.push(
   learnMore: [{ t: "Stuart Russell: Human Compatible (book page)", u: "https://en.wikipedia.org/wiki/Human_Compatible", k: "wiki" }, { t: "Anthropic Research", u: "https://www.anthropic.com/research", k: "official" }]
 },
 {
-  id: "interpretability", name: "Interpretability", group: "Safety & Society", level: 3, era: "agentic", year: 2020,
+  id: "interpretability", checked: "2026-12", name: "Interpretability", group: "Safety & Society", level: 3, era: "agentic", year: 2020,
   eli5: "Interpretability is the science of opening up an AI and figuring out what is going on inside, like an X-ray for a neural network.",
   analogy: "A calculator we can fully explain from its wiring. A neural network is more like a brain scan project: we can see billions of numbers lighting up but must work to understand which parts mean what.",
   explain: [
@@ -165,7 +165,7 @@ AI.concepts.push(
   learnMore: [{ t: "Transformer Circuits Thread", u: "https://transformer-circuits.pub/", k: "official" }, { t: "Distill", u: "https://distill.pub/", k: "article" }]
 },
 {
-  id: "red-teaming", name: "Red Teaming", group: "Safety & Society", level: 1, era: "generative", year: 2022,
+  id: "red-teaming", checked: "2026-12", name: "Red Teaming", group: "Safety & Society", level: 1, era: "generative", year: 2022,
   eli5: "Red teaming means hiring people (or other AIs) to try hard to break an AI on purpose, so problems are found and fixed before real users hit them.",
   analogy: "Like a bank hiring a professional to try to break into its vault. The attempt is friendly, but it reveals weak locks before real thieves find them.",
   explain: [
@@ -183,7 +183,7 @@ AI.concepts.push(
   learnMore: [{ t: "NIST AI Risk Management Framework", u: "https://www.nist.gov/itl/ai-risk-management-framework", k: "official" }, { t: "Lilian Weng: Adversarial Attacks on LLMs", u: "https://lilianweng.github.io/posts/2023-10-25-adv-attack-llm/", k: "article" }]
 },
 {
-  id: "synthetic-data", name: "Synthetic Data", group: "Training & Efficiency", level: 2, era: "agentic", year: 2022,
+  id: "synthetic-data", checked: "2026-12", name: "Synthetic Data", group: "Training & Efficiency", level: 2, era: "agentic", year: 2022,
   eli5: "Synthetic data is practice material made by AI or by computer programs rather than collected from the real world, used to train other AIs.",
   analogy: "A flight simulator creates endless practice scenarios, including emergencies that are rare or dangerous in real life. Synthetic data does the same for AI training.",
   explain: [
@@ -201,7 +201,7 @@ AI.concepts.push(
   learnMore: [{ t: "Hugging Face: Cosmopedia (synthetic pretraining data)", u: "https://huggingface.co/blog/cosmopedia", k: "article" }, { t: "Stanford CS336", u: "https://stanford-cs336.github.io/spring2025/", k: "course" }]
 },
 {
-  id: "open-weights", name: "Open-Weights Models", group: "Safety & Society", level: 2, era: "generative", year: 2023,
+  id: "open-weights", checked: "2026-12", name: "Open-Weights Models", group: "Safety & Society", level: 2, era: "generative", year: 2023,
   eli5: "Some companies publish a trained AI model's numbers so anyone can download, run and tweak it on their own computers.",
   analogy: "A closed model is a restaurant: you taste the dish but cannot see the kitchen. An open-weights model gives you the finished meal to take home, though not necessarily the full recipe or the original ingredients.",
   explain: [

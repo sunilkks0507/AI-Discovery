@@ -21,7 +21,7 @@ AI.eras.push(
   ]
 },
 {
-  id: "birth", name: "The Birth of AI", start: 1943, end: 1956,
+  id: "birth", checked: "2026-12", name: "The Birth of AI", start: 1943, end: 1956,
   tagline: "Brains, computers and logic collide, and a summer workshop gives the field its name.",
   color: "#e47a3a",
   story: [
@@ -41,7 +41,7 @@ AI.eras.push(
   ]
 },
 {
-  id: "golden", name: "Golden Years & Symbolic AI", start: 1956, end: 1974,
+  id: "golden", checked: "2026-12", name: "Golden Years & Symbolic AI", start: 1956, end: 1974,
   tagline: "Programs prove theorems, chat, and drive a robot, and researchers promise much more.",
   color: "#e5603f", 
   story: [
@@ -61,7 +61,7 @@ AI.eras.push(
   ]
 },
 {
-  id: "winter1", name: "First AI Winter", start: 1974, end: 1980,
+  id: "winter1", checked: "2026-12", name: "First AI Winter", start: 1974, end: 1980,
   tagline: "Promises meet reality; funders cut back and researchers learn how hard the problem is.",
   color: "#df4a5c",
   story: [
@@ -141,7 +141,7 @@ AI.eras.push(
   ]
 },
 {
-  id: "deep", name: "Deep Learning Revolution", start: 2012, end: 2016,
+  id: "deep", checked: "2026-12", name: "Deep Learning Revolution", start: 2012, end: 2016,
   tagline: "Deep neural networks smash records in vision, speech and games, and the world takes notice.",
   color: "#7b66dd",
   story: [
@@ -160,7 +160,7 @@ AI.eras.push(
   ]
 },
 {
-  id: "transformer", name: "Transformers & Foundation Models", start: 2017, end: 2021,
+  id: "transformer", checked: "2026-12", name: "Transformers & Foundation Models", start: 2017, end: 2021,
   tagline: "One architecture, trained on text at scale, begins to do many tasks at once.",
   color: "#5a82ee",
   story: [
@@ -180,12 +180,12 @@ AI.eras.push(
   ]
 },
 {
-  id: "generative", name: "The Generative Boom", start: 2022, end: 2023,
+  id: "generative", checked: "2026-12", name: "The Generative Boom", start: 2022, end: 2023,
   tagline: "AI that writes, draws and chats reaches hundreds of millions of people almost overnight.",
   color: "#3d9bf0",
   story: [
     "In 2022 generative AI left the lab. Image generators such as DALL-E 2, Midjourney and the open Stable Diffusion (August 2022) turned text prompts into pictures, using diffusion models that gradually remove noise. Artists and photographers split between excitement and alarm, and lawsuits over training data followed.",
-    "Then on 30 November 2022, OpenAI released ChatGPT, a chatbot based on a GPT-3.5 model tuned with human feedback (RLHF) to follow instructions politely. Reports suggested it reached about 100 million users within roughly two months, among the fastest consumer adoptions ever. Students, programmers and office workers used it overnight, and schools and employers scrambled to set rules. Competitors followed: Anthropic's Claude and Google's Bard in early 2023, Meta's Llama models, and Microsoft's Bing chat.",
+    "Then on 30 November 2022, OpenAI released ChatGPT, a chatbot based on a GPT-3.5 model tuned with human feedback (RLHF) to follow instructions politely. Reports suggested it reached about 100 million monthly active users within roughly two months (a UBS estimate), among the fastest consumer adoptions ever. Students, programmers and office workers used it overnight, and schools and employers scrambled to set rules. Competitors followed: Anthropic's Claude and Google's Bard in early 2023, Meta's Llama models, and Microsoft's Bing chat.",
     "GPT-4 arrived in March 2023, accepting images and scoring well on many professional exams. Meta's Llama (2023) and Mistral's models made capable open-weight alternatives available to researchers and companies. NVIDIA's data-center GPUs became the world's most sought-after hardware. At the same time people met a flaw up close: hallucination, in which models state plausible falsehoods confidently.",
     "Society responded quickly. An open letter in March 2023 called for a pause on the largest training runs, and many scientists, including Geoffrey Hinton after leaving Google in May 2023, spoke publicly about risks. The UK hosted the AI Safety Summit in November 2023, the US issued an executive order in October, and the EU reached political agreement on its AI Act in December. Hollywood writers and actors struck partly over AI. Debate raged over jobs, copyright, misinformation and who controls the technology.",
     "What began as a research curiosity had become a general-purpose consumer product, and attention turned to making these systems reason and act."
@@ -201,7 +201,7 @@ AI.eras.push(
   ]
 },
 {
-  id: "agentic", name: "Reasoning & Agents", start: 2024, end: 2026,
+  id: "agentic", checked: "2026-12", name: "Reasoning & Agents", start: 2024, end: 2026,
   tagline: "Models learn to think before answering and start taking actions on our behalf.",
   color: "#1fc7d8",
   story: [

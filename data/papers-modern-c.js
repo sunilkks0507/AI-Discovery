@@ -80,7 +80,7 @@ AI.papers.push(
   summary:"Explains the work of John Hopfield and Geoffrey Hinton on artificial neural networks and Boltzmann machines, honoured with the 2024 Physics prize, and its link to physics.",
   eli5:"The Nobel committee's explanation of why early brain-inspired computing ideas counted as physics.",
   impact:"Official recognition of neural-network foundations by the Nobel system.", cat:"report", people:["geoffrey-hinton"], concepts:["neural-network","deep-learning"] },
-{ id:"nobel-chemistry-2024-background", confidence:"medium", title:"Scientific Background to the Nobel Prize in Chemistry 2024", authors:"The Nobel Committee for Chemistry", year:2024, venue:"Nobel Prize advanced information", url:"https://www.nobelprize.org/prizes/chemistry/2024/advanced-information/",
+{ id:"nobel-chemistry-2024-background", checked:"2026-12", title:"Scientific Background to the Nobel Prize in Chemistry 2024: Computational protein design and protein structure prediction", authors:"The Nobel Committee for Chemistry", year:2024, venue:"Nobel Prize advanced information", url:"https://www.nobelprize.org/prizes/chemistry/2024/advanced-information/",
   summary:"Describes computational protein design (David Baker) and AI protein structure prediction (Demis Hassabis and John Jumper), the subjects of the 2024 Chemistry prize.",
   eli5:"The official explanation of why designing and predicting proteins with computers won a Nobel.",
   impact:"Recognised AI-for-science as a core scientific advance.", cat:"report", people:["demis-hassabis","john-jumper"], concepts:["ai-for-science"] },

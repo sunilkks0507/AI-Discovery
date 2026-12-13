@@ -1,7 +1,7 @@
 (globalThis.AI = globalThis.AI || {}); AI.concepts = AI.concepts || [];
 AI.concepts.push(
 {
-  id: "agi-asi", name: "AGI and Superintelligence", group: "Safety & Society", level: 2, era: "agentic", year: 2007,
+  id: "agi-asi", checked: "2026-12", name: "AGI and Superintelligence", group: "Safety & Society", level: 2, era: "agentic", year: 2007,
   eli5: "AGI means an AI that can learn and do almost any thinking job a person can. Superintelligence would be far smarter than the best humans. Nobody agrees on when, or whether, either will arrive.",
   analogy: "Today's AI is like a set of brilliant specialists who each shine at some tasks. AGI would be one all-rounder who can pick up any new job. Superintelligence would be an all-rounder beyond any human expert.",
   explain: [
@@ -19,7 +19,7 @@ AI.concepts.push(
   learnMore: [{ t: "Superintelligence (Bostrom), Wikipedia", u: "https://en.wikipedia.org/wiki/Superintelligence:_Paths,_Dangers,_Strategies", k: "wiki" }, { t: "Stanford AI Index Report", u: "https://aiindex.stanford.edu/report/", k: "data" }]
 },
 {
-  id: "ai-coding-assistants", name: "AI Coding Assistants", group: "Reasoning & Agents", level: 1, era: "agentic", year: 2021,
+  id: "ai-coding-assistants", checked: "2026-12", name: "AI Coding Assistants", group: "Reasoning & Agents", level: 1, era: "agentic", year: 2021,
   eli5: "An AI coding assistant is like a helper that finishes your code as you type, explains errors, and can even build whole features while you supervise.",
   analogy: "Like pair programming with a very fast, well-read partner who has seen millions of code examples. They suggest the next line, but you still decide whether it is right.",
   explain: [
@@ -38,7 +38,7 @@ AI.concepts.push(
   confidence: "medium"
 },
 {
-  id: "robotics-embodied-ai", name: "Robotics and Embodied AI", group: "Reasoning & Agents", level: 2, era: "agentic", year: 2022,
+  id: "robotics-embodied-ai", checked: "2026-12", name: "Robotics and Embodied AI", group: "Reasoning & Agents", level: 2, era: "agentic", year: 2022,
   eli5: "Embodied AI puts a smart model into a body, like a robot arm or walking robot, so it can see, move and handle real objects.",
   analogy: "Reading about riding a bike is not riding a bike. Embodied AI is the leap from knowing facts to acting skillfully in the messy physical world.",
   explain: [
@@ -57,7 +57,7 @@ AI.concepts.push(
   confidence: "medium"
 },
 {
-  id: "ai-for-science", name: "AI for Science", group: "Safety & Society", level: 2, era: "agentic", year: 2020,
+  id: "ai-for-science", checked: "2026-12", name: "AI for Science", group: "Safety & Society", level: 2, era: "agentic", year: 2020,
   eli5: "Scientists use AI to find patterns and predictions that would take humans years, like working out the shapes of proteins or spotting new materials.",
   analogy: "Telescopes and microscopes extended what scientists could see. AI is a new instrument that extends what they can compute, sift and guess.",
   explain: [
@@ -75,7 +75,7 @@ AI.concepts.push(
   learnMore: [{ t: "AlphaFold Protein Structure Database (EMBL-EBI)", u: "https://alphafold.ebi.ac.uk/", k: "official" }, { t: "Google DeepMind: AlphaFold", u: "https://deepmind.google/science/alphafold/", k: "official" }]
 },
 {
-  id: "state-space-models", name: "State-Space Models and Mamba", group: "Neural Nets", level: 3, era: "agentic", year: 2021,
+  id: "state-space-models", checked: "2026-12", name: "State-Space Models and Mamba", group: "Neural Nets", level: 3, era: "agentic", year: 2021,
   eli5: "State-space models read text with a compact running memory instead of looking back at everything, which can make very long inputs cheaper to process.",
   analogy: "A Transformer is like re-reading the whole book for every new sentence. A state-space model is like keeping a short, constantly updated summary in your head as you read.",
   explain: [
@@ -93,7 +93,7 @@ AI.concepts.push(
   learnMore: [{ t: "Hugging Face: Mamba docs", u: "https://huggingface.co/docs/transformers/model_doc/mamba", k: "official" }, { t: "Stanford CS336", u: "https://stanford-cs336.github.io/spring2025/", k: "course" }]
 },
 {
-  id: "ai-chips-tpus", name: "AI Chips and TPUs", group: "Hardware & Data", level: 2, era: "transformer", year: 2015,
+  id: "ai-chips-tpus", checked: "2026-12", name: "AI Chips and TPUs", group: "Hardware & Data", level: 2, era: "transformer", year: 2015,
   eli5: "AI runs on special computer chips built to do huge amounts of simple maths at the same time. GPUs and Google's TPUs are the best known.",
   analogy: "A regular CPU is a master chef who prepares one complicated dish at a time. An AI chip is a giant kitchen with thousands of cooks all chopping vegetables at once, perfect for the repetitive work neural networks need.",
   explain: [
@@ -111,7 +111,7 @@ AI.concepts.push(
   learnMore: [{ t: "Google Cloud: TPU documentation", u: "https://cloud.google.com/tpu/docs/intro-to-tpu", k: "official" }, { t: "Stanford AI Index Report", u: "https://aiindex.stanford.edu/report/", k: "data" }]
 },
 {
-  id: "data-centers-energy", name: "Data Centers and AI Energy Use", group: "Hardware & Data", level: 1, era: "agentic", year: 2019,
+  id: "data-centers-energy", checked: "2026-12", name: "Data Centers and AI Energy Use", group: "Hardware & Data", level: 1, era: "agentic", year: 2019,
   eli5: "Training and running AI takes a lot of electricity in giant warehouses of computers called data centers, and demand is growing fast.",
   analogy: "Each question to an AI is a tiny bit of work, but billions of questions plus the huge one-off cost of training add up, like a city's worth of lights switched on in a warehouse.",
   explain: [
@@ -144,12 +144,12 @@ AI.concepts.push(
   limits: "Laws lag technology, definitions are hard, and rules differ across jurisdictions.",
   misconceptions: ["Myth: AI is unregulated everywhere. Reality: existing laws on privacy, discrimination and consumer protection already apply, and AI-specific rules are emerging."],
   related: ["alignment", "red-teaming", "open-weights", "agi-asi", "data-centers-energy", "hallucination"], people: ["margrethe-vestager", "gina-raimondo"],
-  sources: [{ t: "EU Artificial Intelligence Act, official explorer", u: "https://artificialintelligenceact.eu/", k: "official" }, { t: "NIST AI Risk Management Framework", u: "https://www.nist.gov/itl/ai-risk-management-framework", k: "official" }, { t: "Regulation of artificial intelligence, Wikipedia", u: "https://en.wikipedia.org/wiki/Regulation_of_artificial_intelligence", k: "wiki" }],
+  sources: [{ t: "EU Artificial Intelligence Act, official explorer", u: "https://artificialintelligenceact.eu/", k: "official", unverified: true }, { t: "NIST AI Risk Management Framework", u: "https://www.nist.gov/itl/ai-risk-management-framework", k: "official", unverified: true }, { t: "Regulation of artificial intelligence, Wikipedia", u: "https://en.wikipedia.org/wiki/Regulation_of_artificial_intelligence", k: "wiki", unverified: true }],
   learnMore: [{ t: "OECD AI Policy Observatory", u: "https://oecd.ai/", k: "official" }, { t: "Stanford AI Index Report", u: "https://aiindex.stanford.edu/report/", k: "data" }],
   confidence: "medium"
 },
 {
-  id: "ai-evaluation-agents", name: "Evaluating AI Agents", group: "Reasoning & Agents", level: 3, era: "agentic", year: 2023,
+  id: "ai-evaluation-agents", checked: "2026-12", name: "Evaluating AI Agents", group: "Reasoning & Agents", level: 3, era: "agentic", year: 2023,
   eli5: "To know whether an AI agent is any good, we give it real tasks, like fixing a bug or booking a trip, and check whether it truly finished the job.",
   analogy: "Testing a chatbot is like a quiz. Testing an agent is like a driving test: it must handle many steps, tools and surprises, and what counts is whether it arrives safely.",
   explain: [

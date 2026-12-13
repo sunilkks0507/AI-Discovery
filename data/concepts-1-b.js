@@ -134,7 +134,7 @@ AI.concepts.push(
   learnMore: [{ t: "Google ML Crash Course: Generalization", u: "https://developers.google.com/machine-learning/crash-course", k: "course" }, { t: "Double descent", u: "https://en.wikipedia.org/wiki/Double_descent", k: "wiki" }]
 },
 {
-  id: "regularization", name: "Regularization", group: "Training & Efficiency", level: 2, era: "winter2", year: 1970,
+  id: "regularization", checked: "2026-12", name: "Regularization", group: "Training & Efficiency", level: 2, era: "winter2", year: 1970,
   eli5: "Regularization gently discourages a model from becoming too complicated, so it learns the broad pattern rather than memorizing details.",
   analogy: "A tailor asked to fit a suit may follow every wrinkle of the mannequin. Regularization is a rule that says 'keep the cut simple': a slightly looser fit that suits many people.",
   explain: [
@@ -153,7 +153,7 @@ AI.concepts.push(
   learnMore: [{ t: "Deep Learning Book, Ch.7 Regularization", u: "https://www.deeplearningbook.org/", k: "book" }, { t: "An Introduction to Statistical Learning", u: "https://www.statlearning.com/", k: "book" }]
 },
 {
-  id: "bias-variance", name: "Bias-Variance Tradeoff", group: "Learning", level: 2, era: "winter2", year: 1992,
+  id: "bias-variance", checked: "2026-12", name: "Bias-Variance Tradeoff", group: "Learning", level: 2, era: "winter2", year: 1992,
   eli5: "Models can be wrong in two ways: too stubborn and simple (high bias), or too jumpy and sensitive to the training data (high variance). The art is balancing them.",
   analogy: "Archery. A shooter whose arrows cluster tightly but away from the bullseye has high bias. One whose arrows scatter everywhere around the bullseye has high variance. You want arrows both centered and tight.",
   explain: [

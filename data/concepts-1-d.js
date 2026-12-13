@@ -1,7 +1,7 @@
 (globalThis.AI = globalThis.AI || {}); AI.concepts = AI.concepts || [];
 AI.concepts.push(
 {
-  id: "convolution", name: "Convolution", group: "Vision & Media", level: 2, era: "winter2", year: 1980, viz: "convolution",
+  id: "convolution", confidence: "medium", name: "Convolution", group: "Vision & Media", level: 2, era: "winter2", year: 1980, viz: "convolution",
   eli5: "Slide a tiny pattern-detector across a picture, checking every spot to see how well it matches, and note where it lights up.",
   analogy: "Running a small magnifying stencil over a page looking for one particular shape, like a vertical line. Everywhere the stencil matches, you mark a bright dot on a new 'match map'.",
   explain: [
@@ -16,11 +16,11 @@ AI.concepts.push(
   misconceptions: ["Myth: The network is told what to look for. Reality: the filters are learned from data."],
   related: ["cnn", "neural-network", "deep-learning", "vision-transformers"],
   people: ["yann-lecun", "kunihiko-fukushima", "david-hubel", "torsten-wiesel"],
-  sources: [{ t: "Convolution", u: "https://en.wikipedia.org/wiki/Convolution", k: "wiki" }, { t: "Kernel (image processing)", u: "https://en.wikipedia.org/wiki/Kernel_(image_processing)", k: "wiki" }, { t: "Stanford CS231n: Convolutional Networks", u: "https://cs231n.github.io/convolutional-networks/", k: "course" }],
-  learnMore: [{ t: "Distill: Feature Visualization", u: "https://distill.pub/2017/feature-visualization/", k: "article" }, { t: "3Blue1Brown: But what is a convolution?", u: "https://www.3blue1brown.com/topics/convolutions", k: "video" }]
+  sources: [{ t: "Convolution", u: "https://en.wikipedia.org/wiki/Convolution", k: "wiki", unverified: true }, { t: "Kernel (image processing)", u: "https://en.wikipedia.org/wiki/Kernel_(image_processing)", k: "wiki", unverified: true }, { t: "Stanford CS231n: Convolutional Networks", u: "https://cs231n.github.io/convolutional-networks/", k: "course", unverified: true }],
+  learnMore: [{ t: "Distill: Feature Visualization", u: "https://distill.pub/2017/feature-visualization/", k: "article", unverified: true }, { t: "3Blue1Brown: But what is a convolution?", u: "https://www.3blue1brown.com/topics/convolutions", k: "video", unverified: true }]
 },
 {
-  id: "cnn", name: "Convolutional Neural Networks", group: "Vision & Media", level: 2, era: "winter2", year: 1989,
+  id: "cnn", checked: "2026-12", name: "Convolutional Neural Networks", group: "Vision & Media", level: 2, era: "winter2", year: 1989,
   eli5: "A neural network designed for pictures: it scans for small patterns like edges, then builds them into shapes and finally whole objects.",
   analogy: "Like recognizing a face by first noticing lines, then eyes and noses made of those lines, then the face made of those parts. Each layer builds on the one before.",
   explain: [
@@ -39,7 +39,7 @@ AI.concepts.push(
   learnMore: [{ t: "Stanford CS231n", u: "https://cs231n.github.io/", k: "course" }, { t: "Distill: Building Blocks of Interpretability", u: "https://distill.pub/2018/building-blocks/", k: "article" }, { t: "ImageNet", u: "https://www.image-net.org/", k: "data" }]
 },
 {
-  id: "recurrent-networks", name: "Recurrent Neural Networks", group: "Language", level: 2, era: "expert", year: 1986,
+  id: "recurrent-networks", checked: "2026-12", name: "Recurrent Neural Networks", group: "Language", level: 2, era: "expert", year: 1986,
   eli5: "A network with a short-term memory: as it reads a sequence one item at a time, it keeps a running summary of what came before.",
   analogy: "Reading a sentence word by word while keeping a mental note of the story so far. Each new word updates the note, and the note shapes how you read the next word.",
   explain: [
@@ -58,7 +58,7 @@ AI.concepts.push(
   learnMore: [{ t: "Karpathy: The Unreasonable Effectiveness of RNNs", u: "https://karpathy.github.io/2015/05/21/rnn-effectiveness/", k: "article" }, { t: "Distill: Attention and Augmented RNNs", u: "https://distill.pub/2016/augmented-rnns/", k: "article" }]
 },
 {
-  id: "lstm", name: "LSTM", group: "Language", level: 3, era: "winter2", year: 1997,
+  id: "lstm", checked: "2026-12", name: "LSTM", group: "Language", level: 3, era: "winter2", year: 1997,
   eli5: "A memory cell for neural networks with little doors (gates) that decide what to write, what to forget and what to share, so important information can last a long time.",
   analogy: "A notebook with a bouncer at three doors: one decides what gets written in, one decides what gets erased, and one decides what is read out. Important notes can stay for ages.",
   explain: [
@@ -77,7 +77,7 @@ AI.concepts.push(
   learnMore: [{ t: "Colah: Understanding LSTM Networks", u: "https://colah.github.io/posts/2015-08-Understanding-LSTMs/", k: "article" }, { t: "Deep Learning Book, Ch.10", u: "https://www.deeplearningbook.org/", k: "book" }]
 },
 {
-  id: "deep-learning", name: "Deep Learning", group: "Neural Nets", level: 1, era: "deep", year: 2012,
+  id: "deep-learning", checked: "2026-12", name: "Deep Learning", group: "Neural Nets", level: 1, era: "deep", year: 2012,
   eli5: "Deep learning means training neural networks with many layers so they learn their own useful features from raw data like pixels, sound or words.",
   analogy: "A student who does not get a checklist of what matters but learns from thousands of examples, building up from simple ideas to subtle ones layer by layer.",
   explain: [
@@ -92,11 +92,11 @@ AI.concepts.push(
   misconceptions: ["Myth: Deep learning is brand new. Reality: it grew from ideas dating to the 1940s-80s that finally got enough data and compute."],
   related: ["neural-network", "backpropagation", "gpu-computing", "big-data-datasets", "cnn"],
   people: ["geoffrey-hinton", "yann-lecun", "yoshua-bengio", "andrew-ng", "jurgen-schmidhuber"],
-  sources: [{ t: "Deep learning (LeCun, Bengio, Hinton; Nature, 2015)", u: "https://doi.org/10.1038/nature14539", k: "paper" }, { t: "Deep learning", u: "https://en.wikipedia.org/wiki/Deep_learning", k: "wiki" }, { t: "Deep Learning (Goodfellow, Bengio, Courville)", u: "https://www.deeplearningbook.org/", k: "book" }],
+  sources: [{ t: "Deep learning (LeCun, Bengio, Hinton; Nature, 2015)", u: "https://doi.org/10.1038/nature14539", k: "paper", unverified: true }, { t: "ACM A.M. Turing Award 2018 (Bengio, Hinton, LeCun)", u: "https://www.acm.org/media-center/2019/march/turing-award-2018", k: "article" }, { t: "Deep learning", u: "https://en.wikipedia.org/wiki/Deep_learning", k: "wiki" }, { t: "Deep Learning (Goodfellow, Bengio, Courville)", u: "https://www.deeplearningbook.org/", k: "book" }],
   learnMore: [{ t: "Karpathy: Neural Networks, Zero to Hero", u: "https://karpathy.ai/zero-to-hero.html", k: "course" }, { t: "3Blue1Brown: Neural networks", u: "https://www.3blue1brown.com/topics/neural-networks", k: "video" }, { t: "fast.ai Practical Deep Learning", u: "https://course.fast.ai/", k: "course" }]
 },
 {
-  id: "gpu-computing", name: "GPU Computing", group: "Hardware & Data", level: 1, era: "deep", year: 2009,
+  id: "gpu-computing", checked: "2026-12", name: "GPU Computing", group: "Hardware & Data", level: 1, era: "deep", year: 2009,
   eli5: "Graphics chips can do thousands of small calculations at once, which is exactly what neural networks need, so they made big AI training possible.",
   analogy: "A single master chef (CPU) can cook any dish but one at a time. A GPU is a huge kitchen of thousands of cooks who each only chop vegetables, which is perfect when you need a mountain of chopping done at once.",
   explain: [
@@ -115,7 +115,7 @@ AI.concepts.push(
   learnMore: [{ t: "Epoch AI: Trends in compute", u: "https://epoch.ai/trends", k: "data" }, { t: "Stanford AI Index", u: "https://aiindex.stanford.edu/", k: "data" }]
 },
 {
-  id: "big-data-datasets", name: "Big Data & Datasets", group: "Hardware & Data", level: 1, era: "ml", year: 2009,
+  id: "big-data-datasets", checked: "2026-12", name: "Big Data & Datasets", group: "Hardware & Data", level: 1, era: "ml", year: 2009,
   eli5: "AI learns from examples, and the internet gave us enormous piles of them, such as millions of labeled photos.",
   analogy: "A medical student who sees ten patients learns little; one who sees ten million learns patterns no textbook lists. More varied experience gives sharper judgment.",
   explain: [
@@ -130,11 +130,11 @@ AI.concepts.push(
   misconceptions: ["Myth: More data always helps. Reality: low-quality or duplicated data can hurt."],
   related: ["supervised-learning", "deep-learning", "evaluation-benchmarks", "synthetic-data"],
   people: ["fei-fei-li", "yann-lecun", "timnit-gebru"],
-  sources: [{ t: "ImageNet", u: "https://en.wikipedia.org/wiki/ImageNet", k: "wiki" }, { t: "ImageNet project", u: "https://www.image-net.org/", k: "official" }, { t: "Datasheets for Datasets (Gebru et al.)", u: "https://arxiv.org/abs/1803.09010", k: "paper" }],
+  sources: [{ t: "ImageNet", u: "https://en.wikipedia.org/wiki/ImageNet", k: "wiki" }, { t: "ImageNet project", u: "https://www.image-net.org/", k: "official" }, { t: "Datasheets for Datasets (Gebru et al.)", u: "https://arxiv.org/abs/1803.09010", k: "paper", unverified: true }],
   learnMore: [{ t: "Our World in Data: Artificial Intelligence", u: "https://ourworldindata.org/artificial-intelligence", k: "data" }, { t: "MNIST database", u: "https://en.wikipedia.org/wiki/MNIST_database", k: "wiki" }, { t: "Common Crawl", u: "https://commoncrawl.org/", k: "data" }]
 },
 {
-  id: "word-embeddings", name: "Word Embeddings", group: "Language", level: 2, era: "deep", year: 2013, viz: "embeddings",
+  id: "word-embeddings", checked: "2026-12", name: "Word Embeddings", group: "Language", level: 2, era: "deep", year: 2013, viz: "embeddings",
   eli5: "Give every word a spot on a giant map so that words with similar meanings sit close together, which lets computers do math with meaning.",
   analogy: "Imagine pinning every word to a map of a city where related words live in the same neighborhood. 'Cat' and 'dog' are neighbors; 'banana' is across town.",
   explain: [

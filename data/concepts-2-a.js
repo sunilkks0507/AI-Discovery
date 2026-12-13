@@ -1,7 +1,7 @@
 (globalThis.AI = globalThis.AI || {}); AI.concepts = AI.concepts || [];
 AI.concepts.push(
 {
-  id: "sequence-to-sequence", name: "Sequence-to-Sequence Models", group: "Language", level: 2, era: "deep", year: 2014,
+  id: "sequence-to-sequence", checked: "2026-12", name: "Sequence-to-Sequence Models", group: "Language", level: 2, era: "deep", year: 2014,
   eli5: "A sequence-to-sequence model reads a whole sentence, squeezes its meaning into a note, and then writes a new sentence from that note, like translating English into French.",
   analogy: "Imagine a human interpreter who listens to a full speech, jots down a short summary on a sticky note, and then gives the speech in another language using only that note. The listening half is the encoder; the speaking half is the decoder.",
   explain: [
@@ -19,7 +19,7 @@ AI.concepts.push(
   learnMore: [{ t: "Visualizing seq2seq models with attention (Jay Alammar)", u: "https://jalammar.github.io/visualizing-neural-machine-translation-mechanics-of-seq2seq-models-with-attention/", k: "article" }, { t: "Stanford CS224n: NLP with Deep Learning", u: "https://web.stanford.edu/class/cs224n/", k: "course" }]
 },
 {
-  id: "attention-mechanism", name: "Attention Mechanism", group: "Neural Nets", level: 2, era: "deep", year: 2014,
+  id: "attention-mechanism", checked: "2026-12", name: "Attention Mechanism", group: "Neural Nets", level: 2, era: "deep", year: 2014,
   eli5: "Attention lets a model decide, for each thing it is about to write, which parts of the input are most worth looking at right now.",
   analogy: "When you translate a sentence, you do not hold the whole thing in your head at once. Your eyes jump back to the specific word you are working on. Attention gives a neural network that same ability to glance back and focus.",
   explain: [
@@ -37,7 +37,7 @@ AI.concepts.push(
   learnMore: [{ t: "Attention? Attention! (Lilian Weng)", u: "https://lilianweng.github.io/posts/2018-06-24-attention/", k: "article" }, { t: "Attention and Augmented Recurrent Neural Networks (Distill)", u: "https://distill.pub/2016/augmented-rnns/", k: "article" }, { t: "3Blue1Brown: Attention in transformers, visually explained", u: "https://www.3blue1brown.com/lessons/attention", k: "video" }]
 },
 {
-  id: "self-attention", name: "Self-Attention", group: "Neural Nets", level: 2, era: "transformer", year: 2017, viz: "attention",
+  id: "self-attention", checked: "2026-12", name: "Self-Attention", group: "Neural Nets", level: 2, era: "transformer", year: 2017, viz: "attention",
   eli5: "In self-attention, every word in a sentence looks at all the other words to work out what it really means in this sentence.",
   analogy: "Picture a classroom where each student can ask every classmate 'who is relevant to me?' and then update their own notes from the most helpful answers. The word 'bank' asks around, hears 'river' nearby, and decides it is not about money.",
   explain: [
@@ -55,11 +55,11 @@ AI.concepts.push(
   learnMore: [{ t: "3Blue1Brown: Attention in transformers, visually explained", u: "https://www.3blue1brown.com/lessons/attention", k: "video" }, { t: "Karpathy: Let's build GPT from scratch", u: "https://www.youtube.com/watch?v=kCc8FmEb1nY", k: "video" }, { t: "Stanford CS224n", u: "https://web.stanford.edu/class/cs224n/", k: "course" }]
 },
 {
-  id: "transformer", name: "The Transformer", group: "Neural Nets", level: 2, era: "transformer", year: 2017,
+  id: "transformer", checked: "2026-12", name: "The Transformer", group: "Neural Nets", level: 2, era: "transformer", year: 2017,
   eli5: "The Transformer is the neural-network design behind ChatGPT, Claude and most modern AI. It reads all the words at once and lets them talk to each other.",
   analogy: "Older language models were like a person reading a book one word at a time through a keyhole. A Transformer lays out the whole page and lets every word whisper to every other word at the same moment.",
   explain: [
-    "In June 2017, eight researchers at Google published 'Attention Is All You Need'. They proposed an architecture for translation that threw out recurrence and relied entirely on attention. It trained much faster, because all positions are processed in parallel, and it reached state-of-the-art translation quality.",
+    "In June 2017, eight researchers, most of them at Google, published 'Attention Is All You Need'. They proposed an architecture for translation that threw out recurrence and relied entirely on attention. It trained much faster, because all positions are processed in parallel, and it reached state-of-the-art translation quality.",
     "A Transformer is a stack of identical blocks. Each block has a self-attention layer, where tokens exchange information, followed by a small feed-forward network applied to each token. Around them sit residual connections and normalisation that keep very deep stacks trainable. The original had an encoder to read the input and a decoder to write the output; later models kept only one half: BERT is encoder-only, GPT is decoder-only.",
     "Why did it take over? Parallelism made training on huge GPU and TPU clusters practical, and it kept getting better as data, model size and compute grew, which is the pattern described by scaling laws. Soon it moved beyond text: Vision Transformers for images, Whisper for speech, AlphaFold's attention modules for proteins, and multimodal models that mix several kinds of data.",
     "Between 2018 and 2020, BERT and GPT-style pretraining turned the Transformer into a general-purpose foundation that one lab trains once and many people adapt. Almost every headline AI system of the 2020s rests on some variation of it."
@@ -69,11 +69,11 @@ AI.concepts.push(
   limits: "Attention costs grow quadratically with input length, models need enormous data and compute, and they can state falsehoods fluently. Alternatives such as state-space models are being explored for efficiency.",
   misconceptions: ["Myth: 'Transformer' means a robot or electrical device. Reality: the name only hints at how the model transforms one representation of the data into another.", "Myth: Google alone built today's LLMs. Reality: Google invented the architecture, but OpenAI, Anthropic, Meta and many others developed it further."],
   related: ["self-attention", "attention-mechanism", "bert", "gpt", "scaling-laws", "vision-transformers"], people: ["ashish-vaswani", "noam-shazeer", "niki-parmar", "jakob-uszkoreit", "llion-jones", "aidan-gomez", "lukasz-kaiser", "illia-polosukhin"],
-  sources: [{ t: "Attention Is All You Need", u: "https://arxiv.org/abs/1706.03762", k: "paper" }, { t: "Transformer (deep learning architecture), Wikipedia", u: "https://en.wikipedia.org/wiki/Transformer_(deep_learning_architecture)", k: "wiki" }],
+  sources: [{ t: "Attention Is All You Need", u: "https://arxiv.org/abs/1706.03762", k: "paper" }, { t: "Transformer (deep learning architecture), Wikipedia", u: "https://en.wikipedia.org/wiki/Transformer_(deep_learning_architecture)", k: "wiki", unverified: true }],
   learnMore: [{ t: "The Illustrated Transformer (Jay Alammar)", u: "https://jalammar.github.io/illustrated-transformer/", k: "article" }, { t: "Karpathy: Let's build GPT from scratch", u: "https://www.youtube.com/watch?v=kCc8FmEb1nY", k: "video" }, { t: "3Blue1Brown: But what is a GPT?", u: "https://www.3blue1brown.com/lessons/gpt", k: "video" }, { t: "Hugging Face LLM Course", u: "https://huggingface.co/learn/llm-course", k: "course" }]
 },
 {
-  id: "tokenization", name: "Tokenization", group: "Language", level: 1, era: "transformer", year: 2015, viz: "tokenizer",
+  id: "tokenization", checked: "2026-12", name: "Tokenization", group: "Language", level: 1, era: "transformer", year: 2015, viz: "tokenizer",
   eli5: "Before an AI can read text, it chops the text into small pieces called tokens, like cutting a sentence into puzzle pieces. Each piece gets a number.",
   analogy: "Think of LEGO. A model cannot swallow a whole sentence, but it can work with a box of standard bricks. Common words are one big brick, rare words are built from several smaller bricks, and any text can be assembled from the set.",
   explain: [
@@ -91,7 +91,7 @@ AI.concepts.push(
   learnMore: [{ t: "Karpathy: Let's build the GPT Tokenizer", u: "https://www.youtube.com/watch?v=zduSFxRajkE", k: "video" }, { t: "Hugging Face LLM Course: Tokenizers", u: "https://huggingface.co/learn/llm-course", k: "course" }]
 },
 {
-  id: "pretraining", name: "Pretraining", group: "Training & Efficiency", level: 2, era: "transformer", year: 2018,
+  id: "pretraining", checked: "2026-12", name: "Pretraining", group: "Training & Efficiency", level: 2, era: "transformer", year: 2018,
   eli5: "Pretraining is a model's long 'reading phase', where it studies a gigantic pile of text to learn language and general knowledge before being taught any specific job.",
   analogy: "It is like a person who spends years reading everything in a huge library before choosing a profession. They have no specific training yet, but they know a great deal about the world and how language works, which makes any later specialised training far faster.",
   explain: [
@@ -109,7 +109,7 @@ AI.concepts.push(
   learnMore: [{ t: "Karpathy: Intro to Large Language Models", u: "https://www.youtube.com/watch?v=zjkBMFhNj_g", k: "video" }, { t: "Stanford CS336: Language Modeling from Scratch", u: "https://stanford-cs336.github.io/spring2025/", k: "course" }]
 },
 {
-  id: "language-model", name: "Language Model", group: "Language", level: 1, era: "ml", year: 2003, viz: "markov-text",
+  id: "language-model", checked: "2026-12", name: "Language Model", group: "Language", level: 1, era: "ml", year: 2003, viz: "markov-text",
   eli5: "A language model is a program that guesses which word comes next. Chain enough good guesses together and it can write whole paragraphs.",
   analogy: "Your phone's keyboard suggests the next word as you type. A large language model is the same idea trained on a vast library, so its guesses can stretch into essays, code and conversation.",
   explain: [
@@ -123,11 +123,11 @@ AI.concepts.push(
   limits: "A language model optimises for plausible text, not guaranteed truth. It can hallucinate, repeat training biases, and has no built-in way to check facts.",
   misconceptions: ["Myth: It only copies and pastes text it has seen. Reality: it generates new sequences from learned patterns, though it can sometimes reproduce memorised text.", "Myth: It is 'just autocomplete', so nothing interesting happens inside. Reality: the objective is simple, but what the network learns to do it well is still being studied."],
   related: ["tokenization", "pretraining", "gpt", "transformer", "hallucination", "hidden-markov-models"], people: ["claude-shannon", "yoshua-bengio", "alec-radford"],
-  sources: [{ t: "A Neural Probabilistic Language Model (Bengio et al., JMLR)", u: "https://jmlr.org/papers/v3/bengio03a.html", k: "paper" }, { t: "Language model, Wikipedia", u: "https://en.wikipedia.org/wiki/Language_model", k: "wiki" }],
+  sources: [{ t: "A Neural Probabilistic Language Model (Bengio et al., JMLR)", u: "https://jmlr.org/papers/v3/bengio03a.html", k: "paper" }, { t: "Language model, Wikipedia", u: "https://en.wikipedia.org/wiki/Language_model", k: "wiki", unverified: true }],
   learnMore: [{ t: "Karpathy: Intro to Large Language Models", u: "https://www.youtube.com/watch?v=zjkBMFhNj_g", k: "video" }, { t: "Karpathy: The spelled-out intro to language modeling (makemore)", u: "https://www.youtube.com/watch?v=PaCmpygFfXo", k: "video" }, { t: "Stanford CS224n", u: "https://web.stanford.edu/class/cs224n/", k: "course" }]
 },
 {
-  id: "bert", name: "BERT", group: "Language", level: 2, era: "transformer", year: 2018,
+  id: "bert", checked: "2026-12", name: "BERT", group: "Language", level: 2, era: "transformer", year: 2018,
   eli5: "BERT is a language model that learns by playing fill-in-the-blank with text, reading words from both sides, so it understands sentences very well.",
   analogy: "GPT is like writing a story left to right with no peeking. BERT is like a student doing a cloze test: 'The ___ barked at the mailman.' To fill the gap well, you read the words on both sides.",
   explain: [
@@ -141,11 +141,11 @@ AI.concepts.push(
   limits: "It cannot generate fluent long text, has a limited input length (512 tokens in the original), and needs fine-tuning for each task.",
   misconceptions: ["Myth: BERT is a chatbot. Reality: it produces representations of text and is meant to be fine-tuned, not to converse."],
   related: ["transformer", "pretraining", "gpt", "fine-tuning", "embeddings-semantic", "transfer-learning"], people: ["jacob-devlin", "ming-wei-chang", "kenton-lee", "kristina-toutanova"],
-  sources: [{ t: "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding", u: "https://arxiv.org/abs/1810.04805", k: "paper" }, { t: "BERT (language model), Wikipedia", u: "https://en.wikipedia.org/wiki/BERT_(language_model)", k: "wiki" }],
+  sources: [{ t: "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding", u: "https://arxiv.org/abs/1810.04805", k: "paper" }, { t: "BERT (language model), Wikipedia", u: "https://en.wikipedia.org/wiki/BERT_(language_model)", k: "wiki", unverified: true }],
   learnMore: [{ t: "The Illustrated BERT, ELMo, and co. (Jay Alammar)", u: "https://jalammar.github.io/illustrated-bert/", k: "article" }, { t: "Hugging Face LLM Course", u: "https://huggingface.co/learn/llm-course", k: "course" }]
 },
 {
-  id: "gpt", name: "GPT (Generative Pre-trained Transformer)", group: "Language", level: 2, era: "transformer", year: 2018, viz: "sampling-temperature",
+  id: "gpt", checked: "2026-12", name: "GPT (Generative Pre-trained Transformer)", group: "Language", level: 2, era: "transformer", year: 2018, viz: "sampling-temperature",
   eli5: "GPT is a family of AI models that learned to write by predicting the next word over and over on huge amounts of text. ChatGPT is built on this idea.",
   analogy: "Imagine a very well-read storyteller who always continues whatever you start. Give the opening of a story, a recipe or a question, and they carry on in the same style. The 'temperature' knob decides whether they play it safe or take creative risks.",
   explain: [
@@ -159,11 +159,11 @@ AI.concepts.push(
   limits: "They can hallucinate, reflect training biases, have a knowledge cutoff, and are sensitive to wording. Randomness in sampling means answers can differ between runs.",
   misconceptions: ["Myth: GPT means any chatbot. Reality: it is a specific architecture style and OpenAI's model line.", "Myth: Temperature 0 makes the model always right. Reality: it only makes it consistent, not correct."],
   related: ["transformer", "language-model", "pretraining", "in-context-learning", "instruction-tuning", "rlhf", "scaling-laws"], people: ["alec-radford", "ilya-sutskever", "tom-brown", "sam-altman", "dario-amodei"],
-  sources: [{ t: "Language Models are Few-Shot Learners (GPT-3)", u: "https://arxiv.org/abs/2005.14165", k: "paper" }, { t: "GPT-4 Technical Report", u: "https://arxiv.org/abs/2303.08774", k: "paper" }, { t: "Generative pre-trained transformer, Wikipedia", u: "https://en.wikipedia.org/wiki/Generative_pre-trained_transformer", k: "wiki" }],
+  sources: [{ t: "Language Models are Few-Shot Learners (GPT-3)", u: "https://arxiv.org/abs/2005.14165", k: "paper" }, { t: "GPT-4 Technical Report", u: "https://arxiv.org/abs/2303.08774", k: "paper" }, { t: "Generative pre-trained transformer, Wikipedia", u: "https://en.wikipedia.org/wiki/Generative_pre-trained_transformer", k: "wiki", unverified: true }],
   learnMore: [{ t: "The Illustrated GPT-2 (Jay Alammar)", u: "https://jalammar.github.io/illustrated-gpt2/", k: "article" }, { t: "Karpathy: Let's build GPT from scratch", u: "https://www.youtube.com/watch?v=kCc8FmEb1nY", k: "video" }, { t: "3Blue1Brown: But what is a GPT?", u: "https://www.3blue1brown.com/lessons/gpt", k: "video" }]
 },
 {
-  id: "scaling-laws", name: "Scaling Laws", group: "Training & Efficiency", level: 2, era: "transformer", year: 2020, viz: "scaling-laws",
+  id: "scaling-laws", checked: "2026-12", name: "Scaling Laws", group: "Training & Efficiency", level: 2, era: "transformer", year: 2020, viz: "scaling-laws",
   eli5: "Scaling laws say that if you make a model bigger and feed it more data and compute, it gets better in a smooth, predictable way.",
   analogy: "It is like training for a marathon: more weekly miles reliably improves your time, though each extra mile helps a little less. The surprising part for AI is that the curve is smooth across many orders of magnitude, so you can forecast.",
   explain: [
@@ -181,7 +181,7 @@ AI.concepts.push(
   learnMore: [{ t: "Stanford CS336: Language Modeling from Scratch", u: "https://stanford-cs336.github.io/spring2025/", k: "course" }, { t: "Stanford AI Index Report", u: "https://aiindex.stanford.edu/report/", k: "data" }]
 },
 {
-  id: "emergent-abilities", name: "Emergent Abilities", group: "Language", level: 3, era: "generative", year: 2022,
+  id: "emergent-abilities", checked: "2026-12", name: "Emergent Abilities", group: "Language", level: 3, era: "generative", year: 2022,
   eli5: "Some skills seem to appear suddenly once an AI model gets big enough, even though smaller models could not do them at all.",
   analogy: "Water heated gradually stays liquid and then, at a precise temperature, boils. Some model abilities appear to behave similarly: near zero for small models, then they jump up at larger sizes. Whether it is a real boiling point or an artefact of how we measure is debated.",
   explain: [
@@ -199,7 +199,7 @@ AI.concepts.push(
   learnMore: [{ t: "Stanford AI Index Report", u: "https://aiindex.stanford.edu/report/", k: "data" }, { t: "Karpathy: Intro to Large Language Models", u: "https://www.youtube.com/watch?v=zjkBMFhNj_g", k: "video" }]
 },
 {
-  id: "in-context-learning", name: "In-Context Learning", group: "Language", level: 2, era: "transformer", year: 2020,
+  id: "in-context-learning", checked: "2026-12", name: "In-Context Learning", group: "Language", level: 2, era: "transformer", year: 2020,
   eli5: "You can teach a big language model a new trick just by showing it a few examples in your message, with no retraining at all.",
   analogy: "It is like handing a skilled new employee three filled-in example forms and saying 'do the next one like these'. They figure out the pattern on the spot, and when they close the file, they have not permanently changed.",
   explain: [
@@ -217,7 +217,7 @@ AI.concepts.push(
   learnMore: [{ t: "Prompt Engineering Guide", u: "https://www.promptingguide.ai/", k: "article" }, { t: "Lilian Weng: Prompt Engineering", u: "https://lilianweng.github.io/posts/2023-03-15-prompt-engineering/", k: "article" }]
 },
 {
-  id: "prompt-engineering", name: "Prompt Engineering", group: "Language", level: 1, era: "generative", year: 2021,
+  id: "prompt-engineering", checked: "2026-12", name: "Prompt Engineering", group: "Language", level: 1, era: "generative", year: 2021,
   eli5: "Prompt engineering is the skill of asking an AI in a clear, well-organised way so you get the answer you actually wanted.",
   analogy: "Briefing a smart but literal intern: if you say 'make it better', you get a random guess. If you explain the audience, the goal, give an example and say what format you want, the result improves a lot.",
   explain: [
@@ -231,7 +231,7 @@ AI.concepts.push(
   limits: "It cannot give a model knowledge or skills it lacks, results can vary between runs and models, and a prompt that works on one model may not transfer.",
   misconceptions: ["Myth: There are magic phrases that always unlock better answers. Reality: clarity, context and examples help far more than tricks, and effects differ by model."],
   related: ["in-context-learning", "chain-of-thought", "instruction-tuning", "rag", "agents-tool-use", "red-teaming"], people: ["jason-wei", "riley-goodside"],
-  sources: [{ t: "Anthropic Docs: Prompt engineering overview", u: "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview", k: "official" }, { t: "OpenAI Docs: Prompt engineering guide", u: "https://platform.openai.com/docs/guides/prompt-engineering", k: "official" }],
+  sources: [{ t: "Anthropic Docs: Prompt engineering overview", u: "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview", k: "official" }, { t: "OpenAI Docs: Prompt engineering guide", u: "https://developers.openai.com/api/docs/guides/prompt-engineering", k: "official" }],
   learnMore: [{ t: "Prompt Engineering Guide (DAIR.AI)", u: "https://www.promptingguide.ai/", k: "article" }, { t: "Lilian Weng: Prompt Engineering", u: "https://lilianweng.github.io/posts/2023-03-15-prompt-engineering/", k: "article" }, { t: "Hugging Face LLM Course", u: "https://huggingface.co/learn/llm-course", k: "course" }]
 }
 );

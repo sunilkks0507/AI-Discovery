@@ -1,7 +1,7 @@
 (globalThis.AI = globalThis.AI || {}); AI.concepts = AI.concepts || [];
 AI.concepts.push(
 {
-  id: "chain-of-thought", name: "Chain-of-Thought Prompting", group: "Reasoning & Agents", level: 2, era: "generative", year: 2022,
+  id: "chain-of-thought", checked: "2026-12", name: "Chain-of-Thought Prompting", group: "Reasoning & Agents", level: 2, era: "generative", year: 2022,
   eli5: "If you ask an AI to show its work step by step, it usually gets harder problems right more often.",
   analogy: "Doing long multiplication in your head is error-prone; writing out the steps on paper is not. Letting a model write intermediate steps gives it scratch paper.",
   explain: [
@@ -19,7 +19,7 @@ AI.concepts.push(
   learnMore: [{ t: "Prompt Engineering Guide: Chain-of-Thought", u: "https://www.promptingguide.ai/techniques/cot", k: "article" }, { t: "Lilian Weng: Prompt Engineering", u: "https://lilianweng.github.io/posts/2023-03-15-prompt-engineering/", k: "article" }]
 },
 {
-  id: "instruction-tuning", name: "Instruction Tuning", group: "Training & Efficiency", level: 2, era: "generative", year: 2021,
+  id: "instruction-tuning", checked: "2026-12", name: "Instruction Tuning", group: "Training & Efficiency", level: 2, era: "generative", year: 2021,
   eli5: "A freshly pretrained model just continues text. Instruction tuning teaches it to follow requests, like answering questions instead of rambling on.",
   analogy: "A base model is like a person who has read the whole library but only knows how to keep talking. Instruction tuning is a short apprenticeship in which they practise being asked something and giving a useful reply.",
   explain: [
@@ -37,7 +37,7 @@ AI.concepts.push(
   learnMore: [{ t: "Karpathy: Intro to Large Language Models", u: "https://www.youtube.com/watch?v=zjkBMFhNj_g", k: "video" }, { t: "Hugging Face LLM Course", u: "https://huggingface.co/learn/llm-course", k: "course" }]
 },
 {
-  id: "rlhf", name: "RLHF (Reinforcement Learning from Human Feedback)", group: "Training & Efficiency", level: 2, era: "generative", year: 2017,
+  id: "rlhf", checked: "2026-12", name: "RLHF (Reinforcement Learning from Human Feedback)", group: "Training & Efficiency", level: 2, era: "generative", year: 2017,
   eli5: "People rank an AI's answers from better to worse, and the AI is trained to produce the kind of answers people prefer.",
   analogy: "Like a cooking show where tasters compare two dishes and the chef adjusts the recipe toward what they liked. The chef never gets a rulebook of good taste, just many comparisons.",
   explain: [
@@ -55,7 +55,7 @@ AI.concepts.push(
   learnMore: [{ t: "Hugging Face: Illustrating RLHF", u: "https://huggingface.co/blog/rlhf", k: "article" }, { t: "Chip Huyen: RLHF", u: "https://huyenchip.com/2023/05/02/rlhf.html", k: "article" }]
 },
 {
-  id: "constitutional-ai", name: "Constitutional AI", group: "Safety & Society", level: 2, era: "generative", year: 2022,
+  id: "constitutional-ai", confidence: "medium", name: "Constitutional AI", group: "Safety & Society", level: 2, era: "generative", year: 2022,
   eli5: "Instead of having people judge every answer, the AI is given a written list of principles and learns to critique and improve its own answers using them.",
   analogy: "A student given a style guide can review their own essay against its rules, fix what breaks them, and learn from the corrections, without a teacher marking every draft.",
   explain: [
@@ -73,7 +73,7 @@ AI.concepts.push(
   learnMore: [{ t: "Anthropic Research", u: "https://www.anthropic.com/research", k: "official" }, { t: "Lilian Weng: Reward Hacking in Reinforcement Learning", u: "https://lilianweng.github.io/posts/2024-11-28-reward-hacking/", k: "article" }]
 },
 {
-  id: "dpo", name: "Direct Preference Optimization (DPO)", group: "Training & Efficiency", level: 3, era: "generative", year: 2023,
+  id: "dpo", checked: "2026-12", name: "Direct Preference Optimization (DPO)", group: "Training & Efficiency", level: 3, era: "generative", year: 2023,
   eli5: "DPO teaches an AI to prefer better answers directly from comparisons, skipping the extra judge and the complicated reinforcement learning.",
   analogy: "Rather than hiring a food critic to score dishes and then retraining the chef against the critic (RLHF), you just show the chef pairs of dishes with 'this one won' and let them adjust directly.",
   explain: [
@@ -91,7 +91,7 @@ AI.concepts.push(
   learnMore: [{ t: "Hugging Face TRL documentation", u: "https://huggingface.co/docs/trl/index", k: "official" }, { t: "Hugging Face LLM Course", u: "https://huggingface.co/learn/llm-course", k: "course" }]
 },
 {
-  id: "fine-tuning", name: "Fine-Tuning", group: "Training & Efficiency", level: 2, era: "transformer", year: 2018,
+  id: "fine-tuning", checked: "2026-12", name: "Fine-Tuning", group: "Training & Efficiency", level: 2, era: "transformer", year: 2018,
   eli5: "Fine-tuning takes a model that already knows a lot and gives it extra practice on a specific job so it gets really good at it.",
   analogy: "A general doctor who does a residency in cardiology. They keep all their medical knowledge and add specialist skill from a comparatively small amount of focused training.",
   explain: [
@@ -109,7 +109,7 @@ AI.concepts.push(
   learnMore: [{ t: "Hugging Face LLM Course", u: "https://huggingface.co/learn/llm-course", k: "course" }, { t: "fast.ai Practical Deep Learning", u: "https://course.fast.ai/", k: "course" }]
 },
 {
-  id: "lora-peft", name: "LoRA and Parameter-Efficient Fine-Tuning", group: "Training & Efficiency", level: 3, era: "transformer", year: 2021,
+  id: "lora-peft", checked: "2026-12", name: "LoRA and Parameter-Efficient Fine-Tuning", group: "Training & Efficiency", level: 3, era: "transformer", year: 2021,
   eli5: "Instead of retraining a whole giant model, you leave it frozen and train only a tiny add-on, which is much cheaper.",
   analogy: "Rather than rewriting an entire textbook for a new course, you attach a few sticky-note corrections to certain pages. The book stays the same, and the notes are small and swappable.",
   explain: [
@@ -127,7 +127,7 @@ AI.concepts.push(
   learnMore: [{ t: "Hugging Face PEFT documentation", u: "https://huggingface.co/docs/peft/index", k: "official" }, { t: "Hugging Face LLM Course", u: "https://huggingface.co/learn/llm-course", k: "course" }]
 },
 {
-  id: "quantization", name: "Quantization", group: "Training & Efficiency", level: 2, era: "generative", year: 2022,
+  id: "quantization", checked: "2026-12", name: "Quantization", group: "Training & Efficiency", level: 2, era: "generative", year: 2022,
   eli5: "Quantization stores a model's numbers with fewer digits, like rounding prices to the nearest dollar, so the model is smaller and faster with only a small loss in quality.",
   analogy: "A photo saved at slightly lower quality looks almost the same but takes far less space. Likewise a model stored with fewer bits per number still behaves nearly the same.",
   explain: [
@@ -145,7 +145,7 @@ AI.concepts.push(
   learnMore: [{ t: "Hugging Face: Quantization documentation", u: "https://huggingface.co/docs/transformers/quantization/overview", k: "official" }, { t: "Hugging Face LLM Course", u: "https://huggingface.co/learn/llm-course", k: "course" }]
 },
 {
-  id: "distillation", name: "Knowledge Distillation", group: "Training & Efficiency", level: 2, era: "deep", year: 2015,
+  id: "distillation", confidence: "medium", name: "Knowledge Distillation", group: "Training & Efficiency", level: 2, era: "deep", year: 2015,
   eli5: "A small 'student' model learns by copying the answers of a big 'teacher' model, so it ends up much smarter than if it studied alone.",
   analogy: "A master chef writes out not only the final recipe but how much each ingredient was considered. An apprentice who studies those notes learns the craft faster than by tasting finished dishes alone.",
   explain: [
@@ -160,7 +160,7 @@ AI.concepts.push(
   misconceptions: ["Myth: A distilled model is just a compressed file of the teacher. Reality: it is a new, separately trained model that learned to imitate."],
   related: ["quantization", "synthetic-data", "open-weights", "mixture-of-experts", "reasoning-models"], people: ["geoffrey-hinton", "oriol-vinyals", "jeff-dean"],
   sources: [{ t: "Distilling the Knowledge in a Neural Network", u: "https://arxiv.org/abs/1503.02531", k: "paper" }, { t: "DistilBERT", u: "https://arxiv.org/abs/1910.01108", k: "paper" }],
-  learnMore: [{ t: "Hugging Face LLM Course", u: "https://huggingface.co/learn/llm-course", k: "course" }, { t: "Knowledge distillation, Wikipedia", u: "https://en.wikipedia.org/wiki/Knowledge_distillation", k: "wiki" }]
+  learnMore: [{ t: "Hugging Face LLM Course", u: "https://huggingface.co/learn/llm-course", k: "course" }, { t: "Knowledge distillation, Wikipedia", u: "https://en.wikipedia.org/wiki/Knowledge_distillation", k: "wiki", unverified: true }]
 },
 {
   id: "mixture-of-experts", name: "Mixture of Experts (MoE)", group: "Neural Nets", level: 3, era: "generative", year: 2017,
