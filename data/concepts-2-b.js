@@ -163,7 +163,7 @@ AI.concepts.push(
   learnMore: [{ t: "Hugging Face LLM Course", u: "https://huggingface.co/learn/llm-course", k: "course" }, { t: "Knowledge distillation, Wikipedia", u: "https://en.wikipedia.org/wiki/Knowledge_distillation", k: "wiki", unverified: true }]
 },
 {
-  id: "mixture-of-experts", name: "Mixture of Experts (MoE)", group: "Neural Nets", level: 3, era: "generative", year: 2017,
+  id: "mixture-of-experts", name: "Mixture of Experts (MoE)", group: "Neural Nets", level: 3, era: "generative", year: 2017, checked: "2026-12",
   eli5: "Instead of one huge brain working on everything, the model has many specialist sub-networks and a router that wakes up only the few needed for each word.",
   analogy: "A hospital does not send every patient to every doctor. A triage desk routes each person to the right few specialists, so the hospital can hold lots of expertise without every doctor working on every case.",
   explain: [
@@ -181,7 +181,7 @@ AI.concepts.push(
   learnMore: [{ t: "Hugging Face: Mixture of Experts Explained", u: "https://huggingface.co/blog/moe", k: "article" }]
 },
 {
-  id: "inference-kv-cache", name: "Inference and the KV Cache", group: "Training & Efficiency", level: 3, era: "generative", year: 2019,
+  id: "inference-kv-cache", name: "Inference and the KV Cache", group: "Training & Efficiency", level: 3, era: "generative", year: 2019, checked: "2026-12",
   eli5: "When an AI writes a reply, it remembers its earlier work in a notepad so it does not have to redo the same math for every new word.",
   analogy: "While writing a long email you do not re-read and re-think the whole thing from the first line for every new word. You keep the earlier thoughts handy. The KV cache is that memory for a Transformer.",
   explain: [
@@ -199,7 +199,7 @@ AI.concepts.push(
   learnMore: [{ t: "Hugging Face: KV cache explanation in Transformers docs", u: "https://huggingface.co/docs/transformers/kv_cache", k: "official" }, { t: "Stanford CS336: Language Modeling from Scratch", u: "https://stanford-cs336.github.io/spring2025/", k: "course" }]
 },
 {
-  id: "flash-attention", name: "FlashAttention", group: "Training & Efficiency", level: 3, era: "generative", year: 2022,
+  id: "flash-attention", name: "FlashAttention", group: "Training & Efficiency", level: 3, era: "generative", year: 2022, checked: "2026-12",
   eli5: "FlashAttention is a cleverly reorganised way to compute attention that wastes far less time shuffling data in memory, so models train and run faster with the same answers.",
   analogy: "A cook who fetches every ingredient from a distant pantry for each step is slow. A smarter cook carries a tray of what is needed to the counter, finishes a whole stage, and only then goes back. Same meal, less walking.",
   explain: [
@@ -217,7 +217,7 @@ AI.concepts.push(
   learnMore: [{ t: "Stanford CS336: Language Modeling from Scratch", u: "https://stanford-cs336.github.io/spring2025/", k: "course" }, { t: "Hugging Face: Optimizing LLMs for speed and memory", u: "https://huggingface.co/docs/transformers/llm_tutorial_optimization", k: "official" }]
 },
 {
-  id: "long-context", name: "Long Context Windows", group: "Language", level: 2, era: "agentic", year: 2023,
+  id: "long-context", name: "Long Context Windows", group: "Language", level: 2, era: "agentic", year: 2023, checked: "2026-12",
   eli5: "The context window is how much text an AI can keep in view at once. Newer models can hold whole books at a time.",
   analogy: "It is the model's desk. A small desk holds a page or two; a big desk holds an entire stack of reports. Anything not on the desk, the model cannot see.",
   explain: [

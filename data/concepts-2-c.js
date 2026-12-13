@@ -1,7 +1,7 @@
 (globalThis.AI = globalThis.AI || {}); AI.concepts = AI.concepts || [];
 AI.concepts.push(
 {
-  id: "rag", name: "Retrieval-Augmented Generation (RAG)", group: "Reasoning & Agents", level: 2, era: "generative", year: 2020, viz: "rag",
+  id: "rag", name: "Retrieval-Augmented Generation (RAG)", group: "Reasoning & Agents", level: 2, era: "generative", year: 2020, viz: "rag", checked: "2026-12",
   eli5: "Before answering, the AI looks up relevant pages in a library of documents, then writes its answer using what it found.",
   analogy: "An open-book exam. Instead of relying only on memory, the student quickly finds the right pages in the textbook, reads them, then writes the answer with the passages in front of them.",
   explain: [
@@ -19,7 +19,7 @@ AI.concepts.push(
   learnMore: [{ t: "Hugging Face LLM Course", u: "https://huggingface.co/learn/llm-course", k: "course" }, { t: "Anthropic: Introducing Contextual Retrieval", u: "https://www.anthropic.com/news/contextual-retrieval", k: "official" }]
 },
 {
-  id: "vector-databases", name: "Vector Databases", group: "Hardware & Data", level: 2, era: "generative", year: 2019,
+  id: "vector-databases", name: "Vector Databases", group: "Hardware & Data", level: 2, era: "generative", year: 2019, checked: "2026-12",
   eli5: "A vector database stores things as lists of numbers that capture meaning, so you can search by what something means rather than exact words.",
   analogy: "A library shelved by meaning instead of by title. Ask for 'sad songs about the sea' and you are led to the right corner, even if no book has those exact words.",
   explain: [
@@ -37,7 +37,7 @@ AI.concepts.push(
   learnMore: [{ t: "FAISS (Meta) on GitHub", u: "https://github.com/facebookresearch/faiss", k: "official" }, { t: "Hugging Face LLM Course", u: "https://huggingface.co/learn/llm-course", k: "course" }]
 },
 {
-  id: "embeddings-semantic", name: "Semantic Embeddings", group: "Language", level: 2, era: "deep", year: 2013, viz: "embeddings",
+  id: "embeddings-semantic", name: "Semantic Embeddings", group: "Language", level: 2, era: "deep", year: 2013, viz: "embeddings", checked: "2026-12",
   eli5: "An embedding turns a word, sentence or picture into a point on a giant map, where things with similar meaning land close together.",
   analogy: "Think of a map where 'cat' and 'kitten' are neighbours, 'dog' is nearby, and 'tax form' is across the ocean. Embeddings give every idea a location, so closeness means similarity.",
   explain: [
@@ -55,7 +55,7 @@ AI.concepts.push(
   learnMore: [{ t: "The Illustrated Word2vec (Jay Alammar)", u: "https://jalammar.github.io/illustrated-word2vec/", k: "article" }, { t: "Stanford CS224n", u: "https://web.stanford.edu/class/cs224n/", k: "course" }]
 },
 {
-  id: "agents-tool-use", name: "AI Agents and Tool Use", group: "Reasoning & Agents", level: 2, era: "agentic", year: 2022, viz: "agent-loop",
+  id: "agents-tool-use", name: "AI Agents and Tool Use", group: "Reasoning & Agents", level: 2, era: "agentic", year: 2022, viz: "agent-loop", checked: "2026-12",
   eli5: "An AI agent does not just chat; it makes a plan, uses tools like a browser or calculator, checks the result, and keeps going until the job is done.",
   analogy: "A chatbot is like a friend who gives advice over the phone. An agent is like an assistant who actually goes and does it: searches, books, writes the file, checks the result, and tries again if it fails.",
   explain: [
@@ -73,7 +73,7 @@ AI.concepts.push(
   learnMore: [{ t: "Lilian Weng: LLM Powered Autonomous Agents", u: "https://lilianweng.github.io/posts/2023-06-23-agent/", k: "article" }, { t: "Hugging Face Agents Course", u: "https://huggingface.co/learn/agents-course", k: "course" }]
 },
 {
-  id: "function-calling", name: "Function Calling (Tool Calling)", group: "Reasoning & Agents", level: 2, era: "generative", year: 2023,
+  id: "function-calling", name: "Function Calling (Tool Calling)", group: "Reasoning & Agents", level: 2, era: "generative", year: 2023, checked: "2026-12",
   eli5: "Function calling lets an AI ask a program to do something, such as 'get the weather in Paris', and then use the answer in its reply.",
   analogy: "The model is a manager who cannot touch the filing cabinet, but can hand a clearly filled-in request slip to a clerk. The clerk does the lookup and returns the result, and the manager writes it up.",
   explain: [
@@ -91,7 +91,7 @@ AI.concepts.push(
   learnMore: [{ t: "Hugging Face Agents Course", u: "https://huggingface.co/learn/agents-course", k: "course" }, { t: "Lilian Weng: LLM Powered Autonomous Agents", u: "https://lilianweng.github.io/posts/2023-06-23-agent/", k: "article" }]
 },
 {
-  id: "mcp-model-context-protocol", name: "Model Context Protocol (MCP)", group: "Reasoning & Agents", level: 2, era: "agentic", year: 2024,
+  id: "mcp-model-context-protocol", name: "Model Context Protocol (MCP)", group: "Reasoning & Agents", level: 2, era: "agentic", year: 2024, checked: "2026-12",
   eli5: "MCP is like a universal plug for AI: one standard way to connect assistants to apps, files and tools, instead of building a custom cable for every pair.",
   analogy: "Before USB, every device had its own charger and cable. MCP aims to be the USB port for AI tools: build a connector once and many assistants can use it.",
   explain: [
@@ -110,7 +110,7 @@ AI.concepts.push(
   confidence: "medium"
 },
 {
-  id: "computer-use", name: "Computer Use", group: "Reasoning & Agents", level: 2, era: "agentic", year: 2024,
+  id: "computer-use", name: "Computer Use", group: "Reasoning & Agents", level: 2, era: "agentic", year: 2024, checked: "2026-12",
   eli5: "Computer-use AI looks at the screen, moves the mouse and types on the keyboard like a person, so it can operate ordinary apps and websites.",
   analogy: "Instead of asking a developer to build a special door into each program, you let the assistant sit at the desk and use the same screen, mouse and keyboard you do.",
   explain: [
@@ -129,7 +129,7 @@ AI.concepts.push(
   confidence: "medium"
 },
 {
-  id: "reasoning-models", name: "Reasoning Models", group: "Reasoning & Agents", level: 2, era: "agentic", year: 2024,
+  id: "reasoning-models", name: "Reasoning Models", group: "Reasoning & Agents", level: 2, era: "agentic", year: 2024, checked: "2026-12",
   eli5: "Reasoning models are AIs trained to think for a while before answering, working through problems step by step in a hidden or visible scratchpad.",
   analogy: "A quick-answer student blurts the first thing that comes to mind. A reasoning model is the student who takes a few minutes with scratch paper, tries an approach, notices a mistake, and corrects it before handing in the answer.",
   explain: [
@@ -148,7 +148,7 @@ AI.concepts.push(
   confidence: "medium"
 },
 {
-  id: "test-time-compute", name: "Test-Time Compute", group: "Reasoning & Agents", level: 3, era: "agentic", year: 2024,
+  id: "test-time-compute", name: "Test-Time Compute", group: "Reasoning & Agents", level: 3, era: "agentic", year: 2024, checked: "2026-12",
   eli5: "Instead of only making a model bigger, you can let it spend more effort on each question, like thinking longer, and get better answers.",
   analogy: "Two ways to do better on an exam: study for years (training) or take more time and double-check on each question (test-time compute). Modern AI is learning to do both.",
   explain: [
@@ -167,7 +167,7 @@ AI.concepts.push(
   confidence: "medium"
 },
 {
-  id: "multimodal-models", name: "Multimodal Models", group: "Vision & Media", level: 2, era: "generative", year: 2023,
+  id: "multimodal-models", name: "Multimodal Models", group: "Vision & Media", level: 2, era: "generative", year: 2023, confidence: "medium",
   eli5: "Multimodal AI can handle several kinds of input, such as text, pictures, sound and video, in one conversation.",
   analogy: "A person can read a menu, look at a photo of the dish and listen to the waiter at the same time. A multimodal model combines these senses rather than using a separate expert for each.",
   explain: [
@@ -185,7 +185,7 @@ AI.concepts.push(
   learnMore: [{ t: "Hugging Face: Vision language models explained", u: "https://huggingface.co/blog/vlms", k: "article" }, { t: "Stanford CS231n", u: "https://cs231n.stanford.edu/", k: "course" }]
 },
 {
-  id: "vision-transformers", name: "Vision Transformers (ViT)", group: "Vision & Media", level: 3, era: "transformer", year: 2020,
+  id: "vision-transformers", name: "Vision Transformers (ViT)", group: "Vision & Media", level: 3, era: "transformer", year: 2020, checked: "2026-12",
   eli5: "Vision Transformers cut a picture into little square tiles and read them like words in a sentence.",
   analogy: "Imagine tearing a photo into a jigsaw of 16-by-16 pixel pieces, laying them in a row, and letting each piece look at every other piece to understand the whole scene.",
   explain: [
@@ -203,7 +203,7 @@ AI.concepts.push(
   learnMore: [{ t: "Stanford CS231n", u: "https://cs231n.stanford.edu/", k: "course" }, { t: "Hugging Face: Vision Transformer docs", u: "https://huggingface.co/docs/transformers/model_doc/vit", k: "official" }]
 },
 {
-  id: "clip", name: "CLIP", group: "Vision & Media", level: 2, era: "transformer", year: 2021,
+  id: "clip", name: "CLIP", group: "Vision & Media", level: 2, era: "transformer", year: 2021, checked: "2026-12",
   eli5: "CLIP learned to match pictures with their captions, so it can tell which description best fits any image, even for things nobody labelled for it.",
   analogy: "Imagine learning from a huge scrapbook where every photo has a caption. After millions of pages you can look at a new photo and pick the best caption from a list, even for objects you were never formally taught.",
   explain: [
@@ -221,7 +221,7 @@ AI.concepts.push(
   learnMore: [{ t: "Hugging Face: CLIP docs", u: "https://huggingface.co/docs/transformers/model_doc/clip", k: "official" }, { t: "Stanford CS231n", u: "https://cs231n.stanford.edu/", k: "course" }]
 },
 {
-  id: "diffusion-models", name: "Diffusion Models", group: "Vision & Media", level: 2, era: "generative", year: 2020, viz: "diffusion",
+  id: "diffusion-models", name: "Diffusion Models", group: "Vision & Media", level: 2, era: "generative", year: 2020, viz: "diffusion", checked: "2026-12",
   eli5: "A diffusion model learns to turn random static into a picture by removing a little noise at a time.",
   analogy: "Imagine watching ink dissolve in water, then playing the film backwards. A diffusion model learns the backwards film: how to go from muddy noise to a clear image, one tiny step at a time.",
   explain: [

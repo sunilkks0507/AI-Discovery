@@ -1,7 +1,7 @@
 (globalThis.AI = globalThis.AI || {}); AI.concepts = AI.concepts || [];
 AI.concepts.push(
 {
-  id: "text-to-image", name: "Text-to-Image Generation", group: "Vision & Media", level: 1, era: "generative", year: 2021,
+  id: "text-to-image", name: "Text-to-Image Generation", group: "Vision & Media", level: 1, era: "generative", year: 2021, checked: "2026-12",
   eli5: "You type a description, such as 'a corgi astronaut on Mars', and the AI paints a picture to match.",
   analogy: "Like commissioning an artist by phone: you describe the scene in words and they sketch something new. The AI has studied millions of captioned pictures, so it knows what words tend to look like.",
   explain: [
@@ -19,7 +19,7 @@ AI.concepts.push(
   learnMore: [{ t: "The Illustrated Stable Diffusion (Jay Alammar)", u: "https://jalammar.github.io/illustrated-stable-diffusion/", k: "article" }, { t: "Hugging Face Diffusion Models Course", u: "https://huggingface.co/learn/diffusion-course", k: "course" }]
 },
 {
-  id: "text-to-video", name: "Text-to-Video Generation", group: "Vision & Media", level: 2, era: "agentic", year: 2022,
+  id: "text-to-video", name: "Text-to-Video Generation", group: "Vision & Media", level: 2, era: "agentic", year: 2022, checked: "2026-12",
   eli5: "You describe a scene in words and the AI makes a short video clip of it.",
   analogy: "If text-to-image is a painter, text-to-video is an animator who must also keep every frame consistent, so the same dog stays the same dog as it runs across the screen.",
   explain: [
@@ -38,7 +38,7 @@ AI.concepts.push(
   confidence: "medium"
 },
 {
-  id: "speech-recognition-synthesis", name: "Speech Recognition and Synthesis", group: "Vision & Media", level: 2, era: "deep", year: 2016,
+  id: "speech-recognition-synthesis", name: "Speech Recognition and Synthesis", group: "Vision & Media", level: 2, era: "deep", year: 2016, checked: "2026-12",
   eli5: "Speech recognition turns spoken words into text, and speech synthesis turns text into a spoken voice. Together they let you talk to computers.",
   analogy: "A tireless stenographer who types whatever they hear, paired with an actor who can read any script aloud in a chosen voice.",
   explain: [
@@ -56,7 +56,7 @@ AI.concepts.push(
   learnMore: [{ t: "Hugging Face Audio Course", u: "https://huggingface.co/learn/audio-course", k: "course" }, { t: "Speech recognition, Wikipedia", u: "https://en.wikipedia.org/wiki/Speech_recognition", k: "wiki" }]
 },
 {
-  id: "alphago-mcts", name: "AlphaGo and Monte Carlo Tree Search", group: "Reasoning & Agents", level: 2, era: "deep", year: 2016,
+  id: "alphago-mcts", name: "AlphaGo and Monte Carlo Tree Search", group: "Reasoning & Agents", level: 2, era: "deep", year: 2016, checked: "2026-12",
   eli5: "AlphaGo learned to play Go by combining neural-network intuition about good moves with a search that imagines many possible futures.",
   analogy: "A strong chess player glances at the board, senses which few moves look promising, then thinks ahead carefully only about those, instead of examining every move. AlphaGo does the same: intuition picks candidates, search checks them.",
   explain: [
@@ -74,7 +74,7 @@ AI.concepts.push(
   learnMore: [{ t: "Google DeepMind: AlphaGo", u: "https://deepmind.google/research/breakthroughs/alphago/", k: "official" }, { t: "AlphaZero: Mastering Chess and Shogi by Self-Play", u: "https://arxiv.org/abs/1712.01815", k: "paper" }]
 },
 {
-  id: "deep-rl", name: "Deep Reinforcement Learning", group: "Reasoning & Agents", level: 2, era: "deep", year: 2013,
+  id: "deep-rl", name: "Deep Reinforcement Learning", group: "Reasoning & Agents", level: 2, era: "deep", year: 2013, checked: "2026-12",
   eli5: "Deep reinforcement learning is learning by trial and error where a neural network decides what to do and gets rewards, like a video-game player getting better by practising.",
   analogy: "Teaching a dog tricks with treats, except the dog is a neural network, it can practise millions of times a day, and it learns from looking at raw screen pixels.",
   explain: [
@@ -92,7 +92,7 @@ AI.concepts.push(
   learnMore: [{ t: "OpenAI Spinning Up in Deep RL", u: "https://spinningup.openai.com/", k: "course" }, { t: "Hugging Face Deep RL Course", u: "https://huggingface.co/learn/deep-rl-course", k: "course" }]
 },
 {
-  id: "world-models", name: "World Models", group: "Reasoning & Agents", level: 3, era: "agentic", year: 2018,
+  id: "world-models", name: "World Models", group: "Reasoning & Agents", level: 3, era: "agentic", year: 2018, checked: "2026-12",
   eli5: "A world model is an AI's inner simulator of how things change, so it can imagine what will happen before it acts.",
   analogy: "Before you pour water into a glass you picture it filling. You run a small movie in your head. A world model gives machines that kind of mental rehearsal.",
   explain: [
@@ -111,7 +111,7 @@ AI.concepts.push(
   confidence: "medium"
 },
 {
-  id: "hallucination", name: "Hallucination", group: "Safety & Society", level: 1, era: "generative", year: 2022,
+  id: "hallucination", name: "Hallucination", group: "Safety & Society", level: 1, era: "generative", year: 2022, confidence: "medium",
   eli5: "Sometimes an AI states something false with total confidence, like inventing a book that does not exist. That is called a hallucination.",
   analogy: "Like a student who never says 'I don't know' and fills every exam answer with something plausible-sounding. Fluent writing is not the same as knowing.",
   explain: [
@@ -129,7 +129,7 @@ AI.concepts.push(
   learnMore: [{ t: "Lilian Weng: Extrinsic Hallucinations in LLMs", u: "https://lilianweng.github.io/posts/2024-07-07-hallucination/", k: "article" }, { t: "Karpathy: Intro to Large Language Models", u: "https://www.youtube.com/watch?v=zjkBMFhNj_g", k: "video" }]
 },
 {
-  id: "alignment", name: "AI Alignment", group: "Safety & Society", level: 2, era: "generative", year: 2016,
+  id: "alignment", name: "AI Alignment", group: "Safety & Society", level: 2, era: "generative", year: 2016, confidence: "medium",
   eli5: "Alignment is the challenge of making AI systems actually do what people want and value, not just what we literally typed.",
   analogy: "The old story of the genie: you wish for 'the most money possible' and get a cursed result. Alignment is about getting AI to grasp the intention behind a request, not just its wording.",
   explain: [
