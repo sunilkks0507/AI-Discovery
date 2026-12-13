@@ -1,7 +1,7 @@
 (globalThis.AI = globalThis.AI || {}); AI.concepts = AI.concepts || [];
 AI.concepts.push(
 {
-  id: "what-is-ai", name: "What is AI?", group: "Foundations", level: 1, era: "birth", year: 1956,
+  id: "what-is-ai", checked: "2026-12", name: "What is AI?", group: "Foundations", level: 1, era: "birth", year: 1956,
   eli5: "AI is the effort to make computers do things that normally take human thinking, like recognizing a face, understanding speech, or playing a game well.",
   analogy: "Think of 'AI' like the word 'vehicle'. It does not name one machine; it names a whole family, from bicycles to rockets. In the same way, a chess program, a spam filter and a chatbot are all 'AI', built in very different ways.",
   explain: [
@@ -20,7 +20,7 @@ AI.concepts.push(
   learnMore: [{ t: "Google ML Crash Course", u: "https://developers.google.com/machine-learning/crash-course", k: "course" }, { t: "Stanford AI Index", u: "https://aiindex.stanford.edu/", k: "data" }, { t: "AI effect (Wikipedia)", u: "https://en.wikipedia.org/wiki/AI_effect", k: "wiki" }]
 },
 {
-  id: "turing-test", name: "The Turing Test", group: "Foundations", level: 1, era: "birth", year: 1950,
+  id: "turing-test", checked: "2026-12", name: "The Turing Test", group: "Foundations", level: 1, era: "birth", year: 1950,
   eli5: "A game where a person chats with an unseen partner and has to guess whether it is a human or a machine. If the machine can't be told apart, it passes.",
   analogy: "It is like a blind taste test. Instead of arguing about what 'thinking' really is, you hide the source and ask whether anyone can tell the difference from the outside.",
   explain: [
@@ -39,7 +39,7 @@ AI.concepts.push(
   learnMore: [{ t: "Chinese room argument", u: "https://en.wikipedia.org/wiki/Chinese_room", k: "wiki" }, { t: "ELIZA", u: "https://en.wikipedia.org/wiki/ELIZA", k: "wiki" }]
 },
 {
-  id: "symbolic-ai", name: "Symbolic AI (GOFAI)", group: "Foundations", level: 1, era: "golden", year: 1956,
+  id: "symbolic-ai", checked: "2026-12", name: "Symbolic AI (GOFAI)", group: "Foundations", level: 1, era: "golden", year: 1956,
   eli5: "Symbolic AI tries to make machines smart by giving them explicit rules and facts they can reason with, like a very careful rulebook.",
   analogy: "Imagine a cook who follows a recipe book to the letter. Every step is written down by a human, and the cook can explain exactly which line they followed. That is symbolic AI, as opposed to a cook who learned by tasting thousands of dishes.",
   explain: [
@@ -58,7 +58,7 @@ AI.concepts.push(
   learnMore: [{ t: "Artificial Intelligence: A Modern Approach", u: "https://aima.cs.berkeley.edu/", k: "book" }, { t: "Neuro-symbolic AI", u: "https://en.wikipedia.org/wiki/Neuro-symbolic_AI", k: "wiki" }]
 },
 {
-  id: "expert-systems", name: "Expert Systems", group: "Foundations", level: 1, era: "expert", year: 1965,
+  id: "expert-systems", checked: "2026-12", name: "Expert Systems", group: "Foundations", level: 1, era: "expert", year: 1965,
   eli5: "An expert system is a program that packs the know-how of a human specialist, such as a doctor, into a few hundred if-then rules so it can give advice.",
   analogy: "It is like a very long flowchart written by interviewing the best mechanic in town. Ask it 'engine won't start' and it follows the flowchart a real expert would.",
   explain: [
@@ -77,7 +77,7 @@ AI.concepts.push(
   learnMore: [{ t: "Xcon (R1)", u: "https://en.wikipedia.org/wiki/Xcon", k: "wiki" }, { t: "AI winter", u: "https://en.wikipedia.org/wiki/AI_winter", k: "wiki" }]
 },
 {
-  id: "search-heuristics", name: "Search & Heuristics", group: "Foundations", level: 1, era: "golden", year: 1968,
+  id: "search-heuristics", checked: "2026-12", name: "Search & Heuristics", group: "Foundations", level: 1, era: "golden", year: 1968,
   eli5: "Search means trying possible moves one after another to find a path to a goal; a heuristic is a smart hunch that tells the computer which paths look promising.",
   analogy: "Finding your way through a maze is search. A heuristic is like knowing the exit is roughly north, so you try northward corridors first instead of wandering everywhere.",
   explain: [
@@ -96,7 +96,7 @@ AI.concepts.push(
   learnMore: [{ t: "Introduction to A* (Red Blob Games)", u: "https://www.redblobgames.com/pathfinding/a-star/introduction.html", k: "article" }, { t: "Search algorithm", u: "https://en.wikipedia.org/wiki/Search_algorithm", k: "wiki" }]
 },
 {
-  id: "game-playing-minimax", name: "Game Playing & Minimax", group: "Reasoning & Agents", level: 2, era: "golden", year: 1950, viz: "minimax",
+  id: "game-playing-minimax", checked: "2026-12", name: "Game Playing & Minimax", group: "Reasoning & Agents", level: 2, era: "golden", year: 1950, viz: "minimax",
   eli5: "To play a two-player game well, imagine your move, your opponent's best reply, your reply to that, and so on, then choose the move that looks best even if your opponent plays perfectly.",
   analogy: "It is like a chess player thinking 'if I go here, she goes there, then I go there...' but doing it for every option, assuming the opponent is always at her sharpest.",
   explain: [
@@ -111,11 +111,11 @@ AI.concepts.push(
   misconceptions: ["Myth: Deep Blue 'thought' like a human grandmaster. Reality: it relied on very fast brute-force search with a human-designed evaluation."],
   related: ["search-heuristics", "alphago-mcts", "reinforcement-learning"],
   people: ["john-von-neumann", "claude-shannon", "arthur-samuel", "murray-campbell", "garry-kasparov"],
-  sources: [{ t: "Minimax", u: "https://en.wikipedia.org/wiki/Minimax", k: "wiki" }, { t: "Alpha-beta pruning", u: "https://en.wikipedia.org/wiki/Alpha%E2%80%93beta_pruning", k: "wiki" }, { t: "Deep Blue (chess computer)", u: "https://en.wikipedia.org/wiki/Deep_Blue_(chess_computer)", k: "wiki" }],
+  sources: [{ t: "Minimax", u: "https://en.wikipedia.org/wiki/Minimax", k: "wiki" }, { t: "Alpha-beta pruning", u: "https://en.wikipedia.org/wiki/Alpha%E2%80%93beta_pruning", k: "wiki" }, { t: "AI and Play, Part 1 (Computer History Museum)", u: "https://computerhistory.org/blog/ai-and-play-part-1-how-games-have-driven-two-schools-of-ai-research/", k: "museum" }, { t: "Deep Blue (chess computer)", u: "https://en.wikipedia.org/wiki/Deep_Blue_(chess_computer)", k: "wiki" }],
   learnMore: [{ t: "Artificial Intelligence: A Modern Approach", u: "https://aima.cs.berkeley.edu/", k: "book" }, { t: "Computer Chess (Computer History Museum)", u: "https://www.computerhistory.org/chess/", k: "museum" }]
 },
 {
-  id: "knowledge-representation", name: "Knowledge Representation", group: "Foundations", level: 2, era: "golden", year: 1960,
+  id: "knowledge-representation", checked: "2026-12", name: "Knowledge Representation", group: "Foundations", level: 2, era: "golden", year: 1960,
   eli5: "Knowledge representation is the art of writing down facts about the world in a form a computer can use to reason, like a well-organized filing system for ideas.",
   analogy: "A road map is not the land, but it stores just the facts you need for travel in a form you can use. Knowledge representation builds such maps for ideas: what exists, how things relate, and what follows from what.",
   explain: [
@@ -134,7 +134,7 @@ AI.concepts.push(
   learnMore: [{ t: "Knowledge graph", u: "https://en.wikipedia.org/wiki/Knowledge_graph", k: "wiki" }, { t: "Artificial Intelligence: A Modern Approach", u: "https://aima.cs.berkeley.edu/", k: "book" }]
 },
 {
-  id: "machine-learning", name: "Machine Learning", group: "Learning", level: 1, era: "winter2", year: 1959,
+  id: "machine-learning", checked: "2026-12", name: "Machine Learning", group: "Learning", level: 1, era: "winter2", year: 1959,
   eli5: "Instead of telling a computer every rule, you show it lots of examples and let it figure out the rules itself.",
   analogy: "Teaching a child to spot dogs: you do not list the rules of dogginess. You point at many dogs and non-dogs until the child just gets it. Machine learning does the same with data.",
   explain: [
@@ -149,11 +149,11 @@ AI.concepts.push(
   misconceptions: ["Myth: ML models understand what they learn. Reality: they find statistical patterns that work on similar data, which may or may not match human understanding."],
   related: ["supervised-learning", "unsupervised-learning", "reinforcement-learning", "overfitting", "deep-learning"],
   people: ["arthur-samuel", "tom-mitchell", "vladimir-vapnik", "leslie-valiant"],
-  sources: [{ t: "Machine learning", u: "https://en.wikipedia.org/wiki/Machine_learning", k: "wiki" }, { t: "The Elements of Statistical Learning (Hastie, Tibshirani, Friedman)", u: "https://hastie.su.domains/ElemStatLearn/", k: "book" }],
+  sources: [{ t: "Machine learning", u: "https://en.wikipedia.org/wiki/Machine_learning", k: "wiki" }, { t: "Arthur Samuel (computer scientist)", u: "https://en.wikipedia.org/wiki/Arthur_Samuel_(computer_scientist)", k: "wiki" }, { t: "The Elements of Statistical Learning (Hastie, Tibshirani, Friedman)", u: "https://hastie.su.domains/ElemStatLearn/", k: "book" }],
   learnMore: [{ t: "Google ML Crash Course", u: "https://developers.google.com/machine-learning/crash-course", k: "course" }, { t: "scikit-learn user guide", u: "https://scikit-learn.org/stable/user_guide.html", k: "article" }, { t: "An Introduction to Statistical Learning", u: "https://www.statlearning.com/", k: "book" }]
 },
 {
-  id: "supervised-learning", name: "Supervised Learning", group: "Learning", level: 1, era: "winter2", year: 1990,
+  id: "supervised-learning", checked: "2026-12", name: "Supervised Learning", group: "Learning", level: 1, era: "winter2", year: 1990,
   eli5: "Learning from flashcards: the computer sees many examples with the right answers attached, and learns to give the right answer for new ones.",
   analogy: "A student studies a stack of past exam questions with the answer key. Later, on a new exam, they use what they learned to answer questions they have not seen.",
   explain: [
@@ -168,11 +168,11 @@ AI.concepts.push(
   misconceptions: ["Myth: More data always fixes everything. Reality: wrong, biased or unrepresentative labels can make more data worse."],
   related: ["machine-learning", "unsupervised-learning", "loss-function", "overfitting"],
   people: ["vladimir-vapnik", "fei-fei-li", "leo-breiman"],
-  sources: [{ t: "Supervised learning", u: "https://en.wikipedia.org/wiki/Supervised_learning", k: "wiki" }, { t: "scikit-learn: Supervised learning", u: "https://scikit-learn.org/stable/supervised_learning.html", k: "article" }],
+  sources: [{ t: "Supervised learning", u: "https://en.wikipedia.org/wiki/Supervised_learning", k: "wiki" }, { t: "ImageNet", u: "https://en.wikipedia.org/wiki/ImageNet", k: "wiki" }, { t: "scikit-learn: Supervised learning", u: "https://scikit-learn.org/stable/supervised_learning.html", k: "article" }],
   learnMore: [{ t: "Google ML Crash Course", u: "https://developers.google.com/machine-learning/crash-course", k: "course" }, { t: "An Introduction to Statistical Learning", u: "https://www.statlearning.com/", k: "book" }]
 },
 {
-  id: "unsupervised-learning", name: "Unsupervised Learning", group: "Learning", level: 1, era: "winter2", year: 1990,
+  id: "unsupervised-learning", checked: "2026-12", name: "Unsupervised Learning", group: "Learning", level: 1, era: "winter2", year: 1990,
   eli5: "The computer gets lots of examples with no answers and has to find interesting patterns or groups on its own.",
   analogy: "Dump a box of mixed buttons on a table and ask a child to sort them. Nobody says what the categories are, yet the child makes piles by color, size and shape.",
   explain: [
@@ -187,11 +187,11 @@ AI.concepts.push(
   misconceptions: ["Myth: The machine finds the 'true' categories. Reality: the groups depend on your features and algorithm choices, so humans must judge them."],
   related: ["k-means-clustering", "dimensionality-reduction", "autoencoders", "supervised-learning"],
   people: ["geoffrey-hinton", "yann-lecun", "karl-pearson"],
-  sources: [{ t: "Unsupervised learning", u: "https://en.wikipedia.org/wiki/Unsupervised_learning", k: "wiki" }, { t: "scikit-learn: Unsupervised learning", u: "https://scikit-learn.org/stable/unsupervised_learning.html", k: "article" }],
+  sources: [{ t: "Unsupervised learning", u: "https://en.wikipedia.org/wiki/Unsupervised_learning", k: "wiki" }, { t: "Synced: Yann LeCun cake analogy 2.0", u: "https://syncedreview.com/2019/02/22/yann-lecun-cake-analogy-2-0/", k: "news" }, { t: "scikit-learn: Unsupervised learning", u: "https://scikit-learn.org/stable/unsupervised_learning.html", k: "article" }],
   learnMore: [{ t: "Self-supervised learning", u: "https://en.wikipedia.org/wiki/Self-supervised_learning", k: "wiki" }, { t: "An Introduction to Statistical Learning", u: "https://www.statlearning.com/", k: "book" }]
 },
 {
-  id: "reinforcement-learning", name: "Reinforcement Learning", group: "Learning", level: 2, era: "winter2", year: 1989, viz: "rl-gridworld",
+  id: "reinforcement-learning", checked: "2026-12", name: "Reinforcement Learning", group: "Learning", level: 2, era: "winter2", year: 1989, viz: "rl-gridworld",
   eli5: "A computer learns by trial and error, getting a reward when it does something good and nothing or a penalty when it does something bad.",
   analogy: "Training a puppy with treats. The puppy is never told the exact steps; it tries things, and behaviors that earn treats become more common.",
   explain: [

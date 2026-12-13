@@ -1,7 +1,7 @@
 (globalThis.AI = globalThis.AI || {}); AI.concepts = AI.concepts || [];
 AI.concepts.push(
 {
-  id: "artificial-neuron", name: "Artificial Neuron", group: "Neural Nets", level: 1, era: "birth", year: 1943, viz: "neuron",
+  id: "artificial-neuron", checked: "2026-12", name: "Artificial Neuron", group: "Neural Nets", level: 1, era: "birth", year: 1943, viz: "neuron",
   eli5: "A tiny calculator that takes several numbers in, decides how much each one matters, adds them up, and outputs a number saying how strongly to 'fire'.",
   analogy: "Picture a committee member deciding whether to go to a party. Friends' opinions come in, some trusted more than others. If the weighted total of enthusiasm passes a personal bar, the member says yes.",
   explain: [
@@ -20,11 +20,11 @@ AI.concepts.push(
   learnMore: [{ t: "Neural Networks and Deep Learning, Ch.1 (Nielsen)", u: "http://neuralnetworksanddeeplearning.com/chap1.html", k: "book" }, { t: "3Blue1Brown: But what is a neural network?", u: "https://www.3blue1brown.com/topics/neural-networks", k: "video" }]
 },
 {
-  id: "perceptron", name: "The Perceptron", group: "Neural Nets", level: 1, era: "golden", year: 1958, viz: "perceptron",
+  id: "perceptron", checked: "2026-12", name: "The Perceptron", group: "Neural Nets", level: 1, era: "golden", year: 1958, viz: "perceptron",
   eli5: "The perceptron is the first learning machine of its kind: it learns to sort things into two groups by nudging its weights whenever it gets one wrong.",
   analogy: "Imagine tuning a set of dials to rate whether a fruit is ripe. Each time your verdict is wrong, you turn the dials slightly toward the right answer. After many fruits, the dials settle.",
   explain: [
-    "Frank Rosenblatt at Cornell introduced the perceptron in 1957-58, first as a program and then as a custom machine, the Mark I Perceptron, which looked at a small grid of light sensors. The press of the time made bold claims about what such machines might become.",
+    "Frank Rosenblatt at the Cornell Aeronautical Laboratory introduced the perceptron in 1957-58, first as a program and then as a custom machine, the Mark I Perceptron, which looked at a small grid of light sensors. The press of the time made bold claims about what such machines might become.",
     "The perceptron is a single artificial neuron with a step output: add up weighted inputs, and output 1 if the total passes zero, else 0. The learning rule is simple. If the answer is correct, change nothing. If it is wrong, move each weight a little in the direction that would have helped.",
     "Rosenblatt's convergence theorem shows that if the two groups can be separated by a straight line (or flat plane), this rule will find such a divider in a finite number of steps.",
     "In 1969 Marvin Minsky and Seymour Papert's book 'Perceptrons' proved that a single-layer perceptron cannot learn some simple patterns, like XOR (output 1 only if exactly one input is on). The book is often credited with dampening interest in neural networks for years, though the story is more nuanced; they knew multi-layer versions could do more, but no good way to train them was widely known until backpropagation."
@@ -58,7 +58,7 @@ AI.concepts.push(
   learnMore: [{ t: "3Blue1Brown: Neural networks series", u: "https://www.3blue1brown.com/topics/neural-networks", k: "video" }, { t: "TensorFlow Playground", u: "https://playground.tensorflow.org/", k: "article" }, { t: "Karpathy: Neural Networks, Zero to Hero", u: "https://karpathy.ai/zero-to-hero.html", k: "course" }]
 },
 {
-  id: "backpropagation", name: "Backpropagation", group: "Neural Nets", level: 2, era: "expert", year: 1986, viz: "backprop",
+  id: "backpropagation", checked: "2026-12", name: "Backpropagation", group: "Neural Nets", level: 2, era: "expert", year: 1986, viz: "backprop",
   eli5: "After a network makes a mistake, backpropagation works backward through it to figure out how much each weight contributed, so every weight can be nudged the right way.",
   analogy: "A relay team loses a race. The coach replays the race backward from the finish line, checking how each runner's handoff added to the final delay, and gives each one a tailored tip.",
   explain: [
@@ -73,11 +73,11 @@ AI.concepts.push(
   misconceptions: ["Myth: Backpropagation is a learning algorithm by itself. Reality: it only computes gradients; an optimizer such as gradient descent uses them to update weights."],
   related: ["gradient-descent", "neural-network", "loss-function", "optimizers-adam"],
   people: ["david-rumelhart", "geoffrey-hinton", "ronald-williams", "paul-werbos", "seppo-linnainmaa"],
-  sources: [{ t: "Learning representations by back-propagating errors (Nature, 1986)", u: "https://doi.org/10.1038/323533a0", k: "paper" }, { t: "Backpropagation", u: "https://en.wikipedia.org/wiki/Backpropagation", k: "wiki" }],
+  sources: [{ t: "Learning representations by back-propagating errors (Nature, 1986)", u: "https://doi.org/10.1038/323533a0", k: "paper" }, { t: "Backpropagation", u: "https://en.wikipedia.org/wiki/Backpropagation", k: "wiki" }, { t: "Who invented backpropagation? (Connectionists list, 2014)", u: "https://mailman.srv.cs.cmu.edu/pipermail/connectionists/2014-July/027186.html", k: "article" }],
   learnMore: [{ t: "3Blue1Brown: Backpropagation intuition", u: "https://www.3blue1brown.com/topics/neural-networks", k: "video" }, { t: "Nielsen: How the backpropagation algorithm works", u: "http://neuralnetworksanddeeplearning.com/chap2.html", k: "book" }, { t: "Karpathy: micrograd and Zero to Hero", u: "https://karpathy.ai/zero-to-hero.html", k: "course" }]
 },
 {
-  id: "gradient-descent", name: "Gradient Descent", group: "Training & Efficiency", level: 1, era: "expert", year: 1847, viz: "gradient-descent",
+  id: "gradient-descent", checked: "2026-12", name: "Gradient Descent", group: "Training & Efficiency", level: 1, era: "expert", year: 1847, viz: "gradient-descent",
   eli5: "A way to improve step by step: check which direction is downhill on the 'error landscape' and take a small step that way, again and again.",
   analogy: "You are on a foggy hillside and want the valley. You cannot see far, but you can feel which way the ground slopes under your feet. Step downhill, feel again, repeat.",
   explain: [
@@ -92,11 +92,11 @@ AI.concepts.push(
   misconceptions: ["Myth: It always finds the single best answer. Reality: it finds a good-enough low spot, not guaranteed to be the lowest."],
   related: ["backpropagation", "loss-function", "optimizers-adam", "neural-network"],
   people: ["augustin-cauchy", "herbert-robbins", "geoffrey-hinton"],
-  sources: [{ t: "Gradient descent", u: "https://en.wikipedia.org/wiki/Gradient_descent", k: "wiki" }, { t: "An overview of gradient descent optimization algorithms (Ruder)", u: "https://www.ruder.io/optimizing-gradient-descent/", k: "article" }],
+  sources: [{ t: "Gradient descent", u: "https://en.wikipedia.org/wiki/Gradient_descent", k: "wiki" }, { t: "Lemaréchal: Cauchy and the gradient method", u: "https://ems.press/content/book-chapter-files/27368?nt=1", k: "article" }, { t: "An overview of gradient descent optimization algorithms (Ruder)", u: "https://www.ruder.io/optimizing-gradient-descent/", k: "article" }],
   learnMore: [{ t: "3Blue1Brown: Gradient descent, how neural networks learn", u: "https://www.3blue1brown.com/topics/neural-networks", k: "video" }, { t: "Distill: Why Momentum Really Works", u: "https://distill.pub/2017/momentum/", k: "article" }, { t: "Google ML Crash Course: Gradient descent", u: "https://developers.google.com/machine-learning/crash-course", k: "course" }]
 },
 {
-  id: "loss-function", name: "Loss Function", group: "Training & Efficiency", level: 1, era: "winter2", year: 1805,
+  id: "loss-function", checked: "2026-12", name: "Loss Function", group: "Training & Efficiency", level: 1, era: "winter2", year: 1805,
   eli5: "A score that tells the model how wrong it is. Training tries to push this score down.",
   analogy: "Playing darts blindfolded, a friend calls out how many centimeters you missed the bullseye after each throw. That number is the loss, and your aim improves by shrinking it.",
   explain: [
@@ -111,11 +111,11 @@ AI.concepts.push(
   misconceptions: ["Myth: Loss and accuracy are the same. Reality: loss is a smooth training signal; accuracy counts right answers. They often move together, but not always."],
   related: ["gradient-descent", "backpropagation", "regularization", "supervised-learning"],
   people: ["carl-friedrich-gauss", "adrien-marie-legendre", "claude-shannon"],
-  sources: [{ t: "Loss function", u: "https://en.wikipedia.org/wiki/Loss_function", k: "wiki" }, { t: "Cross-entropy", u: "https://en.wikipedia.org/wiki/Cross-entropy", k: "wiki" }, { t: "Least squares", u: "https://en.wikipedia.org/wiki/Least_squares", k: "wiki" }],
+  sources: [{ t: "Loss function", u: "https://en.wikipedia.org/wiki/Loss_function", k: "wiki" }, { t: "Cross-entropy", u: "https://en.wikipedia.org/wiki/Cross-entropy", k: "wiki" }, { t: "Least squares", u: "https://en.wikipedia.org/wiki/Least_squares", k: "wiki" }, { t: "Adrien-Marie Legendre (MacTutor)", u: "https://mathshistory.st-andrews.ac.uk/BEA/legendre_bea.pdf", k: "article" }],
   learnMore: [{ t: "Google ML Crash Course: Linear regression and loss", u: "https://developers.google.com/machine-learning/crash-course", k: "course" }, { t: "Deep Learning Book, Ch.5", u: "https://www.deeplearningbook.org/", k: "book" }]
 },
 {
-  id: "overfitting", name: "Overfitting & Generalization", group: "Learning", level: 1, era: "winter2", year: 1990, viz: "overfitting",
+  id: "overfitting", checked: "2026-12", name: "Overfitting & Generalization", group: "Learning", level: 1, era: "winter2", year: 1990, viz: "overfitting",
   eli5: "Overfitting is when a model memorizes its practice questions, quirks and all, and then does badly on the real test.",
   analogy: "A student who memorizes the answers to last year's exam word for word but never learns the subject. Give them new questions and they are lost.",
   explain: [
